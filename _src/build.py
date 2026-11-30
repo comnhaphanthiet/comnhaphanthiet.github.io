@@ -684,7 +684,7 @@ def write_sitemap():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
         f.write(xml)
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /mau/\n\nSitemap: {SITE}/sitemap.xml\n")
     print("ok sitemap.xml + robots.txt")
 
 
