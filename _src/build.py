@@ -21,6 +21,7 @@ ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, Phan Thiết, Lâm Đồng"
 LANGS = ["vi", "en", "zh", "ru", "ja", "ko"]
 LANG_LABEL = {"vi": "Tiếng Việt", "en": "English", "zh": "中文", "ru": "Русский",
               "ja": "日本語", "ko": "한국어"}
+LANG_SHORT = {"vi": "VI", "en": "EN", "zh": "中", "ru": "RU", "ja": "日", "ko": "한"}
 HTML_LANG = {"vi": "vi", "en": "en", "zh": "zh-Hans", "ru": "ru", "ja": "ja", "ko": "ko"}
 
 FONTS = {
@@ -311,7 +312,8 @@ def render(lang):
     # language switcher
     langs = "".join(
         f'<a href="{"/" if l == "vi" else f"/{l}/"}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}"'
-        f' class="lang{" on" if l == lang else ""}" data-lang="{l}">{LANG_LABEL[l]}</a>'
+        f' class="lang{" on" if l == lang else ""}" data-lang="{l}" title="{LANG_LABEL[l]}">'
+        f'<span class="ll">{LANG_LABEL[l]}</span><span class="ls">{LANG_SHORT[l]}</span></a>'
         for l in LANGS)
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{page_url(l)}">' for l in LANGS
@@ -380,6 +382,8 @@ def render(lang):
 <meta property="og:description" content="{e(t["desc"])}">
 <meta property="og:image" content="{SITE}/img/lau-tha.webp">
 <meta property="og:url" content="{page_url(lang)}">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{fonts}">
@@ -390,7 +394,7 @@ def render(lang):
 <body data-lang="{lang}">
 
 <div class="topbar"><div class="wrap tb">
-  <a class="brand" href="{"/" if lang == "vi" else f"/{lang}/"}">Cơm Nhà <b>Phan Thiết</b></a>
+  <a class="brand" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48"></a>
   <nav class="langs" aria-label="Language">{langs}</nav>
 </div></div>
 <div id="suggest" class="suggest" hidden></div>
@@ -439,7 +443,8 @@ def render(lang):
 </main>
 
 <footer><div class="wrap">
-  <div class="fbrand">Cơm Nhà <b>Phan Thiết</b></div>
+  <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
+  <p class="ftag">{e(t["tagline"])}</p>
   <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
   <p><a href="/chinh-sach-bao-mat/">{e(t["privacy"])}</a></p>
 </div></footer>

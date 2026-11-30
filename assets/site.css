@@ -23,15 +23,30 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
 .topbar{position:sticky;top:0;z-index:30;background:rgba(244,237,225,.88);backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .tb{display:flex;align-items:center;gap:14px;height:56px}
-.brand{font-size:19px;text-decoration:none;color:var(--ink);white-space:nowrap}
-.brand b,.fbrand b{color:var(--red)}
+.brand{display:flex;align-items:center;flex:none;text-decoration:none}
+.brand .logo-full{height:40px;width:auto}
+.lang .ls{display:none}
 .langs{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:4px 0}
 .langs::-webkit-scrollbar{display:none}
 .lang{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);padding:6px 11px;border-radius:999px;
   border:1px solid var(--line);background:var(--card);white-space:nowrap;transition:.2s}
 .lang:hover{border-color:var(--red);color:var(--red)}
 .lang.on{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:560px){.brand{display:none}.langs{margin-left:0}}
+@media(max-width:760px){
+  .tb{gap:10px}
+  .brand .logo-full{height:30px}
+  .lang .ll{display:none}
+  .lang .ls{display:inline}
+  .lang{min-width:30px;text-align:center;padding:5px 6px;font-size:12.5px}
+  .langs{gap:3px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 16px}
+  .brand .logo-full{height:27px}
+  .bar{gap:6px;padding-left:8px;padding-right:8px}
+  .bar a{font-size:14px;gap:5px;white-space:nowrap;padding:12px 4px}
+  .bar svg{width:18px;height:18px}
+}
 
 .suggest{background:var(--ink);color:#fff;text-align:center;padding:10px 44px;font-size:14px;position:relative}
 .suggest a{color:#ffd99a;font-weight:700}
@@ -136,7 +151,8 @@ h2{font-size:clamp(26px,3.6vw,34px);color:var(--red);line-height:1.2}
 .map{border:0;width:100%;height:340px;border-radius:var(--radius);box-shadow:var(--shadow)}
 
 footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);font-size:14px;text-align:center}
-.fbrand{font-size:22px;color:var(--ink);margin-bottom:6px}
+.flogo{width:160px;height:auto;margin:0 auto 6px}
+.ftag{font-family:var(--fh);font-style:italic;font-size:16px;margin-bottom:10px}
 
 /* bottom bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
