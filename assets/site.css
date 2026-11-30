@@ -189,6 +189,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 .policy ul{padding-left:22px}
 .policy .backlink{margin-top:28px}
 
+/* không gian quán */
+.space .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.space figure{margin:0}
+.space img{width:100%;height:auto;border-radius:20px;box-shadow:var(--shadow);display:block}
+@media(max-width:760px){.space .sgrid{grid-template-columns:1fr;gap:14px}}
+
 /* ---------- Giáng sinh: tuyết trên logo + dây đèn (bật/tắt bằng XMAS trong _src/build.py) ---------- */
 .brand.xmas{position:relative}
 .brand.xmas .logo-full{height:46px;margin-top:-6px}

@@ -79,6 +79,8 @@ UI = {
     photo="Xem menu bằng hình ảnh",
     sizes=["Nhỏ", "Vừa", "Lớn"],
     note="Món theo ngày tùy nguyên liệu, vui lòng hỏi nhân viên.",
+    space_h="Không gian quán", space_sub="Ấm cúng kiểu nhà Việt – có bàn trong nhà và bàn ngoài trời",
+    cap_in="Bên trong quán", cap_out="Mặt tiền quán buổi tối – tìm biển hiệu đèn vàng", hero_alt="Không gian bên trong Cơm Nhà Phan Thiết",
     map_h="Đường đến quán", map_sub="F45 Tôn Thất Tùng, P. Phú Thủy – gần đường Hùng Vương",
     privacy="Chính sách bảo mật", bar=["Gọi", "Chỉ đường", "Zalo"],
     switch="Xem trang này bằng tiếng Việt",
@@ -101,6 +103,8 @@ UI = {
     photo="View the photo menu",
     sizes=["Small", "Medium", "Large"],
     note="Daily specials depend on the catch of the day – please ask our staff.",
+    space_h="Our space", space_sub="A cosy Vietnamese home feel – indoor and outdoor tables",
+    cap_in="Inside the restaurant", cap_out="Our front in the evening – look for the yellow sign", hero_alt="Inside Cơm Nhà Phan Thiết",
     map_h="How to get here", map_sub="F45 Tôn Thất Tùng, Phú Thủy – near Hùng Vương Street",
     privacy="Privacy policy", bar=["Call", "Directions", "Zalo"],
     switch="View this page in English",
@@ -123,6 +127,8 @@ UI = {
     photo="查看图片菜单",
     sizes=["小", "中", "大"],
     note="每日特色菜视当天食材而定，请咨询服务员。",
+    space_h="用餐环境", space_sub="温馨的越南家居风格 – 室内及户外座位",
+    cap_in="店内环境", cap_out="傍晚的店面 – 认准黄色灯牌", hero_alt="Cơm Nhà Phan Thiết 店内环境",
     map_h="如何到达", map_sub="F45 Tôn Thất Tùng, 富水坊 (Phú Thủy) – 靠近雄王路 (Hùng Vương)",
     privacy="隐私政策", bar=["电话", "导航", "Zalo"],
     switch="查看中文版",
@@ -145,6 +151,8 @@ UI = {
     photo="Меню с фотографиями",
     sizes=["Малый", "Средний", "Большой"],
     note="Блюда дня зависят от свежего улова — уточняйте у персонала.",
+    space_h="Наш интерьер", space_sub="Уютная атмосфера вьетнамского дома – столики внутри и на улице",
+    cap_in="В зале", cap_out="Вход вечером – ищите жёлтую вывеску", hero_alt="Интерьер Cơm Nhà Phan Thiết",
     map_h="Как добраться", map_sub="F45 Tôn Thất Tùng, Phú Thủy – рядом с улицей Hùng Vương",
     privacy="Политика конфиденциальности", bar=["Позвонить", "Маршрут", "Zalo"],
     switch="Открыть на русском",
@@ -167,6 +175,8 @@ UI = {
     photo="写真付きメニューを見る",
     sizes=["小", "中", "大"],
     note="本日のおすすめは仕入れにより変わります。スタッフにお尋ねください。",
+    space_h="店内の雰囲気", space_sub="ベトナムの家庭のような温かい空間 – 店内席とテラス席",
+    cap_in="店内", cap_out="夕方の外観 – 黄色い看板が目印", hero_alt="Cơm Nhà Phan Thiết の店内",
     map_h="アクセス", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương通りの近く",
     privacy="プライバシーポリシー", bar=["電話", "道順", "Zalo"],
     switch="日本語で見る",
@@ -189,6 +199,8 @@ UI = {
     photo="사진 메뉴 보기",
     sizes=["소", "중", "대"],
     note="오늘의 특선은 재료 상황에 따라 달라집니다. 직원에게 문의해 주세요.",
+    space_h="매장 분위기", space_sub="베트남 가정집 같은 아늑한 공간 – 실내석과 야외석",
+    cap_in="매장 내부", cap_out="저녁의 매장 외관 – 노란 간판을 찾아주세요", hero_alt="Cơm Nhà Phan Thiết 매장 내부",
     map_h="오시는 길", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương 거리 근처",
     privacy="개인정보 처리방침", bar=["전화", "길찾기", "Zalo"],
     switch="한국어로 보기",
@@ -524,7 +536,7 @@ def render(lang):
         "@context": "https://schema.org", "@type": "Restaurant", "name": "Cơm Nhà Phan Thiết",
         "url": page_url(lang), "menu": page_url(lang) + "#menu", "telephone": TEL,
         "servesCuisine": ["Vietnamese"], "priceRange": "100.000–200.000 VNĐ",
-        "image": SITE + "/img/lau-tha.webp", "inLanguage": HTML_LANG[lang],
+        "image": [SITE + "/img/khong-gian-1.webp", SITE + "/img/mat-tien.webp", SITE + "/img/lau-tha.webp"], "inLanguage": HTML_LANG[lang],
         "address": {"@type": "PostalAddress", "streetAddress": "F45 Tôn Thất Tùng",
                     "addressLocality": "Phường Phú Thủy", "addressRegion": "Lâm Đồng",
                     "postalCode": "77120", "addressCountry": "VN"},
@@ -543,7 +555,9 @@ def render(lang):
 {alternates}
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["desc"])}">
-<meta property="og:image" content="{SITE}/img/lau-tha.webp">
+<meta property="og:image" content="{SITE}/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="{page_url(lang)}">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
@@ -575,7 +589,7 @@ def render(lang):
       <a class="btn link" href="#menu">{ICON["menu"]}<span>{e(t["see_menu"])}</span></a>
     </div>
   </div>
-  <div class="hphoto"><img src="/img/lau-tha.webp" alt="{e(cats["lau"][3][0][i])}" width="630" height="430" fetchpriority="high"></div>
+  <div class="hphoto"><img src="/img/khong-gian-1.webp" alt="{e(t["hero_alt"])}" width="630" height="430" fetchpriority="high"></div>
 </div></header>
 
 <main class="wrap">
@@ -596,6 +610,15 @@ def render(lang):
     <p class="sub">{e(t["menu_sub"])} <a href="{PHOTO_MENU}">{e(t["photo"])} →</a></p>
     <nav class="chips" id="chips">{"".join(chips)}</nav>
     {"".join(blocks)}
+  </section>
+
+  <section class="space">
+    <h2>{e(t["space_h"])}</h2>
+    <p class="sub">{e(t["space_sub"])}</p>
+    <div class="sgrid">
+      <figure><img src="/img/khong-gian-2.webp" alt="{e(t["cap_in"])}" width="600" height="400" loading="lazy"></figure>
+      <figure><img src="/img/mat-tien.webp" alt="{e(t["cap_out"])}" width="600" height="400" loading="lazy"></figure>
+    </div>
   </section>
 
   <section class="mapsec">
