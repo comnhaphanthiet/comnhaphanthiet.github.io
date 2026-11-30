@@ -9,6 +9,13 @@ import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.comnhaphanthiet.vn"
+
+# Hiệu ứng Giáng sinh trên logo: True = bật, False = tắt (nhớ tắt sau Tết Dương lịch)
+XMAS = True
+XMAS_CLS = " xmas" if XMAS else ""
+XMAS_LIGHTS = '<div class="xlights" aria-hidden="true"><i></i><i></i></div>' if XMAS else ""
+LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.png" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
+            + '<span class="snow" aria-hidden="true">' + "<i></i>" * 8 + "</span>") if XMAS else            '<img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48">'
 PHOTO_MENU = SITE + "/menu-comnhaphanthiet/"
 TEL = "+84866461221"
 TEL_TXT = "0866 461 221"
@@ -422,8 +429,8 @@ def render_privacy(lang):
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}</style>
 </head>
 <body data-lang="{lang}" class="policy-page">
-<div class="topbar"><div class="wrap tb">
-  <a class="brand" href="{home_path(lang)}" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48"></a>
+<div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
+  <a class="brand{XMAS_CLS}" href="{home_path(lang)}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
   <nav class="langs" aria-label="Language">{langs}</nav>
 </div></div>
 <main class="wrap policy">
@@ -540,8 +547,8 @@ def render(lang):
 </head>
 <body data-lang="{lang}">
 
-<div class="topbar"><div class="wrap tb">
-  <a class="brand" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48"></a>
+<div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
+  <a class="brand{XMAS_CLS}" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
   <nav class="langs" aria-label="Language">{langs}</nav>
 </div></div>
 <div id="suggest" class="suggest" hidden></div>
