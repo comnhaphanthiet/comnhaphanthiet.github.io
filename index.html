@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cơm Nhà Phan Thiết – Cơm thố, Cơm gia đình, Lẩu thả & Đặc sản Phan Thiết | Phú Thủy</title>
+<meta name="description" content="Quán cơm thố, cơm gia đình ở Phú Thủy, Phan Thiết: món mặn kèm cơm thố, canh, gỏi cá mai, lẩu thả Phan Thiết, hải sản tươi theo ngày. 100.000–200.000 VNĐ/người. F45 Tôn Thất Tùng. Gọi đặt bàn 0866 461 221.">
+<link rel="canonical" href="https://comnhaphanthiet.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Cơm Nhà Phan Thiết",
+  "url": "https://comnhaphanthiet.github.io/",
+  "menu": "https://comnhaphanthiet.github.io/#menu",
+  "telephone": "+84866461221",
+  "servesCuisine": ["Vietnamese", "Cơm gia đình", "Lẩu", "Hải sản"],
+  "priceRange": "100.000–200.000 VNĐ/người",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "F45 Tôn Thất Tùng",
+    "addressLocality": "Phường Phú Thủy",
+    "addressRegion": "Lâm Đồng",
+    "postalCode": "77120",
+    "addressCountry": "VN"
+  }
+}
+</script>
+<style>
+  :root{
+    --paper:#ece4d6; --paper-2:#e2d8c6; --ink:#3b2a20; --muted:#7a6656;
+    --red:#8e1b1b; --red-dark:#6f1414; --line:#cdbfa8; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+  .serif{font-family:"Playfair Display",Georgia,"Times New Roman",serif}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--red)}
+
+  /* Hero */
+  header{padding:40px 0 28px;text-align:center;border-bottom:1px solid var(--line)}
+  .eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+  h1{font-size:40px;line-height:1.15;color:var(--red);margin:6px 0 10px}
+  .tagline{font-style:italic;color:var(--muted);margin-bottom:18px}
+  .lead{font-size:18px;max-width:560px;margin:0 auto 18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:22px}
+  .badge{background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+  .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--red)}
+  .btn.primary{background:var(--red);color:#fff}
+  .btn.primary:hover{background:var(--red-dark)}
+  .btn.ghost{color:var(--red);background:transparent}
+
+  /* Info */
+  .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:28px 0}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .card h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .card p{font-size:16px}
+
+  section{margin:36px 0}
+  h2{font-size:28px;color:var(--red);margin-bottom:4px}
+  .sub{color:var(--muted);margin-bottom:16px;font-size:15px}
+
+  /* Specialties */
+  .spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .spec .card strong{display:block;font-size:17px;margin-bottom:2px}
+
+  /* Menu */
+  nav.cats{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+  nav.cats a{display:inline-block;margin-right:14px;font-size:14px;text-decoration:none;color:var(--ink)}
+  .cat{margin-top:26px}
+  .cat h3{font-size:22px;color:var(--red);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+  .cat h3 small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-left:6px}
+  ul.items{list-style:none}
+  ul.items li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  ul.items .name{font-weight:600}
+  ul.items .en{display:block;font-size:13px;color:var(--muted);font-weight:400}
+  ul.items .price{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .hot li .price{font-size:14px;text-align:right}
+  .note{font-size:14px;color:var(--muted);margin-top:8px}
+
+  .map{border:0;width:100%;height:300px;border-radius:var(--radius)}
+  footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px;text-align:center}
+
+  /* Sticky action bar (mobile) */
+  .bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px;background:rgba(236,228,214,.96);border-top:1px solid var(--line);z-index:10}
+  .bar a{flex:1;text-align:center;padding:12px 6px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+  .bar .call{background:var(--red);color:#fff}
+  .bar .dir{background:#fff;color:var(--red);border:1px solid var(--red)}
+  .bar .zalo{background:#0068ff;color:#fff}
+  @media(min-width:900px){.bar{max-width:760px;margin:0 auto;border-radius:14px 14px 0 0}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Phú Thủy · Phan Thiết</div>
+    <h1 class="serif">Cơm Nhà Phan Thiết</h1>
+    <p class="tagline serif">Ăn là nhớ, nhớ là thương</p>
+    <p class="lead">Cơm thố &amp; món ăn gia đình kiểu Việt, lẩu và đặc sản Phan Thiết. Hải sản, rau xanh chọn tươi theo ngày.</p>
+    <div class="badges">
+      <span class="badge">★ 4,8 trên Google Maps</span>
+      <span class="badge">Món ăn kèm cơm thố</span>
+      <span class="badge">100.000–200.000 VNĐ/người</span>
+      <span class="badge">Menu tiếng Việt &amp; English</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="tel:+84866461221">📞 Gọi đặt bàn 0866 461 221</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng">📍 Chỉ đường</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="info">
+    <div class="card"><h3>Địa chỉ</h3><p>F45 Tôn Thất Tùng, P. Phú Thủy, Lâm Đồng (Phan Thiết)</p></div>
+    <div class="card"><h3>Giờ mở cửa</h3><p><!-- TODO: điền giờ đóng cửa -->Từ 10:00</p></div>
+    <div class="card"><h3>Đặt bàn</h3><p><a href="tel:+84866461221">0866 461 221</a> · <a href="https://zalo.me/0866461221">Zalo</a></p></div>
+  </div>
+
+  <section>
+    <h2 class="serif">Đặc sản Phan Thiết nên thử</h2>
+    <p class="sub">Những món đặc trưng của vùng biển Phan Thiết</p>
+    <div class="spec">
+      <div class="card"><strong>Lẩu thả Phan Thiết</strong>Phiên bản gia đình · từ 259.000 VNĐ</div>
+      <div class="card"><strong>Gỏi cá mai cuốn bánh tráng</strong>169.000 VNĐ</div>
+      <div class="card"><strong>Mẹt chả cuốn cá trích</strong>219.000 VNĐ · món theo ngày</div>
+      <div class="card"><strong>Mắm chưng</strong>49.000 VNĐ · món theo ngày</div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2 class="serif">Thực đơn</h2>
+    <p class="sub">Món dùng chung cho cả bàn, <strong>đã kèm cơm thố</strong>. Gọi thêm cơm tính riêng. <a href="https://comnhaphanthiet.github.io/menu-comnhaphanthiet/">Xem menu bằng hình ảnh →</a></p>
+
+    <nav class="cats">
+      <a href="#goi">Gỏi</a><a href="#canh">Canh</a><a href="#thit">Món thịt</a><a href="#ca">Món cá</a><a href="#xao">Xào</a><a href="#rau">Rau</a><a href="#lau">Lẩu</a><a href="#dacbiet">Món theo ngày</a><a href="#trangmieng">Tráng miệng</a><a href="#uong">Thức uống</a>
+    </nav>
+
+    <div class="cat" id="goi">
+      <h3 class="serif">Gỏi <small>Appetizers &amp; Salads</small></h3>
+      <ul class="items">
+        <li><span class="name">Gỏi xoài xanh tôm sú nướng<span class="en">Grilled tiger prawn &amp; green mango salad</span></span><span class="price">159.000 VNĐ</span></li>
+        <li><span class="name">Gỏi sứa dưa leo hành tây<span class="en">Crispy jellyfish &amp; cucumber salad</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Gỏi gà ta bắp chuối rau răm<span class="en">Free-range chicken &amp; banana blossom salad</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Gỏi bắp bò rau càng cua mắm me<span class="en">Beef shank &amp; paddy herb salad</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Gỏi cá mai Phan Thiết cuốn bánh tráng<span class="en">Phan Thiet "mai" fish carpaccio with rice paper</span></span><span class="price">169.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="canh">
+      <h3 class="serif">Canh <small>Soups</small></h3>
+      <ul class="items">
+        <li><span class="name">Canh chua cá bớp lá me non<span class="en">Cobia &amp; young tamarind leaf sour soup</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Canh sườn non củ sen cà rốt<span class="en">Pork rib soup with lotus root</span></span><span class="price">139.000 VNĐ</span></li>
+        <li><span class="name">Canh bí đỏ nấu tôm đất<span class="en">Pumpkin &amp; river shrimp soup</span></span><span class="price">109.000 VNĐ</span></li>
+        <li><span class="name">Canh hến nấu khế chua thì là<span class="en">Baby clam &amp; starfruit soup</span></span><span class="price">119.000 VNĐ</span></li>
+        <li><span class="name">Canh cua rau đay mồng tơi mướp hương<span class="en">Traditional field crab soup</span></span><span class="price">119.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="thit">
+      <h3 class="serif">Món mặn về thịt <small>Meat dishes</small></h3>
+      <ul class="items">
+        <li><span class="name">Thịt ba chỉ kho nước dừa trứng vịt<span class="en">Pork belly braised in coconut water with duck eggs</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Gà ta kho gừng tiêu xanh<span class="en">Ginger-braised chicken with green peppercorns</span></span><span class="price">179.000 VNĐ</span></li>
+        <li><span class="name">Ba rọi cháy cạnh mắm ruốc sả<span class="en">Seared pork belly with lemongrass &amp; shrimp paste</span></span><span class="price">159.000 VNĐ</span></li>
+        <li><span class="name">Bò kho sả nghệ<span class="en">Lemongrass &amp; turmeric braised beef</span></span><span class="price">199.000 VNĐ</span></li>
+        <li><span class="name">Sườn non ram mặn tỏi ớt<span class="en">Caramelized pork ribs with garlic &amp; chili</span></span><span class="price">169.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="ca">
+      <h3 class="serif">Món mặn về cá <small>Coastal fish dishes</small></h3>
+      <ul class="items">
+        <li><span class="name">Cá bớp kho tộ tiêu xanh<span class="en">Clay-pot braised cobia with green peppercorns</span></span><span class="price">199.000 VNĐ</span></li>
+        <li><span class="name">Cá nục kho thơm ớt xiêm<span class="en">Braised round scad with pineapple &amp; chili</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Cá thu sốt cà chua hành thì là<span class="en">Mackerel in tomato &amp; dill sauce</span></span><span class="price">189.000 VNĐ</span></li>
+        <li><span class="name">Cá lóc kho nghệ<span class="en">Turmeric-braised snakehead fish</span></span><span class="price">169.000 VNĐ</span></li>
+        <li><span class="name">Cá chim biển chiên mắm xoài<span class="en">Crispy pomfret with green mango dressing</span></span><span class="price">229.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="xao">
+      <h3 class="serif">Thịt / Hải sản xào <small>Wok-fried</small></h3>
+      <ul class="items">
+        <li><span class="name">Mực lá xào sa tế cần tây<span class="en">Squid with sate &amp; celery</span></span><span class="price">189.000 VNĐ</span></li>
+        <li><span class="name">Bò xào lá lốt hành tây<span class="en">Stir-fried beef with lolot leaves</span></span><span class="price">199.000 VNĐ</span></li>
+        <li><span class="name">Sò điệp xào măng tây tỏi bơ<span class="en">Scallops with asparagus &amp; garlic butter</span></span><span class="price">249.000 VNĐ</span></li>
+        <li><span class="name">Ba chỉ heo xào dưa chua<span class="en">Pork belly with pickled mustard greens</span></span><span class="price">149.000 VNĐ</span></li>
+        <li><span class="name">Tôm sú xào bông thiên lý<span class="en">Tiger prawns with cowslip creeper flowers</span></span><span class="price">209.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="rau">
+      <h3 class="serif">Rau xào <small>Vegetables</small></h3>
+      <ul class="items">
+        <li><span class="name">Bông bí xào tỏi<span class="en">Garlic pumpkin blossoms</span></span><span class="price">89.000 VNĐ</span></li>
+        <li><span class="name">Rau muống xào tỏi chảo nóng<span class="en">Water spinach with garlic</span></span><span class="price">79.000 VNĐ</span></li>
+        <li><span class="name">Cải thìa nấm đông cô xào dầu hào<span class="en">Bok choy &amp; shiitake in oyster sauce</span></span><span class="price">99.000 VNĐ</span></li>
+        <li><span class="name">Đậu bắp xào chao sa tế nhẹ<span class="en">Okra with fermented bean curd</span></span><span class="price">89.000 VNĐ</span></li>
+        <li><span class="name">Bông cải xanh xào tỏi ớt khô<span class="en">Broccoli with garlic &amp; dried chili</span></span><span class="price">99.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="lau">
+      <h3 class="serif">Lẩu <small>Hotpot · Nhỏ / Vừa / Lớn</small></h3>
+      <ul class="items hot">
+        <li><span class="name">Lẩu thả Phan Thiết phiên bản gia đình<span class="en">Phan Thiet "lẩu thả" heritage hotpot</span></span><span class="price">Nhỏ: 259.000 VNĐ<br>Vừa: 379.000 VNĐ<br>Lớn: 469.000 VNĐ</span></li>
+        <li><span class="name">Lẩu cá bớp lá giang<span class="en">Cobia &amp; river leaf hotpot</span></span><span class="price">Nhỏ: 249.000 VNĐ<br>Vừa: 369.000 VNĐ<br>Lớn: 469.000 VNĐ</span></li>
+        <li><span class="name">Lẩu hải sản chua cay<span class="en">Spicy &amp; sour seafood hotpot</span></span><span class="price">Nhỏ: 279.000 VNĐ<br>Vừa: 369.000 VNĐ<br>Lớn: 469.000 VNĐ</span></li>
+        <li><span class="name">Lẩu gà lá é<span class="en">Chicken &amp; lemon basil hotpot</span></span><span class="price">Nhỏ: 229.000 VNĐ<br>Vừa: 319.000 VNĐ<br>Lớn: 419.000 VNĐ</span></li>
+        <li><span class="name">Lẩu riêu cua bắp bò<span class="en">Crab paste &amp; beef shank hotpot</span></span><span class="price">Nhỏ: 259.000 VNĐ<br>Vừa: 349.000 VNĐ<br>Lớn: 439.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="dacbiet">
+      <h3 class="serif">Món theo ngày <small>Today's specials</small></h3>
+      <ul class="items">
+        <li><span class="name">Tôm nướng muối ớt<span class="en">Grilled shrimp with chili salt</span></span><span class="price">129.000 VNĐ</span></li>
+        <li><span class="name">Mực lá nướng sa tế<span class="en">Grilled squid with satay sauce</span></span><span class="price">249.000 VNĐ</span></li>
+        <li><span class="name">Mẹt cá chim nướng<span class="en">Grilled pomfret platter</span></span><span class="price">219.000 VNĐ</span></li>
+        <li><span class="name">Mẹt chả cuốn cá trích<span class="en">Herring fish spring roll platter</span></span><span class="price">219.000 VNĐ</span></li>
+        <li><span class="name">Mực lá hấp gừng<span class="en">Steamed squid with ginger</span></span><span class="price">249.000 VNĐ</span></li>
+        <li><span class="name">Vịt tiềm<span class="en">Herbal braised duck</span></span><span class="price">259.000 VNĐ</span></li>
+        <li><span class="name">Rau củ luộc kho quẹt<span class="en">Boiled vegetables with caramelized dip</span></span><span class="price">89.000 VNĐ</span></li>
+        <li><span class="name">Mắm chưng<span class="en">Steamed fermented fish custard</span></span><span class="price">49.000 VNĐ</span></li>
+      </ul>
+      <p class="note">Món theo ngày tùy nguyên liệu, vui lòng hỏi nhân viên.</p>
+    </div>
+
+    <div class="cat" id="trangmieng">
+      <h3 class="serif">Tráng miệng <small>Desserts</small></h3>
+      <ul class="items">
+        <li><span class="name">Sữa chua nhà làm</span><span class="price">12.000 VNĐ</span></li>
+        <li><span class="name">Sữa bắp nhà làm</span><span class="price">15.000 VNĐ</span></li>
+        <li><span class="name">Chè dưỡng nhan</span><span class="price">25.000 VNĐ</span></li>
+        <li><span class="name">Bánh flan nhà làm</span><span class="price">25.000 VNĐ</span></li>
+      </ul>
+    </div>
+
+    <div class="cat" id="uong">
+      <h3 class="serif">Thức uống <small>Drinks</small></h3>
+      <ul class="items">
+        <li><span class="name">Chanh muối · Sương sáo hạt chia · Trà tắc</span><span class="price">20.000 VNĐ</span></li>
+        <li><span class="name">Đá me</span><span class="price">35.000 VNĐ</span></li>
+        <li><span class="name">Nước ép dưa hấu · Nước ép thơm</span><span class="price">30.000 VNĐ</span></li>
+        <li><span class="name">Dừa xiêm tươi</span><span class="price">20.000 VNĐ</span></li>
+        <li><span class="name">Coke · Coke Light · Sprite · 7up</span><span class="price">15.000 VNĐ</span></li>
+        <li><span class="name">Trà bình · Nước khoáng</span><span class="price">10.000 VNĐ</span></li>
+        <li><span class="name">Tiger bạc 250ml</span><span class="price">19.000 VNĐ</span></li>
+        <li><span class="name">Heineken 250ml</span><span class="price">22.000 VNĐ</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="serif">Đường đến quán</h2>
+    <p class="sub">F45 Tôn Thất Tùng, P. Phú Thủy – gần đường Hùng Vương, Phan Thiết</p>
+    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Bản đồ Cơm Nhà Phan Thiết"
+      src="https://www.google.com/maps?q=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt,+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng,+Ph%C3%BA+Th%E1%BB%A7y&output=embed"></iframe>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © Cơm Nhà Phan Thiết · F45 Tôn Thất Tùng, P. Phú Thủy, Lâm Đồng · 0866 461 221<br>
+    <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="call" href="tel:+84866461221">📞 Gọi</a>
+  <a class="dir" href="https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng">📍 Chỉ đường</a>
+  <a class="zalo" href="https://zalo.me/0866461221">Zalo</a>
+</div>
+
+</body>
+</html>
