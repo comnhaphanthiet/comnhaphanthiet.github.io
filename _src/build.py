@@ -22,8 +22,9 @@ TEL_TXT = "0866 461 221"
 ZALO = "https://zalo.me/0866461221"
 MAPS = ("https://www.google.com/maps/search/?api=1&query="
         "C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng")
-MAP_EMBED = ("https://www.google.com/maps?q=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt,"
-             "+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng,+Ph%C3%BA+Th%E1%BB%A7y&output=embed")
+MAP_EMBED = ("https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d582.315324849087!2d108.1238683696113"
+             "!3d10.93805085327984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1zY8ahbSBuaMOgIHBoYW4gdGhp4bq_dA"
+             "!5e0!3m2!1svi!2svn!4v1796016331048!5m2!1svi!2svn")
 ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, Phan Thiết, Lâm Đồng"
 
 LANGS = ["vi", "en", "zh", "ru", "ja", "ko"]
