@@ -4,6 +4,7 @@
 Sửa giá / món trong MENU bên dưới rồi chạy:  py _src/build.py
 Kết quả: index.html (vi), en/, zh/, ru/, ja/, ko/
 """
+import datetime
 import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -615,6 +616,33 @@ def main():
         with open(os.path.join(pdir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_privacy(lang))
         print("ok", lang)
+    write_sitemap()
+
+
+def write_sitemap():
+    today = datetime.date.today().isoformat()
+
+    def group(path_fn, prio):
+        out = []
+        alts = "".join(
+            f'\n    <xhtml:link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE}{path_fn(l)}"/>'
+            for l in LANGS)
+        alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path_fn("vi")}"/>'
+        for l in LANGS:
+            out.append(f"  <url>\n    <loc>{SITE}{path_fn(l)}</loc>\n    <lastmod>{today}</lastmod>"
+                       f"\n    <priority>{prio}</priority>{alts}\n  </url>")
+        return out
+
+    urls = group(home_path, "1.0") + group(privacy_path, "0.2")
+    urls.append(f"  <url>\n    <loc>{PHOTO_MENU}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>0.6</priority>\n  </url>")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(xml)
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    print("ok sitemap.xml + robots.txt")
 
 
 if __name__ == "__main__":
