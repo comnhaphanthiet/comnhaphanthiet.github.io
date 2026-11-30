@@ -30,7 +30,7 @@ ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, Phan Thiết, Lâm Đồng"
 LANGS = ["vi", "en", "zh", "ru", "ja", "ko"]
 LANG_LABEL = {"vi": "Tiếng Việt", "en": "English", "zh": "中文", "ru": "Русский",
               "ja": "日本語", "ko": "한국어"}
-LANG_SHORT = {"vi": "VI", "en": "EN", "zh": "中", "ru": "RU", "ja": "日", "ko": "한"}
+LANG_SHORT = {"vi": "VI", "en": "EN", "zh": "ZH", "ru": "RU", "ja": "JA", "ko": "KO"}
 HTML_LANG = {"vi": "vi", "en": "en", "zh": "zh-Hans", "ru": "ru", "ja": "ja", "ko": "ko"}
 
 FONTS = {
@@ -298,6 +298,20 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+
+GLOBE = ('<svg class="globe" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8">'
+         '<circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2'
+         'M12 2.8C9.4 5.4 8.1 8.4 8.1 12s1.3 6.6 3.9 9.2"/></svg>')
+
+
+def lang_menu(lang, items):
+    """Nút chọn ngôn ngữ dạng thả xuống (bấm mới sổ ra)."""
+    return (f'<details class="langsel"><summary aria-label="Language / Ngôn ngữ">{GLOBE}'
+            f'<span class="ll">{LANG_LABEL[lang]}</span><span class="ls">{LANG_SHORT[lang]}</span>'
+            f'<svg class="caret" viewBox="0 0 12 12" width="10" height="10"><path d="M2 4l4 4 4-4" fill="none" '
+            f'stroke="currentColor" stroke-width="1.8"/></svg></summary>'
+            f'<nav class="langs" aria-label="Language">{items}</nav></details>')
+
 def page_url(lang):
     return SITE + ("/" if lang == "vi" else f"/{lang}/")
 
@@ -393,7 +407,7 @@ def render_privacy(lang):
     langs = "".join(
         f'<a href="{privacy_path(l)}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}"'
         f' class="lang{" on" if l == lang else ""}" data-lang="{l}" title="{LANG_LABEL[l]}">'
-        f'<span class="ll">{LANG_LABEL[l]}</span><span class="ls">{LANG_SHORT[l]}</span></a>'
+        f'{LANG_LABEL[l]}</a>'
         for l in LANGS)
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE}{privacy_path(l)}">' for l in LANGS)
@@ -426,7 +440,7 @@ def render_privacy(lang):
 <body data-lang="{lang}" class="policy-page">
 <div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
   <a class="brand{XMAS_CLS}" href="{home_path(lang)}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
-  <nav class="langs" aria-label="Language">{langs}</nav>
+  {lang_menu(lang, langs)}
 </div></div>
 <main class="wrap policy">
   <h1>{e(p["h"])}</h1>
@@ -462,7 +476,7 @@ def render(lang):
     langs = "".join(
         f'<a href="{"/" if l == "vi" else f"/{l}/"}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}"'
         f' class="lang{" on" if l == lang else ""}" data-lang="{l}" title="{LANG_LABEL[l]}">'
-        f'<span class="ll">{LANG_LABEL[l]}</span><span class="ls">{LANG_SHORT[l]}</span></a>'
+        f'{LANG_LABEL[l]}</a>'
         for l in LANGS)
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{page_url(l)}">' for l in LANGS
@@ -544,7 +558,7 @@ def render(lang):
 
 <div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
   <a class="brand{XMAS_CLS}" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
-  <nav class="langs" aria-label="Language">{langs}</nav>
+  {lang_menu(lang, langs)}
 </div></div>
 <div id="suggest" class="suggest" hidden></div>
 

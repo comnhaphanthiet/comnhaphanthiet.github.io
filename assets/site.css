@@ -25,24 +25,37 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
 .tb{display:flex;align-items:center;gap:14px;height:56px}
 .brand{display:flex;align-items:center;flex:none;text-decoration:none}
 .brand .logo-full{height:40px;width:auto}
-.lang .ls{display:none}
-.langs{display:flex;gap:6px;overflow-x:auto;margin-left:auto;scrollbar-width:none;padding:4px 0}
-.langs::-webkit-scrollbar{display:none}
-.lang{font-size:13px;font-weight:600;text-decoration:none;color:var(--ink);padding:6px 11px;border-radius:999px;
-  border:1px solid var(--line);background:var(--card);white-space:nowrap;transition:.2s}
-.lang:hover{border-color:var(--red);color:var(--red)}
-.lang.on{background:var(--red);border-color:var(--red);color:#fff}
+/* chọn ngôn ngữ: bấm mới sổ ra */
+.langsel{position:relative;margin-left:auto}
+.langsel summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  font-size:14px;font-weight:600;color:var(--ink);padding:7px 13px;border-radius:999px;
+  border:1px solid var(--line);background:var(--card);transition:.2s}
+.langsel summary::-webkit-details-marker{display:none}
+.langsel summary:hover,.langsel[open] summary{border-color:var(--red);color:var(--red)}
+.langsel .ls{display:none}
+.langsel .globe,.langsel .caret{fill:none;flex:none}
+.langsel .globe{width:17px;height:17px}.langsel .caret{width:10px;height:10px}
+.langsel .caret{transition:transform .2s}
+.langsel[open] .caret{transform:rotate(180deg)}
+.langs{position:absolute;right:0;top:calc(100% + 8px);min-width:172px;display:flex;flex-direction:column;
+  padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 14px 34px rgba(60,35,20,.18);z-index:40;animation:cnpt-drop .16s ease-out}
+@keyframes cnpt-drop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lang{font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:9px;
+  white-space:nowrap;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang:hover{background:var(--paper);color:var(--red)}
+.lang.on{color:var(--red)}
+.lang.on::after{content:"✓";font-weight:700}
 @media(max-width:760px){
   .tb{gap:10px}
-  .brand .logo-full{height:30px}
-  .lang .ll{display:none}
-  .lang .ls{display:inline}
-  .lang{min-width:30px;text-align:center;padding:5px 6px;font-size:12.5px}
-  .langs{gap:3px}
+  .brand .logo-full{height:36px}
+  .langsel .ll{display:none}
+  .langsel .ls{display:inline}
+  .langsel summary{padding:7px 11px;gap:6px}
 }
 @media(max-width:400px){
   .wrap{padding:0 16px}
-  .brand .logo-full{height:27px}
+  .brand .logo-full{height:33px}
   .bar{gap:6px;padding-left:8px;padding-right:8px}
   .bar a{font-size:14px;gap:5px;white-space:nowrap;padding:12px 4px}
   .bar svg{width:18px;height:18px}
@@ -210,6 +223,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
   radial-gradient(circle at 96px 4px,#ffc928 3.4px,transparent 4px);
   animation:cnpt-blink 1.6s ease-in-out .8s infinite}
 @keyframes cnpt-blink{0%,100%{opacity:1;filter:drop-shadow(0 0 3px rgba(255,220,120,.9))}50%{opacity:.35;filter:none}}
-@media (max-width:760px){.brand.xmas .logo-full{height:35px;margin-top:-5px}}
-@media (max-width:400px){.brand.xmas .logo-full{height:31px}}
+@media (max-width:760px){.brand.xmas .logo-full{height:41px;margin-top:-5px}}
+@media (max-width:400px){.brand.xmas .logo-full{height:38px}}
 @media (prefers-reduced-motion:reduce){.brand.xmas .snow{display:none}.xlights i{animation:none}}

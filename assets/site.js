@@ -20,6 +20,13 @@
     document.querySelectorAll('.cat').forEach(function (s) { io.observe(s); });
   }
 
+  // close the language menu when tapping outside it
+  document.addEventListener('click', function (ev) {
+    document.querySelectorAll('details.langsel[open]').forEach(function (d) {
+      if (!d.contains(ev.target)) d.removeAttribute('open');
+    });
+  });
+
   // remember the language the visitor picks
   document.querySelectorAll('.lang').forEach(function (a) {
     a.addEventListener('click', function () {
