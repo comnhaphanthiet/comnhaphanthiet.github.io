@@ -7,7 +7,7 @@ Kết quả: index.html (vi), en/, zh/, ru/, ja/, ko/
 import html, json, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://comnhaphanthiet.github.io"
+SITE = "https://www.comnhaphanthiet.vn"
 PHOTO_MENU = SITE + "/menu-comnhaphanthiet/"
 TEL = "+84866461221"
 TEL_TXT = "0866 461 221"
