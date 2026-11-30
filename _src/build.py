@@ -1,0 +1,470 @@
+# -*- coding: utf-8 -*-
+"""Tạo các trang thực đơn đa ngôn ngữ cho comnhaphanthiet.github.io.
+
+Sửa giá / món trong MENU bên dưới rồi chạy:  py _src/build.py
+Kết quả: index.html (vi), en/, zh/, ru/, ja/, ko/
+"""
+import html, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://comnhaphanthiet.github.io"
+PHOTO_MENU = SITE + "/menu-comnhaphanthiet/"
+TEL = "+84866461221"
+TEL_TXT = "0866 461 221"
+ZALO = "https://zalo.me/0866461221"
+MAPS = ("https://www.google.com/maps/search/?api=1&query="
+        "C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng")
+MAP_EMBED = ("https://www.google.com/maps?q=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt,"
+             "+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng,+Ph%C3%BA+Th%E1%BB%A7y&output=embed")
+ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, Phan Thiết, Lâm Đồng"
+
+LANGS = ["vi", "en", "zh", "ru", "ja", "ko"]
+LANG_LABEL = {"vi": "Tiếng Việt", "en": "English", "zh": "中文", "ru": "Русский",
+              "ja": "日本語", "ko": "한국어"}
+HTML_LANG = {"vi": "vi", "en": "en", "zh": "zh-Hans", "ru": "ru", "ja": "ja", "ko": "ko"}
+
+FONTS = {
+    "vi": ("Playfair+Display:wght@600;700", "Be+Vietnam+Pro:wght@400;500;600;700",
+           "'Playfair Display'", "'Be Vietnam Pro'"),
+    "en": ("Playfair+Display:wght@600;700", "Be+Vietnam+Pro:wght@400;500;600;700",
+           "'Playfair Display'", "'Be Vietnam Pro'"),
+    "ru": ("Playfair+Display:wght@600;700", "Noto+Sans:wght@400;500;600;700",
+           "'Playfair Display'", "'Noto Sans'"),
+    "zh": ("Noto+Serif+SC:wght@600;700", "Noto+Sans+SC:wght@400;500;700",
+           "'Noto Serif SC'", "'Noto Sans SC'"),
+    "ja": ("Noto+Serif+JP:wght@600;700", "Noto+Sans+JP:wght@400;500;700",
+           "'Noto Serif JP'", "'Noto Sans JP'"),
+    "ko": ("Noto+Serif+KR:wght@600;700", "Noto+Sans+KR:wght@400;500;700",
+           "'Noto Serif KR'", "'Noto Sans KR'"),
+}
+
+
+def price(n, lang):
+    """n = giá theo nghìn đồng."""
+    v = n * 1000
+    if lang == "vi":
+        return f"{v:,}".replace(",", ".") + " VNĐ"
+    if lang == "ru":
+        return f"{v:,}".replace(",", " ") + " ₫"
+    if lang == "zh":
+        return f"{v:,} 越南盾"
+    if lang == "ja":
+        return f"{v:,}ドン"
+    if lang == "ko":
+        return f"{v:,}동"
+    return f"{v:,} VND"
+
+
+# ---------------------------------------------------------------- UI text
+UI = {
+"vi": dict(
+    title="Cơm Nhà Phan Thiết – Cơm thố, Cơm gia đình, Lẩu thả & Đặc sản Phan Thiết | Phú Thủy",
+    desc="Quán cơm thố, cơm gia đình ở Phú Thủy, Phan Thiết: món mặn kèm cơm thố, canh, gỏi cá mai, lẩu thả Phan Thiết, hải sản tươi theo ngày. 100.000–200.000 VNĐ/người. F45 Tôn Thất Tùng. Gọi đặt bàn 0866 461 221.",
+    eyebrow="Phú Thủy · Phan Thiết",
+    tagline="Ăn là nhớ, nhớ là thương",
+    lead="Cơm thố & món ăn gia đình kiểu Việt, lẩu và đặc sản Phan Thiết. Hải sản, rau xanh chọn tươi theo ngày.",
+    badges=["4,8 ★ trên Google Maps", "Món ăn kèm cơm thố", "100.000–200.000 VNĐ/người"],
+    call="Gọi đặt bàn", dir="Chỉ đường", see_menu="Xem thực đơn",
+    addr_l="Địa chỉ", hours_l="Giờ mở cửa", book_l="Đặt bàn",
+    hours="Mở cửa từ 10:00", hours_link="Xem giờ chi tiết trên Google Maps",
+    feat_h="Món nổi bật & đặc sản Phan Thiết",
+    feat_sub="Lẩu thả và gỏi cá mai là hai món đặc trưng của Phan Thiết",
+    tag="Đặc sản Phan Thiết", from_tpl="từ {p}",
+    menu_h="Thực đơn",
+    menu_sub="Món dùng chung cho cả bàn, đã kèm cơm thố. Gọi thêm cơm tính riêng.",
+    photo="Xem menu bằng hình ảnh",
+    sizes=["Nhỏ", "Vừa", "Lớn"],
+    note="Món theo ngày tùy nguyên liệu, vui lòng hỏi nhân viên.",
+    map_h="Đường đến quán", map_sub="F45 Tôn Thất Tùng, P. Phú Thủy – gần đường Hùng Vương",
+    privacy="Chính sách bảo mật", bar=["Gọi", "Chỉ đường", "Zalo"],
+    switch="Xem trang này bằng tiếng Việt",
+),
+"en": dict(
+    title="Cơm Nhà Phan Thiết – Vietnamese Home Cooking & Phan Thiet Hotpot | Restaurant in Phan Thiet",
+    desc="Family-style Vietnamese restaurant in Phu Thuy, Phan Thiet: rice in a ceramic pot, braised dishes, fresh seafood and Phan Thiet 'lẩu thả' hotpot. 100,000–200,000 VND per person. English menu.",
+    eyebrow="Phu Thuy · Phan Thiet · Vietnam",
+    tagline="Taste it once, remember it always",
+    lead="Vietnamese home-style dishes served with pot rice, hotpots and Phan Thiet specialties. Seafood and greens bought fresh every day.",
+    badges=["4.8 ★ on Google Maps", "Every dish comes with pot rice", "100,000–200,000 VND per person"],
+    call="Call to book", dir="Directions", see_menu="See the menu",
+    addr_l="Address", hours_l="Opening hours", book_l="Reservations",
+    hours="Open from 10:00", hours_link="See full opening hours on Google Maps",
+    feat_h="Signature dishes & Phan Thiet specialties",
+    feat_sub="“Lẩu thả” hotpot and raw “mai” fish salad are Phan Thiet’s signature dishes",
+    tag="Phan Thiet specialty", from_tpl="from {p}",
+    menu_h="Menu",
+    menu_sub="Dishes are shared for the table and served with rice in a ceramic pot (cơm thố). Extra rice is charged separately.",
+    photo="View the photo menu",
+    sizes=["Small", "Medium", "Large"],
+    note="Daily specials depend on the catch of the day – please ask our staff.",
+    map_h="How to get here", map_sub="F45 Tôn Thất Tùng, Phú Thủy – near Hùng Vương Street",
+    privacy="Privacy policy", bar=["Call", "Directions", "Zalo"],
+    switch="View this page in English",
+),
+"zh": dict(
+    title="Cơm Nhà Phan Thiết 藩切家常饭 – 越南家常菜·瓦盅饭·藩切特色火锅",
+    desc="位于藩切富水坊的越南家常菜餐厅：瓦盅米饭、家常菜、新鲜海鲜和藩切特色“撒料火锅”。人均10万–20万越南盾，提供中文菜单。",
+    eyebrow="富水坊 · 藩切 · 越南",
+    tagline="吃过难忘，念念不忘",
+    lead="越南家常菜配瓦盅米饭、火锅及藩切特色菜。海鲜和蔬菜每日新鲜采购。",
+    badges=["Google 地图 4.8 ★", "每道菜均配瓦盅米饭", "人均 100,000–200,000 越南盾"],
+    call="电话订座", dir="导航", see_menu="查看菜单",
+    addr_l="地址", hours_l="营业时间", book_l="订座",
+    hours="10:00 开始营业", hours_link="在 Google 地图查看详细营业时间",
+    feat_h="招牌菜与藩切特色",
+    feat_sub="撒料火锅和生鱼沙拉是藩切最具代表性的美食",
+    tag="藩切特色", from_tpl="{p}起",
+    menu_h="菜单",
+    menu_sub="菜品适合多人分享，均配瓦盅米饭（cơm thố）。加饭另收费。",
+    photo="查看图片菜单",
+    sizes=["小", "中", "大"],
+    note="每日特色菜视当天食材而定，请咨询服务员。",
+    map_h="如何到达", map_sub="F45 Tôn Thất Tùng, 富水坊 (Phú Thủy) – 靠近雄王路 (Hùng Vương)",
+    privacy="隐私政策（越南语）", bar=["电话", "导航", "Zalo"],
+    switch="查看中文版",
+),
+"ru": dict(
+    title="Cơm Nhà Phan Thiết – вьетнамская домашняя кухня и хого по-фантьетски | Ресторан в Фантьете",
+    desc="Ресторан вьетнамской домашней кухни в Фу Тхюи, Фантьет: рис в керамическом горшочке, тушёные блюда, свежие морепродукты и фирменный хого «лау тха». 100 000–200 000 донгов на человека. Меню на русском.",
+    eyebrow="Фу Тхюи · Фантьет · Вьетнам",
+    tagline="Попробуешь — запомнишь, запомнишь — полюбишь",
+    lead="Вьетнамские домашние блюда с рисом в горшочке, хого и фирменные блюда Фантьета. Морепродукты и зелень — свежие каждый день.",
+    badges=["4,8 ★ в Google Картах", "Все блюда подаются с рисом в горшочке", "100 000–200 000 ₫ на человека"],
+    call="Позвонить", dir="Маршрут", see_menu="Смотреть меню",
+    addr_l="Адрес", hours_l="Часы работы", book_l="Бронирование",
+    hours="Открыто с 10:00", hours_link="Точное время работы в Google Картах",
+    feat_h="Фирменные блюда и специалитеты Фантьета",
+    feat_sub="Хого «лау тха» и салат из сырой рыбы «май» — визитная карточка Фантьета",
+    tag="Специалитет Фантьета", from_tpl="от {p}",
+    menu_h="Меню",
+    menu_sub="Блюда подаются на общий стол вместе с рисом в керамическом горшочке (cơm thố). Дополнительный рис — за отдельную плату.",
+    photo="Меню с фотографиями",
+    sizes=["Малый", "Средний", "Большой"],
+    note="Блюда дня зависят от свежего улова — уточняйте у персонала.",
+    map_h="Как добраться", map_sub="F45 Tôn Thất Tùng, Phú Thủy – рядом с улицей Hùng Vương",
+    privacy="Политика конфиденциальности (на вьетнамском)", bar=["Позвонить", "Маршрут", "Zalo"],
+    switch="Открыть на русском",
+),
+"ja": dict(
+    title="Cơm Nhà Phan Thiết – ベトナム家庭料理・土鍋ご飯・ファンティエット名物鍋 | ファンティエットのレストラン",
+    desc="ファンティエット・フートゥイ地区のベトナム家庭料理店。土鍋ご飯、煮物、新鮮な海鮮、名物「ラウター鍋」。お一人様10万〜20万ドン。日本語メニューあり。",
+    eyebrow="フートゥイ · ファンティエット · ベトナム",
+    tagline="一度食べたら忘れられない味",
+    lead="土鍋ご飯と一緒に楽しむベトナムの家庭料理、鍋料理、ファンティエット名物。海鮮と野菜は毎日新鮮に仕入れています。",
+    badges=["Googleマップ 4.8 ★", "全料理に土鍋ご飯付き", "お一人様 100,000〜200,000ドン"],
+    call="電話で予約", dir="道順", see_menu="メニューを見る",
+    addr_l="住所", hours_l="営業時間", book_l="ご予約",
+    hours="10:00から営業", hours_link="詳しい営業時間はGoogleマップで",
+    feat_h="おすすめ料理とファンティエット名物",
+    feat_sub="ラウター鍋と生魚サラダ（ゴイ・カーマイ）はファンティエットを代表する料理です",
+    tag="ファンティエット名物", from_tpl="{p}〜",
+    menu_h="メニュー",
+    menu_sub="料理はテーブルでシェアするスタイルで、土鍋ご飯（cơm thố）付きです。ご飯の追加は別料金です。",
+    photo="写真付きメニューを見る",
+    sizes=["小", "中", "大"],
+    note="本日のおすすめは仕入れにより変わります。スタッフにお尋ねください。",
+    map_h="アクセス", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương通りの近く",
+    privacy="プライバシーポリシー（ベトナム語）", bar=["電話", "道順", "Zalo"],
+    switch="日本語で見る",
+),
+"ko": dict(
+    title="Cơm Nhà Phan Thiết – 베트남 가정식·뚝배기 밥·판티엣 전골 | 판티엣 맛집",
+    desc="판티엣 푸투이에 있는 베트남 가정식 식당. 뚝배기 밥, 조림 요리, 신선한 해산물과 판티엣 명물 '러우타' 전골. 1인 10만~20만 동. 한국어 메뉴.",
+    eyebrow="푸투이 · 판티엣 · 베트남",
+    tagline="한 번 맛보면 잊을 수 없는 맛",
+    lead="뚝배기 밥과 함께 즐기는 베트남 가정식, 전골, 판티엣 명물 요리. 해산물과 채소는 매일 신선하게 준비합니다.",
+    badges=["구글 지도 4.8 ★", "모든 요리에 뚝배기 밥 포함", "1인 100,000~200,000동"],
+    call="전화 예약", dir="길찾기", see_menu="메뉴 보기",
+    addr_l="주소", hours_l="영업시간", book_l="예약",
+    hours="10:00부터 영업", hours_link="구글 지도에서 영업시간 확인",
+    feat_h="대표 메뉴 & 판티엣 명물",
+    feat_sub="러우타 전골과 생선회 샐러드는 판티엣을 대표하는 음식입니다",
+    tag="판티엣 명물", from_tpl="{p}부터",
+    menu_h="메뉴",
+    menu_sub="요리는 함께 나눠 먹는 스타일이며 뚝배기 밥(cơm thố)이 함께 나옵니다. 밥 추가는 별도 요금입니다.",
+    photo="사진 메뉴 보기",
+    sizes=["소", "중", "대"],
+    note="오늘의 특선은 재료 상황에 따라 달라집니다. 직원에게 문의해 주세요.",
+    map_h="오시는 길", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương 거리 근처",
+    privacy="개인정보 처리방침(베트남어)", bar=["전화", "길찾기", "Zalo"],
+    switch="한국어로 보기",
+),
+}
+
+# ---------------------------------------------------------------- MENU
+# mỗi món: (vi, en, zh, ru, ja, ko, giá nghìn đồng | (nhỏ, vừa, lớn))
+MENU = [
+ ("goi", "🥗", ("Gỏi", "Salads & starters", "凉拌沙拉", "Салаты и закуски", "サラダ・前菜", "샐러드·전채"), [
+  ("Gỏi xoài xanh tôm sú nướng", "Grilled tiger prawn & green mango salad", "青芒果烤虎虾沙拉", "Салат из зелёного манго с тигровыми креветками на гриле", "青マンゴーと焼きブラックタイガーのサラダ", "그린망고 구운 타이거새우 샐러드", 159),
+  ("Gỏi sứa dưa leo hành tây", "Crispy jellyfish & cucumber salad", "黄瓜洋葱拌海蜇", "Салат из медузы с огурцом и луком", "クラゲときゅうりのサラダ", "해파리 오이 양파 샐러드", 149),
+  ("Gỏi gà ta bắp chuối rau răm", "Free-range chicken & banana blossom salad", "香蓼芭蕉花拌土鸡", "Салат из домашней курицы с цветком банана", "地鶏とバナナの花のサラダ", "토종닭 바나나꽃 샐러드", 149),
+  ("Gỏi bắp bò rau càng cua mắm me", "Beef shank & paddy herb salad, tamarind dressing", "罗望子酱拌牛腱", "Салат из говяжьей голяшки с тамариндовой заправкой", "牛すね肉とハーブのタマリンドサラダ", "소 사태 허브 샐러드(타마린드 소스)", 149),
+  ("Gỏi cá mai Phan Thiết cuốn bánh tráng", "Phan Thiet raw “mai” fish salad with rice paper", "藩切生鱼沙拉配米纸卷", "Салат из сырой рыбы «май» по-фантьетски с рисовой бумагой", "ファンティエット名物 生魚サラダ ライスペーパー包み", "판티엣식 생선회 샐러드 라이스페이퍼 쌈", 169),
+ ]),
+ ("canh", "🍲", ("Canh", "Soups", "汤", "Супы", "スープ", "국·수프"), [
+  ("Canh chua cá bớp lá me non", "Cobia sour soup with young tamarind leaves", "嫩罗望子叶军曹鱼酸汤", "Кислый суп с кобией и молодыми листьями тамаринда", "スギ（魚）と若いタマリンド葉の酸味スープ", "코비아 새콤한 국(어린 타마린드 잎)", 149),
+  ("Canh sườn non củ sen cà rốt", "Pork rib soup with lotus root & carrot", "莲藕胡萝卜排骨汤", "Суп из свиных рёбрышек с корнем лотоса", "豚スペアリブと蓮根のスープ", "돼지갈비 연근 당근국", 139),
+  ("Canh bí đỏ nấu tôm đất", "Pumpkin & river shrimp soup", "南瓜河虾汤", "Тыквенный суп с речными креветками", "かぼちゃと川エビのスープ", "단호박 민물새우국", 109),
+  ("Canh hến nấu khế chua thì là", "Baby clam, starfruit & dill soup", "杨桃莳萝蚬子汤", "Суп из мелких моллюсков с карамболой и укропом", "シジミとスターフルーツ、ディルのスープ", "재첩 스타프루트 딜 국", 119),
+  ("Canh cua rau đay mồng tơi mướp hương", "Field crab soup with jute leaves & luffa", "田蟹野菜丝瓜汤", "Суп из полевого краба с джутовыми листьями и люффой", "田ガニと青菜、ヘチマのスープ", "논게 채소 수세미국", 119),
+ ]),
+ ("thit", "🍖", ("Món mặn về thịt", "Meat dishes", "肉类菜", "Мясные блюда", "肉料理", "고기 요리"), [
+  ("Thịt ba chỉ kho nước dừa trứng vịt", "Pork belly braised in coconut water with duck eggs", "椰汁卤五花肉配鸭蛋", "Свиная грудинка, тушённая в кокосовой воде, с утиными яйцами", "豚バラと鴨卵のココナッツ煮", "코코넛 워터 삼겹살 오리알 조림", 149),
+  ("Gà ta kho gừng tiêu xanh", "Free-range chicken braised with ginger & green peppercorns", "姜丝青胡椒焖土鸡", "Домашняя курица, тушённая с имбирём и зелёным перцем", "地鶏の生姜と青胡椒煮", "토종닭 생강 청후추 조림", 179),
+  ("Ba rọi cháy cạnh mắm ruốc sả", "Crispy pork belly with lemongrass & shrimp paste", "香茅虾酱煎五花肉", "Хрустящая свиная грудинка с лемонграссом и креветочной пастой", "カリカリ豚バラのレモングラス・エビ味噌炒め", "바삭한 삼겹살 레몬그라스 새우젓 볶음", 159),
+  ("Bò kho sả nghệ", "Beef braised with lemongrass & turmeric", "香茅姜黄焖牛肉", "Говядина, тушённая с лемонграссом и куркумой", "牛肉のレモングラスとターメリック煮", "소고기 레몬그라스 강황 조림", 199),
+  ("Sườn non ram mặn tỏi ớt", "Caramelised pork ribs with garlic & chilli", "蒜辣焦糖排骨", "Карамелизованные свиные рёбрышки с чесноком и чили", "豚スペアリブのにんにく唐辛子甘辛煮", "마늘 고추 돼지갈비 조림", 169),
+ ]),
+ ("ca", "🐟", ("Món mặn về cá", "Fish dishes", "鱼类菜", "Рыбные блюда", "魚料理", "생선 요리"), [
+  ("Cá bớp kho tộ tiêu xanh", "Clay-pot braised cobia with green peppercorns", "青胡椒砂锅焖军曹鱼", "Кобия, тушённая в глиняном горшке с зелёным перцем", "スギ（魚）の土鍋煮 青胡椒風味", "코비아 뚝배기 조림(청후추)", 199),
+  ("Cá nục kho thơm ớt xiêm", "Round scad braised with pineapple & bird’s eye chilli", "菠萝辣椒焖鲹鱼", "Ставрида, тушённая с ананасом и острым перцем", "ムロアジのパイナップル唐辛子煮", "전갱이 파인애플 고추 조림", 149),
+  ("Cá thu sốt cà chua hành thì là", "Mackerel in tomato & dill sauce", "番茄莳萝汁马鲛鱼", "Скумбрия в томатном соусе с укропом", "サワラのトマト・ディルソース", "삼치 토마토 딜 소스", 189),
+  ("Cá lóc kho nghệ", "Snakehead fish braised with turmeric", "姜黄焖黑鱼", "Змееголов, тушённый с куркумой", "雷魚のターメリック煮", "가물치 강황 조림", 169),
+  ("Cá chim biển chiên mắm xoài", "Crispy pomfret with green mango fish sauce", "青芒鱼露炸鲳鱼", "Хрустящий морской помфрет с соусом из зелёного манго", "マナガツオの揚げ物 青マンゴーソース", "바삭한 병어 튀김 그린망고 소스", 229),
+ ]),
+ ("xao", "🦐", ("Thịt / Hải sản xào", "Wok-fried meat & seafood", "小炒肉类·海鲜", "Жареное мясо и морепродукты", "肉・海鮮の炒め物", "고기·해산물 볶음"), [
+  ("Mực lá xào sa tế cần tây", "Squid stir-fried with sate & celery", "沙爹西芹炒鱿鱼", "Кальмар, жаренный с сате и сельдереем", "イカのサテー炒め セロリ添え", "오징어 사테 셀러리 볶음", 189),
+  ("Bò xào lá lốt hành tây", "Beef stir-fried with lolot leaves & onion", "假蒟叶洋葱炒牛肉", "Говядина, жаренная с листьями лолот и луком", "牛肉とロロット葉、玉ねぎの炒め物", "소고기 롯잎 양파 볶음", 199),
+  ("Sò điệp xào măng tây tỏi bơ", "Scallops with asparagus & garlic butter", "蒜香黄油芦笋炒扇贝", "Гребешки со спаржей в чесночном масле", "ホタテとアスパラのガーリックバター炒め", "가리비 아스파라거스 갈릭버터 볶음", 249),
+  ("Ba chỉ heo xào dưa chua", "Pork belly with pickled mustard greens", "酸菜炒五花肉", "Свиная грудинка с квашеной горчичной зеленью", "豚バラと高菜漬けの炒め物", "삼겹살 갓절임 볶음", 149),
+  ("Tôm sú xào bông thiên lý", "Tiger prawns with tonkin jasmine flowers", "夜来香花炒虎虾", "Тигровые креветки с цветами телосмы", "ブラックタイガーとテロスマの花炒め", "타이거새우 텔로스마꽃 볶음", 209),
+ ]),
+ ("rau", "🥬", ("Rau xào", "Stir-fried vegetables", "炒时蔬", "Жареные овощи", "野菜炒め", "채소 볶음"), [
+  ("Bông bí xào tỏi", "Pumpkin blossoms with garlic", "蒜炒南瓜花", "Цветы тыквы с чесноком", "かぼちゃの花のにんにく炒め", "호박꽃 마늘 볶음", 89),
+  ("Rau muống xào tỏi chảo nóng", "Water spinach with garlic", "蒜蓉炒空心菜", "Водяной шпинат с чесноком", "空芯菜のにんにく炒め", "공심채 마늘 볶음", 79),
+  ("Cải thìa nấm đông cô xào dầu hào", "Bok choy & shiitake in oyster sauce", "蚝油香菇炒小白菜", "Бок-чой и шиитаке в устричном соусе", "チンゲン菜と椎茸のオイスターソース炒め", "청경채 표고버섯 굴소스 볶음", 99),
+  ("Đậu bắp xào chao sa tế nhẹ", "Okra with fermented bean curd & sate", "腐乳沙爹炒秋葵", "Бамия с ферментированным тофу и сате", "オクラの腐乳サテー炒め", "오크라 삭힌 두부 사테 볶음", 89),
+  ("Bông cải xanh xào tỏi ớt khô", "Broccoli with garlic & dried chilli", "干辣椒蒜炒西兰花", "Брокколи с чесноком и сушёным чили", "ブロッコリーのにんにく唐辛子炒め", "브로콜리 마늘 건고추 볶음", 99),
+ ]),
+ ("lau", "🔥", ("Lẩu", "Hotpot", "火锅", "Хого (суп-фондю)", "鍋料理", "전골"), [
+  ("Lẩu thả Phan Thiết phiên bản gia đình", "Phan Thiet “lẩu thả” heritage hotpot (family style)", "藩切特色撒料火锅（家庭版）", "Фантьетский хого «лау тха» (семейный)", "ファンティエット名物「ラウター」鍋（ファミリー版）", "판티엣 전통 '러우타' 전골(가족용)", (259, 379, 469)),
+  ("Lẩu cá bớp lá giang", "Cobia hotpot with sour giang leaves", "酸藤叶军曹鱼火锅", "Хого с кобией и кислыми листьями жианг", "スギ（魚）と酸味の葉の鍋", "코비아 새콤한 잎 전골", (249, 369, 469)),
+  ("Lẩu hải sản chua cay", "Spicy & sour seafood hotpot", "酸辣海鲜火锅", "Кисло-острый хого с морепродуктами", "海鮮の酸辣鍋", "새콤 매콤 해산물 전골", (279, 369, 469)),
+  ("Lẩu gà lá é", "Chicken hotpot with lemon basil", "柠檬罗勒鸡肉火锅", "Хого с курицей и лимонным базиликом", "鶏肉とレモンバジルの鍋", "닭고기 레몬바질 전골", (229, 319, 419)),
+  ("Lẩu riêu cua bắp bò", "Crab paste & beef shank hotpot", "蟹膏牛腱火锅", "Хого с крабовой пастой и говяжьей голяшкой", "カニ味噌と牛すね肉の鍋", "게살 소 사태 전골", (259, 349, 439)),
+ ]),
+ ("dacbiet", "⭐", ("Món theo ngày", "Today’s specials", "每日特色菜", "Блюда дня", "本日のおすすめ", "오늘의 특선"), [
+  ("Tôm nướng muối ớt", "Grilled shrimp with chilli salt", "椒盐烤虾", "Креветки на гриле с солью и чили", "エビの塩唐辛子焼き", "새우 소금고추 구이", 129),
+  ("Mực lá nướng sa tế", "Grilled squid with satay", "沙爹烤鱿鱼", "Кальмар на гриле с сате", "イカのサテー焼き", "오징어 사테 구이", 249),
+  ("Mẹt cá chim nướng", "Grilled pomfret platter", "烤鲳鱼拼盘", "Помфрет на гриле (сет)", "マナガツオの焼き物プレート", "병어 구이 플래터", 219),
+  ("Mẹt chả cuốn cá trích", "Herring fish roll platter", "鲱鱼卷拼盘", "Сет рулетов с сельдью", "ニシンの包み料理プレート", "청어 쌈 플래터", 219),
+  ("Mực lá hấp gừng", "Steamed squid with ginger", "姜蒸鱿鱼", "Кальмар на пару с имбирём", "イカの生姜蒸し", "오징어 생강찜", 249),
+  ("Vịt tiềm", "Herbal braised duck", "药膳炖鸭", "Утка, тушённая с травами", "鴨の薬膳煮込み", "한방 오리찜", 259),
+  ("Rau củ luộc kho quẹt", "Boiled vegetables with caramelised dip", "水煮时蔬配焦糖酱", "Отварные овощи с карамельным соусом", "茹で野菜 甘辛だれ添え", "데친 채소와 캐러멜 소스", 89),
+  ("Mắm chưng", "Steamed fermented fish custard", "蒸鱼酱蛋羹", "Паровой омлет с ферментированной рыбой", "発酵魚の蒸し卵", "발효 생선 계란찜", 49),
+ ]),
+ ("trangmieng", "🍮", ("Tráng miệng", "Desserts", "甜品", "Десерты", "デザート", "디저트"), [
+  ("Sữa chua nhà làm", "Homemade yogurt", "自制酸奶", "Домашний йогурт", "自家製ヨーグルト", "수제 요거트", 12),
+  ("Sữa bắp nhà làm", "Homemade corn milk", "自制玉米奶", "Домашнее кукурузное молоко", "自家製コーンミルク", "수제 옥수수 우유", 15),
+  ("Chè dưỡng nhan", "Herbal sweet soup", "养颜甜汤", "Травяной сладкий суп «че»", "美容薬膳チェー", "한방 디저트 수프(쩨)", 25),
+  ("Bánh flan nhà làm", "Homemade palm sugar flan", "自制椰糖布丁", "Домашний флан с пальмовым сахаром", "自家製パームシュガープリン", "수제 팜슈거 푸딩", 25),
+ ]),
+ ("uong", "🥤", ("Thức uống", "Drinks", "饮品", "Напитки", "ドリンク", "음료"), [
+  ("Chanh muối · Sương sáo hạt chia · Trà tắc", "Salted lime · Grass jelly & chia · Kumquat iced tea", "咸柠檬汁 · 仙草奇亚籽 · 金桔冰茶", "Солёный лайм · Травяное желе с чиа · Чай с кумкватом", "塩レモン・仙草チアシード・金柑アイスティー", "소금 라임 · 선초 젤리 치아씨드 · 금귤 아이스티", 20),
+  ("Đá me", "Tamarind iced drink", "罗望子冰饮", "Тамариндовый напиток со льдом", "タマリンドドリンク", "타마린드 음료", 35),
+  ("Nước ép dưa hấu · Nước ép thơm", "Watermelon juice · Pineapple juice", "西瓜汁 · 菠萝汁", "Арбузный сок · Ананасовый сок", "スイカジュース・パイナップルジュース", "수박 주스 · 파인애플 주스", 30),
+  ("Dừa xiêm tươi", "Fresh coconut", "新鲜椰子", "Свежий кокос", "フレッシュココナッツ", "생 코코넛", 20),
+  ("Coke · Coke Light · Sprite · 7up", "Coke · Coke Light · Sprite · 7up", "可乐 · 轻怡可乐 · 雪碧 · 七喜", "Coca-Cola · Coca-Cola Light · Sprite · 7Up", "コーラ・コーラライト・スプライト・セブンアップ", "콜라 · 콜라 라이트 · 스프라이트 · 세븐업", 15),
+  ("Trà bình · Nước khoáng", "Iced tea (pot) · Mineral water", "冰茶（壶）· 矿泉水", "Чай со льдом (чайник) · Минеральная вода", "アイスティー（ポット）・ミネラルウォーター", "아이스티(주전자) · 생수", 10),
+  ("Tiger bạc 250ml", "Tiger Crystal beer 250ml", "老虎水晶啤酒 250ml", "Пиво Tiger Crystal 250 мл", "タイガークリスタル（ビール）250ml", "타이거 크리스탈 맥주 250ml", 19),
+  ("Heineken 250ml", "Heineken beer 250ml", "喜力啤酒 250ml", "Пиво Heineken 250 мл", "ハイネケン 250ml", "하이네켄 250ml", 22),
+ ]),
+]
+
+# món nổi bật có ảnh: (ảnh, mã danh mục, chỉ số món, là đặc sản?)
+FEATURED = [("lau-tha", "lau", 0, True), ("goi-ca-mai", "goi", 4, True),
+            ("ca-chim", "ca", 4, False), ("suon-ram", "thit", 4, False)]
+
+ICON = {
+ "phone": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+ "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+ "chat": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>',
+ "clock": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg>',
+ "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>',
+}
+
+LI = LANGS.index
+
+
+def e(s):
+    return html.escape(s, quote=True)
+
+
+def page_url(lang):
+    return SITE + ("/" if lang == "vi" else f"/{lang}/")
+
+
+def render(lang):
+    t = UI[lang]
+    i = LI(lang)
+    head_font, body_font, head_fam, body_fam = FONTS[lang]
+    fonts = (f"https://fonts.googleapis.com/css2?family={head_font}&family={body_font}"
+             "&display=swap")
+    if lang == "vi":
+        fonts += "&subset=vietnamese"
+
+    def names(item):
+        primary = item[i]
+        secondary = item[1] if lang == "vi" else item[0]
+        return primary, secondary
+
+    # language switcher
+    langs = "".join(
+        f'<a href="{"/" if l == "vi" else f"/{l}/"}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}"'
+        f' class="lang{" on" if l == lang else ""}" data-lang="{l}">{LANG_LABEL[l]}</a>'
+        for l in LANGS)
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{page_url(l)}">' for l in LANGS
+    ) + f'\n<link rel="alternate" hreflang="x-default" href="{page_url("vi")}">'
+
+    cats = {c[0]: c for c in MENU}
+
+    # featured cards
+    feat = []
+    for img, cid, idx, special in FEATURED:
+        item = cats[cid][3][idx]
+        p_name, s_name = names(item)
+        pr = item[6]
+        ptxt = t["from_tpl"].format(p=price(pr[0], lang)) if isinstance(pr, tuple) else price(pr, lang)
+        tag = f'<span class="tag">{e(t["tag"])}</span>' if special else ""
+        feat.append(
+            f'<a class="feat" href="#{cid}"><div class="ph"><img src="/img/{img}.webp" alt="{e(p_name)}"'
+            f' loading="lazy" width="900" height="680">{tag}</div><div class="fb"><strong>{e(p_name)}</strong>'
+            f'<span class="sec">{e(s_name)}</span><span class="fp">{ptxt}</span></div></a>')
+
+    # menu
+    chips, blocks = [], []
+    for cid, emo, cnames, items in MENU:
+        chips.append(f'<a href="#{cid}" class="chip" data-cat="{cid}"><span>{emo}</span>{e(cnames[i])}</a>')
+        rows = []
+        for it in items:
+            p_name, s_name = names(it)
+            pr = it[6]
+            if isinstance(pr, tuple):
+                ptxt = "".join(f'<span class="sz"><em>{e(t["sizes"][k])}</em>{price(v, lang)}</span>'
+                               for k, v in enumerate(pr))
+                cls = "item hot"
+            else:
+                ptxt = price(pr, lang)
+                cls = "item"
+            rows.append(f'<li class="{cls}"><div class="nm"><strong>{e(p_name)}</strong>'
+                        f'<span class="sec">{e(s_name)}</span></div><div class="pr">{ptxt}</div></li>')
+        sub = f'<small>{e(cnames[1])}</small>' if lang == "vi" else f'<small>{e(cnames[0])}</small>'
+        note = f'<p class="note">{e(t["note"])}</p>' if cid == "dacbiet" else ""
+        blocks.append(f'<section class="cat" id="{cid}"><h3><span class="emo">{emo}</span>{e(cnames[i])}{sub}</h3>'
+                      f'<ul>{"".join(rows)}</ul>{note}</section>')
+
+    badges = "".join(f'<span class="badge">{e(b)}</span>' for b in t["badges"])
+    ld = {
+        "@context": "https://schema.org", "@type": "Restaurant", "name": "Cơm Nhà Phan Thiết",
+        "url": page_url(lang), "menu": page_url(lang) + "#menu", "telephone": TEL,
+        "servesCuisine": ["Vietnamese"], "priceRange": "100.000–200.000 VNĐ",
+        "image": SITE + "/img/lau-tha.webp", "inLanguage": HTML_LANG[lang],
+        "address": {"@type": "PostalAddress", "streetAddress": "F45 Tôn Thất Tùng",
+                    "addressLocality": "Phường Phú Thủy", "addressRegion": "Lâm Đồng",
+                    "postalCode": "77120", "addressCountry": "VN"},
+    }
+    switch_strings = {l: UI[l]["switch"] for l in LANGS if l != "vi"}
+
+    return f"""<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(t["title"])}</title>
+<meta name="description" content="{e(t["desc"])}">
+<meta name="theme-color" content="#8e1b1b">
+<link rel="canonical" href="{page_url(lang)}">
+{alternates}
+<meta property="og:title" content="{e(t["title"])}">
+<meta property="og:description" content="{e(t["desc"])}">
+<meta property="og:image" content="{SITE}/img/lau-tha.webp">
+<meta property="og:url" content="{page_url(lang)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="/assets/site.css">
+<style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body data-lang="{lang}">
+
+<div class="topbar"><div class="wrap tb">
+  <a class="brand" href="{"/" if lang == "vi" else f"/{lang}/"}">Cơm Nhà <b>Phan Thiết</b></a>
+  <nav class="langs" aria-label="Language">{langs}</nav>
+</div></div>
+<div id="suggest" class="suggest" hidden></div>
+
+<header class="hero"><div class="wrap hg">
+  <div class="htext">
+    <div class="eyebrow">{e(t["eyebrow"])}</div>
+    <h1>Cơm Nhà Phan Thiết</h1>
+    <p class="tagline">{e(t["tagline"])}</p>
+    <p class="lead">{e(t["lead"])}</p>
+    <div class="badges">{badges}</div>
+    <div class="cta">
+      <a class="btn primary" href="tel:{TEL}">{ICON["phone"]}<span>{e(t["call"])}<small>{TEL_TXT}</small></span></a>
+      <a class="btn ghost" href="{MAPS}" target="_blank" rel="noopener">{ICON["pin"]}<span>{e(t["dir"])}</span></a>
+      <a class="btn link" href="#menu">{ICON["menu"]}<span>{e(t["see_menu"])}</span></a>
+    </div>
+  </div>
+  <div class="hphoto"><img src="/img/lau-tha.webp" alt="{e(cats["lau"][3][0][i])}" width="630" height="430" fetchpriority="high"></div>
+</div></header>
+
+<main class="wrap">
+  <div class="info">
+    <div class="card">{ICON["pin"]}<div><h4>{e(t["addr_l"])}</h4><p>{e(ADDRESS)}</p></div></div>
+    <div class="card">{ICON["clock"]}<div><h4>{e(t["hours_l"])}</h4><p>{e(t["hours"])}<br><a href="{MAPS}" target="_blank" rel="noopener">{e(t["hours_link"])} →</a></p></div></div>
+    <div class="card">{ICON["phone"]}<div><h4>{e(t["book_l"])}</h4><p><a href="tel:{TEL}">{TEL_TXT}</a> · <a href="{ZALO}">Zalo</a></p></div></div>
+  </div>
+
+  <section class="featured">
+    <h2>{e(t["feat_h"])}</h2>
+    <p class="sub">{e(t["feat_sub"])}</p>
+    <div class="fgrid">{"".join(feat)}</div>
+  </section>
+
+  <section id="menu" class="menu">
+    <h2>{e(t["menu_h"])}</h2>
+    <p class="sub">{e(t["menu_sub"])} <a href="{PHOTO_MENU}">{e(t["photo"])} →</a></p>
+    <nav class="chips" id="chips">{"".join(chips)}</nav>
+    {"".join(blocks)}
+  </section>
+
+  <section class="mapsec">
+    <h2>{e(t["map_h"])}</h2>
+    <p class="sub">{e(t["map_sub"])}</p>
+    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map" src="{MAP_EMBED}"></iframe>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fbrand">Cơm Nhà <b>Phan Thiết</b></div>
+  <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
+  <p><a href="/chinh-sach-bao-mat/">{e(t["privacy"])}</a></p>
+</div></footer>
+
+<nav class="bar">
+  <a class="b-call" href="tel:{TEL}">{ICON["phone"]}<span>{e(t["bar"][0])}</span></a>
+  <a class="b-dir" href="{MAPS}" target="_blank" rel="noopener">{ICON["pin"]}<span>{e(t["bar"][1])}</span></a>
+  <a class="b-zalo" href="{ZALO}">{ICON["chat"]}<span>{e(t["bar"][2])}</span></a>
+</nav>
+
+<script>window.SWITCH={json.dumps(switch_strings, ensure_ascii=False)};</script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def main():
+    for lang in LANGS:
+        out_dir = ROOT if lang == "vi" else os.path.join(ROOT, lang)
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(render(lang))
+        print("ok", lang)
+
+
+if __name__ == "__main__":
+    main()
