@@ -121,7 +121,7 @@ UI = {
     sizes=["小", "中", "大"],
     note="每日特色菜视当天食材而定，请咨询服务员。",
     map_h="如何到达", map_sub="F45 Tôn Thất Tùng, 富水坊 (Phú Thủy) – 靠近雄王路 (Hùng Vương)",
-    privacy="隐私政策（越南语）", bar=["电话", "导航", "Zalo"],
+    privacy="隐私政策", bar=["电话", "导航", "Zalo"],
     switch="查看中文版",
 ),
 "ru": dict(
@@ -143,7 +143,7 @@ UI = {
     sizes=["Малый", "Средний", "Большой"],
     note="Блюда дня зависят от свежего улова — уточняйте у персонала.",
     map_h="Как добраться", map_sub="F45 Tôn Thất Tùng, Phú Thủy – рядом с улицей Hùng Vương",
-    privacy="Политика конфиденциальности (на вьетнамском)", bar=["Позвонить", "Маршрут", "Zalo"],
+    privacy="Политика конфиденциальности", bar=["Позвонить", "Маршрут", "Zalo"],
     switch="Открыть на русском",
 ),
 "ja": dict(
@@ -165,7 +165,7 @@ UI = {
     sizes=["小", "中", "大"],
     note="本日のおすすめは仕入れにより変わります。スタッフにお尋ねください。",
     map_h="アクセス", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương通りの近く",
-    privacy="プライバシーポリシー（ベトナム語）", bar=["電話", "道順", "Zalo"],
+    privacy="プライバシーポリシー", bar=["電話", "道順", "Zalo"],
     switch="日本語で見る",
 ),
 "ko": dict(
@@ -187,7 +187,7 @@ UI = {
     sizes=["소", "중", "대"],
     note="오늘의 특선은 재료 상황에 따라 달라집니다. 직원에게 문의해 주세요.",
     map_h="오시는 길", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương 거리 근처",
-    privacy="개인정보 처리방침(베트남어)", bar=["전화", "길찾기", "Zalo"],
+    privacy="개인정보 처리방침", bar=["전화", "길찾기", "Zalo"],
     switch="한국어로 보기",
 ),
 }
@@ -293,6 +293,148 @@ def e(s):
 
 def page_url(lang):
     return SITE + ("/" if lang == "vi" else f"/{lang}/")
+
+
+def home_path(lang):
+    return "/" if lang == "vi" else f"/{lang}/"
+
+
+def privacy_path(lang):
+    return "/chinh-sach-bao-mat/" if lang == "vi" else f"/{lang}/privacy/"
+
+
+# ---------------------------------------------------------------- PRIVACY
+# mỗi mục: (tiêu đề, [đoạn văn | ("tên", "nội dung")])
+GPOL = "https://policies.google.com/privacy?hl="
+PRIVACY = {
+"vi": dict(h="Chính sách bảo mật", upd="Cập nhật: 30/11/2026", back="← Về trang Cơm Nhà Phan Thiết",
+  gp="Chính sách quyền riêng tư của Google", contact="Mọi câu hỏi về chính sách này, vui lòng liên hệ:",
+  s=[("1. Thông tin chúng tôi thu thập trên website",
+      ["Website này chỉ hiển thị thực đơn và thông tin liên hệ của quán. Chúng tôi không yêu cầu bạn đăng ký tài khoản, không có biểu mẫu nhập thông tin và không bán hàng trực tuyến."]),
+     ("2. Dịch vụ bên thứ ba",
+      [("Google Maps", "bản đồ nhúng do Google cung cấp và tuân theo {gp}."),
+       ("Google Ads", "khi bạn đến từ quảng cáo của quán, Google có thể ghi nhận lượt nhấp theo chính sách của Google."),
+       ("Zalo / điện thoại", "khi bạn bấm nút Gọi hoặc Zalo, cuộc trò chuyện diễn ra trực tiếp trên ứng dụng tương ứng.")]),
+     ("3. Ứng dụng báo cáo nội bộ",
+      ["Cơm Nhà Phan Thiết sử dụng một ứng dụng nội bộ (\"CNPT Ads Report\") để đọc số liệu quảng cáo từ chính tài khoản Google Ads của quán, phục vụ việc báo cáo và tối ưu quảng cáo. Ứng dụng chỉ truy cập dữ liệu của tài khoản thuộc sở hữu của quán, không thu thập dữ liệu của khách hàng và không chia sẻ dữ liệu cho bên thứ ba."]),
+     ("4. Liên hệ", None)]),
+"en": dict(h="Privacy policy", upd="Last updated: 30 November 2026", back="← Back to Cơm Nhà Phan Thiết",
+  gp="Google Privacy Policy", contact="If you have any questions about this policy, please contact us:",
+  s=[("1. Information we collect on this website",
+      ["This website only shows our menu and contact details. We do not ask you to create an account, there are no forms to fill in, and we do not sell anything online."]),
+     ("2. Third-party services",
+      [("Google Maps", "the embedded map is provided by Google and is subject to the {gp}."),
+       ("Google Ads", "when you arrive from one of our ads, Google may record the click under its own policies."),
+       ("Zalo / phone", "when you tap Call or Zalo, the conversation takes place directly in that app.")]),
+     ("3. Internal reporting app",
+      ["Cơm Nhà Phan Thiết uses an internal app (\"CNPT Ads Report\") to read advertising statistics from the restaurant’s own Google Ads account for reporting and optimisation. The app only accesses the account owned by the restaurant, collects no customer data and shares no data with third parties."]),
+     ("4. Contact", None)]),
+"zh": dict(h="隐私政策", upd="更新日期：2026年11月30日", back="← 返回 Cơm Nhà Phan Thiết",
+  gp="《Google 隐私权政策》", contact="如对本政策有任何疑问，请联系：",
+  s=[("1. 本网站收集的信息",
+      ["本网站仅展示本店的菜单和联系方式。我们不要求您注册账户，没有需要填写的表单，也不进行在线销售。"]),
+     ("2. 第三方服务",
+      [("Google 地图", "嵌入的地图由 Google 提供，适用{gp}。"),
+       ("Google Ads", "当您通过本店广告访问时，Google 可能会依据其政策记录点击。"),
+       ("Zalo / 电话", "当您点击“电话”或“Zalo”时，沟通将直接在相应的应用中进行。")]),
+     ("3. 内部报告应用",
+      ["Cơm Nhà Phan Thiết 使用一款内部应用（“CNPT Ads Report”）读取本店自有 Google Ads 账户的广告数据，用于报告和优化广告。该应用仅访问本店拥有的账户，不收集任何顾客数据，也不向第三方共享数据。"]),
+     ("4. 联系方式", None)]),
+"ru": dict(h="Политика конфиденциальности", upd="Обновлено: 30 ноября 2026 г.", back="← Вернуться на сайт Cơm Nhà Phan Thiết",
+  gp="Политикой конфиденциальности Google", contact="По вопросам, связанным с этой политикой, обращайтесь:",
+  s=[("1. Какие данные собирает сайт",
+      ["Сайт только показывает меню и контактные данные ресторана. Мы не просим регистрироваться, на сайте нет форм для заполнения, и мы ничего не продаём онлайн."]),
+     ("2. Сторонние сервисы",
+      [("Google Карты", "встроенная карта предоставляется Google и регулируется {gp}."),
+       ("Google Ads", "если вы перешли по нашей рекламе, Google может зафиксировать клик в соответствии со своими правилами."),
+       ("Zalo / телефон", "при нажатии «Позвонить» или «Zalo» общение происходит напрямую в соответствующем приложении.")]),
+     ("3. Внутреннее приложение для отчётов",
+      ["Cơm Nhà Phan Thiết использует внутреннее приложение («CNPT Ads Report») для чтения рекламной статистики собственного аккаунта Google Ads ресторана в целях отчётности и оптимизации. Приложение имеет доступ только к аккаунту ресторана, не собирает данные клиентов и не передаёт данные третьим лицам."]),
+     ("4. Контакты", None)]),
+"ja": dict(h="プライバシーポリシー", upd="最終更新日：2026年11月30日", back="← Cơm Nhà Phan Thiết トップへ戻る",
+  gp="Googleのプライバシーポリシー", contact="本ポリシーに関するお問い合わせ：",
+  s=[("1. 本サイトで収集する情報",
+      ["本サイトは当店のメニューと連絡先を掲載しているのみです。アカウント登録や入力フォームはなく、オンライン販売も行っていません。"]),
+     ("2. 第三者サービス",
+      [("Googleマップ", "埋め込み地図はGoogleが提供しており、{gp}が適用されます。"),
+       ("Google広告", "当店の広告から来訪された場合、Googleが同社のポリシーに基づきクリックを記録することがあります。"),
+       ("Zalo／電話", "「電話」または「Zalo」をタップすると、やり取りは各アプリ上で直接行われます。")]),
+     ("3. 社内レポート用アプリ",
+      ["Cơm Nhà Phan Thiếtは、当店が所有するGoogle広告アカウントの広告データを読み取り、レポート作成と広告の最適化に利用する社内アプリ（「CNPT Ads Report」）を使用しています。本アプリは当店所有のアカウントのみにアクセスし、お客様のデータを収集せず、第三者とデータを共有しません。"]),
+     ("4. お問い合わせ", None)]),
+"ko": dict(h="개인정보 처리방침", upd="최종 업데이트: 2026년 11월 30일", back="← Cơm Nhà Phan Thiết 홈으로",
+  gp="Google 개인정보처리방침", contact="본 방침에 관한 문의:",
+  s=[("1. 웹사이트에서 수집하는 정보",
+      ["이 웹사이트는 식당의 메뉴와 연락처만 보여 줍니다. 회원 가입이나 입력 양식이 없으며 온라인 판매도 하지 않습니다."]),
+     ("2. 제3자 서비스",
+      [("구글 지도", "삽입된 지도는 Google이 제공하며 {gp}이 적용됩니다."),
+       ("구글 광고", "식당 광고를 통해 방문하신 경우 Google이 자체 정책에 따라 클릭을 기록할 수 있습니다."),
+       ("Zalo / 전화", "'전화' 또는 'Zalo' 버튼을 누르면 대화는 해당 앱에서 직접 이루어집니다.")]),
+     ("3. 내부 보고용 앱",
+      ["Cơm Nhà Phan Thiết은 식당 소유의 Google Ads 계정에서 광고 데이터를 읽어 보고 및 광고 최적화에 활용하는 내부 앱(\"CNPT Ads Report\")을 사용합니다. 이 앱은 식당 소유 계정에만 접근하며, 고객 데이터를 수집하지 않고 제3자와 데이터를 공유하지 않습니다."]),
+     ("4. 문의", None)]),
+}
+GP_HL = {"vi": "vi", "en": "en", "zh": "zh-CN", "ru": "ru", "ja": "ja", "ko": "ko"}
+
+
+def render_privacy(lang):
+    p = PRIVACY[lang]
+    t = UI[lang]
+    head_font, body_font, head_fam, body_fam = FONTS[lang]
+    fonts = f"https://fonts.googleapis.com/css2?family={head_font}&family={body_font}&display=swap"
+    gp = f'<a href="{GPOL}{GP_HL[lang]}" target="_blank" rel="noopener">{e(p["gp"])}</a>'
+    langs = "".join(
+        f'<a href="{privacy_path(l)}" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}"'
+        f' class="lang{" on" if l == lang else ""}" data-lang="{l}" title="{LANG_LABEL[l]}">'
+        f'<span class="ll">{LANG_LABEL[l]}</span><span class="ls">{LANG_SHORT[l]}</span></a>'
+        for l in LANGS)
+    alternates = "\n".join(
+        f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE}{privacy_path(l)}">' for l in LANGS)
+    body = []
+    for title, content in p["s"]:
+        body.append(f"<h2>{e(title)}</h2>")
+        if content is None:
+            body.append(f'<p>{e(p["contact"])} <a href="tel:{TEL}">{TEL_TXT}</a> · {e(ADDRESS)}</p>')
+        elif isinstance(content[0], tuple):
+            lis = "".join(f'<li><strong>{e(n)}:</strong> {e(txt).replace("{gp}", gp)}</li>' for n, txt in content)
+            body.append(f"<ul>{lis}</ul>")
+        else:
+            body.extend(f"<p>{e(x)}</p>" for x in content)
+    return f"""<!DOCTYPE html>
+<html lang="{HTML_LANG[lang]}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{e(p["h"])} – Cơm Nhà Phan Thiết</title>
+<link rel="canonical" href="{SITE}{privacy_path(lang)}">
+{alternates}
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="/assets/site.css">
+<style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}</style>
+</head>
+<body data-lang="{lang}" class="policy-page">
+<div class="topbar"><div class="wrap tb">
+  <a class="brand" href="{home_path(lang)}" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48"></a>
+  <nav class="langs" aria-label="Language">{langs}</nav>
+</div></div>
+<main class="wrap policy">
+  <h1>{e(p["h"])}</h1>
+  <p class="upd">Cơm Nhà Phan Thiết · {e(p["upd"])}</p>
+  {"".join(body)}
+  <p class="backlink"><a href="{home_path(lang)}">{e(p["back"])}</a></p>
+</main>
+<footer><div class="wrap">
+  <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
+  <p class="ftag">{e(t["tagline"])}</p>
+  <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
+</div></footer>
+</body>
+</html>
+"""
 
 
 def render(lang):
@@ -446,7 +588,7 @@ def render(lang):
   <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
   <p class="ftag">{e(t["tagline"])}</p>
   <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
-  <p><a href="/chinh-sach-bao-mat/">{e(t["privacy"])}</a></p>
+  <p><a href="{privacy_path(lang)}">{e(t["privacy"])}</a></p>
 </div></footer>
 
 <nav class="bar">
@@ -468,6 +610,10 @@ def main():
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render(lang))
+        pdir = os.path.join(ROOT, privacy_path(lang).strip("/").replace("/", os.sep))
+        os.makedirs(pdir, exist_ok=True)
+        with open(os.path.join(pdir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(render_privacy(lang))
         print("ok", lang)
 
 
