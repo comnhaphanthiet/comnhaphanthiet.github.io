@@ -17,6 +17,19 @@ XMAS_LIGHTS = '<div class="xlights" aria-hidden="true"><i></i><i></i></div>' if 
 LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.png" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
             + '<span class="snow" aria-hidden="true">' + "<i></i>" * 8 + "</span>") if XMAS else            '<img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48">'
 PHOTO_MENU = SITE + "/menu-comnhaphanthiet/"
+GEO = (10.93805, 108.12387)
+SAME_AS = ["https://www.facebook.com/profile.php?id=61578522723072",
+           "https://www.instagram.com/comnhaphanthiet/",
+           "https://www.tiktok.com/@comnhaphanthiet"]
+OG_LOCALE = {"vi": "vi_VN", "en": "en_US", "zh": "zh_CN", "ru": "ru_RU", "ja": "ja_JP", "ko": "ko_KR"}
+PRIV_DESC = {
+    "vi": "Chính sách bảo mật của website Cơm Nhà Phan Thiết: dữ liệu nào được thu thập, cách sử dụng và cách liên hệ.",
+    "en": "Privacy policy of the Cơm Nhà Phan Thiết website: what data is collected, how it is used and how to contact us.",
+    "zh": "Cơm Nhà Phan Thiết 网站隐私政策：收集哪些数据、如何使用以及联系方式。",
+    "ru": "Политика конфиденциальности сайта Cơm Nhà Phan Thiết: какие данные собираются, как используются и как с нами связаться.",
+    "ja": "Cơm Nhà Phan Thiết ウェブサイトのプライバシーポリシー：収集するデータ、利用方法、お問い合わせ先。",
+    "ko": "Cơm Nhà Phan Thiết 웹사이트 개인정보 처리방침: 수집하는 데이터, 이용 방법 및 문의처.",
+}
 TEL = "+84866461221"
 TEL_TXT = "0866 461 221"
 ZALO = "https://zalo.me/0866461221"
@@ -62,15 +75,15 @@ def price(n, lang):
 # ---------------------------------------------------------------- UI text
 UI = {
 "vi": dict(
-    title="Cơm Nhà Phan Thiết – Cơm thố, Cơm gia đình, Lẩu thả & Đặc sản Phan Thiết | Phú Thủy",
-    desc="Quán cơm thố, cơm gia đình ở Phú Thủy, Phan Thiết: món mặn kèm cơm thố, canh, gỏi cá mai, lẩu thả Phan Thiết, hải sản tươi theo ngày. 100.000–200.000 VNĐ/người. F45 Tôn Thất Tùng. Gọi đặt bàn 0866 461 221.",
+    title="Cơm Nhà Phan Thiết – Cơm thố, Lẩu thả & Đặc sản Phan Thiết",
+    desc="Cơm thố, món gia đình, lẩu thả & hải sản tươi ở Phú Thủy, Phan Thiết. 100–200k/người. Mở cửa 10:00–21:00. F45 Tôn Thất Tùng · Đặt bàn 0866 461 221.",
     eyebrow="Phú Thủy · Phan Thiết",
     tagline="Ăn là nhớ, nhớ là thương",
     lead="Cơm thố & món ăn gia đình kiểu Việt, lẩu và đặc sản Phan Thiết. Hải sản, rau xanh chọn tươi theo ngày.",
     badges=["4,8 ★ trên Google Maps", "Món ăn kèm cơm thố", "100.000–200.000 VNĐ/người"],
     call="Gọi đặt bàn", dir="Chỉ đường", see_menu="Xem thực đơn",
     addr_l="Địa chỉ", hours_l="Giờ mở cửa", book_l="Đặt bàn",
-    hours="Mở cửa từ 10:00", hours_link="Xem giờ chi tiết trên Google Maps",
+    hours="Mở cửa 10:00–21:00 mỗi ngày", hours_link="Xem trên Google Maps",
     feat_h="Món nổi bật & đặc sản Phan Thiết",
     feat_sub="Lẩu thả và gỏi cá mai là hai món đặc trưng của Phan Thiết",
     tag="Đặc sản Phan Thiết", from_tpl="từ {p}",
@@ -86,15 +99,15 @@ UI = {
     switch="Xem trang này bằng tiếng Việt",
 ),
 "en": dict(
-    title="Cơm Nhà Phan Thiết – Vietnamese Home Cooking & Phan Thiet Hotpot | Restaurant in Phan Thiet",
-    desc="Family-style Vietnamese restaurant in Phu Thuy, Phan Thiet: rice in a ceramic pot, braised dishes, fresh seafood and Phan Thiet 'lẩu thả' hotpot. 100,000–200,000 VND per person. English menu.",
+    title="Cơm Nhà Phan Thiết – Vietnamese Home Cooking in Phan Thiet",
+    desc="Family-style Vietnamese restaurant in Phu Thuy, Phan Thiet: pot rice, home-style dishes, fresh seafood & 'lẩu thả' hotpot. 100k–200k VND/person. English menu.",
     eyebrow="Phu Thuy · Phan Thiet · Vietnam",
     tagline="Taste it once, remember it always",
     lead="Vietnamese home-style dishes served with pot rice, hotpots and Phan Thiet specialties. Seafood and greens bought fresh every day.",
     badges=["4.8 ★ on Google Maps", "Every dish comes with pot rice", "100,000–200,000 VND per person"],
     call="Call to book", dir="Directions", see_menu="See the menu",
     addr_l="Address", hours_l="Opening hours", book_l="Reservations",
-    hours="Open from 10:00", hours_link="See full opening hours on Google Maps",
+    hours="Open daily 10:00–21:00", hours_link="View on Google Maps",
     feat_h="Signature dishes & Phan Thiet specialties",
     feat_sub="“Lẩu thả” hotpot and raw “mai” fish salad are Phan Thiet’s signature dishes",
     tag="Phan Thiet specialty", from_tpl="from {p}",
@@ -110,7 +123,7 @@ UI = {
     switch="View this page in English",
 ),
 "zh": dict(
-    title="Cơm Nhà Phan Thiết 藩切家常饭 – 越南家常菜·瓦盅饭·藩切特色火锅",
+    title="Cơm Nhà Phan Thiết – 藩切越南家常菜·瓦盅饭·火锅",
     desc="位于藩切富水坊的越南家常菜餐厅：瓦盅米饭、家常菜、新鲜海鲜和藩切特色“撒料火锅”。人均10万–20万越南盾，提供中文菜单。",
     eyebrow="富水坊 · 藩切 · 越南",
     tagline="吃过难忘，念念不忘",
@@ -118,7 +131,7 @@ UI = {
     badges=["Google 地图 4.8 ★", "每道菜均配瓦盅米饭", "人均 100,000–200,000 VND"],
     call="电话订座", dir="导航", see_menu="查看菜单",
     addr_l="地址", hours_l="营业时间", book_l="订座",
-    hours="10:00 开始营业", hours_link="在 Google 地图查看详细营业时间",
+    hours="每天 10:00–21:00 营业", hours_link="在 Google 地图查看",
     feat_h="招牌菜与藩切特色",
     feat_sub="撒料火锅和生鱼沙拉是藩切最具代表性的美食",
     tag="藩切特色", from_tpl="{p}起",
@@ -134,15 +147,15 @@ UI = {
     switch="查看中文版",
 ),
 "ru": dict(
-    title="Cơm Nhà Phan Thiết – вьетнамская домашняя кухня и хого по-фантьетски | Ресторан в Фантьете",
-    desc="Ресторан вьетнамской домашней кухни в Фу Тхюи, Фантьет: рис в керамическом горшочке, тушёные блюда, свежие морепродукты и фирменный хого «лау тха». 100 000–200 000 донгов на человека. Меню на русском.",
+    title="Cơm Nhà Phan Thiết – вьетнамская кухня в Фантьете",
+    desc="Вьетнамская домашняя кухня в Фу Тхюи, Фантьет: рис в горшочке, морепродукты, хого «лау тха». 100–200 тыс. донгов на человека. Меню на русском.",
     eyebrow="Фу Тхюи · Фантьет · Вьетнам",
     tagline="Попробуешь — запомнишь, запомнишь — полюбишь",
     lead="Вьетнамские домашние блюда с рисом в горшочке, хого и фирменные блюда Фантьета. Морепродукты и зелень — свежие каждый день.",
     badges=["4,8 ★ в Google Картах", "Все блюда подаются с рисом в горшочке", "100 000–200 000 VND на человека"],
     call="Позвонить", dir="Маршрут", see_menu="Смотреть меню",
     addr_l="Адрес", hours_l="Часы работы", book_l="Бронирование",
-    hours="Открыто с 10:00", hours_link="Точное время работы в Google Картах",
+    hours="Ежедневно 10:00–21:00", hours_link="Открыть в Google Картах",
     feat_h="Фирменные блюда и специалитеты Фантьета",
     feat_sub="Хого «лау тха» и салат из сырой рыбы «май» — визитная карточка Фантьета",
     tag="Специалитет Фантьета", from_tpl="от {p}",
@@ -158,7 +171,7 @@ UI = {
     switch="Открыть на русском",
 ),
 "ja": dict(
-    title="Cơm Nhà Phan Thiết – ベトナム家庭料理・土鍋ご飯・ファンティエット名物鍋 | ファンティエットのレストラン",
+    title="Cơm Nhà Phan Thiết – ファンティエットのベトナム家庭料理",
     desc="ファンティエット・フートゥイ地区のベトナム家庭料理店。土鍋ご飯、煮物、新鮮な海鮮、名物「ラウター鍋」。お一人様10万〜20万ドン。日本語メニューあり。",
     eyebrow="フートゥイ · ファンティエット · ベトナム",
     tagline="一度食べたら忘れられない味",
@@ -166,7 +179,7 @@ UI = {
     badges=["Googleマップ 4.8 ★", "全料理に土鍋ご飯付き", "お一人様 100,000〜200,000 VND"],
     call="電話で予約", dir="道順", see_menu="メニューを見る",
     addr_l="住所", hours_l="営業時間", book_l="ご予約",
-    hours="10:00から営業", hours_link="詳しい営業時間はGoogleマップで",
+    hours="毎日 10:00–21:00 営業", hours_link="Googleマップで見る",
     feat_h="おすすめ料理とファンティエット名物",
     feat_sub="ラウター鍋と生魚サラダ（ゴイ・カーマイ）はファンティエットを代表する料理です",
     tag="ファンティエット名物", from_tpl="{p}〜",
@@ -182,7 +195,7 @@ UI = {
     switch="日本語で見る",
 ),
 "ko": dict(
-    title="Cơm Nhà Phan Thiết – 베트남 가정식·뚝배기 밥·판티엣 전골 | 판티엣 맛집",
+    title="Cơm Nhà Phan Thiết – 판티엣 베트남 가정식 맛집",
     desc="판티엣 푸투이에 있는 베트남 가정식 식당. 뚝배기 밥, 조림 요리, 신선한 해산물과 판티엣 명물 '러우타' 전골. 1인 10만~20만 동. 한국어 메뉴.",
     eyebrow="푸투이 · 판티엣 · 베트남",
     tagline="한 번 맛보면 잊을 수 없는 맛",
@@ -190,7 +203,7 @@ UI = {
     badges=["구글 지도 4.8 ★", "모든 요리에 뚝배기 밥 포함", "1인 100,000~200,000 VND"],
     call="전화 예약", dir="길찾기", see_menu="메뉴 보기",
     addr_l="주소", hours_l="영업시간", book_l="예약",
-    hours="10:00부터 영업", hours_link="구글 지도에서 영업시간 확인",
+    hours="매일 10:00–21:00 영업", hours_link="구글 지도에서 보기",
     feat_h="대표 메뉴 & 판티엣 명물",
     feat_sub="러우타 전골과 생선회 샐러드는 판티엣을 대표하는 음식입니다",
     tag="판티엣 명물", from_tpl="{p}부터",
@@ -439,6 +452,7 @@ def render_privacy(lang):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e(p["h"])} – Cơm Nhà Phan Thiết</title>
+<meta name="description" content="{e(PRIV_DESC[lang])}">
 <link rel="canonical" href="{SITE}{privacy_path(lang)}">
 {alternates}
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -465,6 +479,48 @@ def render_privacy(lang):
 <footer><div class="wrap">
   <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
   <p class="ftag">{e(t["tagline"])}</p>
+  <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
+</div></footer>
+</body>
+</html>
+"""
+
+
+def render_404():
+    head_font, body_font, head_fam, body_fam = FONTS["vi"]
+    fonts = f"https://fonts.googleapis.com/css2?family={head_font}&family={body_font}&display=swap&subset=vietnamese"
+    return f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Không tìm thấy trang – Cơm Nhà Phan Thiết</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="/assets/site.css">
+<style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}.nf{{text-align:center;padding-top:60px;padding-bottom:60px}}.nf .big{{font-family:var(--fh);font-size:72px;color:var(--red);line-height:1;margin:0 0 14px}}.nf .acts{{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}}</style>
+</head>
+<body class="policy-page">
+<div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
+  <a class="brand{XMAS_CLS}" href="/" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
+</div></div>
+<main class="wrap policy nf">
+  <p class="big">404</p>
+  <h1>Không tìm thấy trang</h1>
+  <p>Trang bạn tìm không tồn tại hoặc đã được chuyển đi.<br><span lang="en">Sorry, this page could not be found.</span></p>
+  <div class="acts">
+    <a class="btn primary" href="/"><span>Về trang chủ<small>Home</small></span></a>
+    <a class="btn ghost" href="/#menu"><span>Xem thực đơn<small>Menu</small></span></a>
+    <a class="btn ghost" href="tel:{TEL}"><span>Gọi đặt bàn<small>{TEL_TXT}</small></span></a>
+  </div>
+</main>
+<footer><div class="wrap">
+  <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
   <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
 </div></footer>
 </body>
@@ -542,8 +598,15 @@ def render(lang):
         "address": {"@type": "PostalAddress", "streetAddress": "F45 Tôn Thất Tùng",
                     "addressLocality": "Phường Phú Thủy", "addressRegion": "Lâm Đồng",
                     "postalCode": "77120", "addressCountry": "VN"},
+        "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
+        "hasMap": MAPS, "logo": SITE + "/img/icon-512.png", "sameAs": SAME_AS,
+        "acceptsReservations": "True",
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "10:00", "closes": "21:00"}],
     }
     switch_strings = {l: UI[l]["switch"] for l in LANGS if l != "vi"}
+    og_alt = "\n".join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lang)
 
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
@@ -561,6 +624,11 @@ def render(lang):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="{page_url(lang)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cơm Nhà Phan Thiết">
+<meta property="og:locale" content="{OG_LOCALE[lang]}">
+{og_alt}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
@@ -663,6 +731,9 @@ def main():
         with open(os.path.join(pdir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(render_privacy(lang))
         print("ok", lang)
+    with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(render_404())
+    print("ok 404")
     write_sitemap()
 
 
