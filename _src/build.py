@@ -12,7 +12,7 @@ SITE = "https://www.comnhaphanthiet.vn"
 
 # Hiệu ứng Giáng sinh trên logo: True = bật, False = tắt (nhớ tắt sau Tết Dương lịch)
 XMAS = True
-from blog import PREVIEW as BLOG_PREVIEW  # bật/tắt trong _src/blog.py
+from blog import PREVIEW as BLOG_PREVIEW, BUI, blog_path  # bật/tắt trong _src/blog.py
 XMAS_CLS = " xmas" if XMAS else ""
 XMAS_LIGHTS = '<div class="xlights" aria-hidden="true"><i></i><i></i></div>' if XMAS else ""
 LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.png" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
@@ -705,7 +705,7 @@ def render(lang):
   <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
   <p class="ftag">{e(t["tagline"])}</p>
   <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
-  <p>{'<a href="/blog/">Blog ẩm thực Phan Thiết</a> · ' if lang == "vi" and not BLOG_PREVIEW else ""}<a href="{privacy_path(lang)}">{e(t["privacy"])}</a></p>
+  <p>{'' if BLOG_PREVIEW else f'<a href="{blog_path(lang)}">{e(BUI[lang]["footer_link"])}</a> · '}<a href="{privacy_path(lang)}">{e(t["privacy"])}</a></p>
 </div></footer>
 
 <nav class="bar">
@@ -756,8 +756,8 @@ def write_sitemap(blog_paths=()):
         return out
 
     urls = group(home_path, "1.0") + group(privacy_path, "0.2")
-    for bp in blog_paths:
-        urls.append(f"  <url>\n    <loc>{SITE}{bp}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>0.7</priority>\n  </url>")
+    for fn in blog_paths:
+        urls += group(fn, "0.7")
     urls.append(f"  <url>\n    <loc>{PHOTO_MENU}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>0.6</priority>\n  </url>")
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '

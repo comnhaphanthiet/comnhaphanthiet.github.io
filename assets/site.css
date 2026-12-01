@@ -256,3 +256,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 .post .cta{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:30px 0}
 .post .cta .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .post .more ul{padding-left:20px}
+.blog-page .tbr{display:flex;align-items:center;gap:10px}
+.post .pset td small{display:block;color:var(--muted);font-size:13px}
+@media(max-width:480px){.blogcall span{display:none}.blogcall{padding:9px 11px}}

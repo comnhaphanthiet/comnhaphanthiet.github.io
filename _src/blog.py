@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Blog tiếng Việt cho comnhaphanthiet.vn — được build.py gọi tự động.
+"""Blog 6 ngôn ngữ cho comnhaphanthiet.vn — được build.py gọi tự động.
 
-Thêm bài mới: thêm 1 dict vào POSTS (slug, title, desc, date, img, body HTML) rồi chạy:
+Đường dẫn: /blog/<slug>/ (tiếng Việt), /en/blog/<slug>/, /zh/blog/<slug>/ ...
+Thêm bài mới: thêm 1 dict vào POSTS (slug, date, img, và T[lang] = title/h1/desc/alt/body) rồi chạy:
     py _src/build.py
+Trong body dùng placeholder: {b} = đường dẫn blog của ngôn ngữ đó, {home} = trang chủ,
+{n_lau} {n_goi} {n_cachim} = tên món theo ngôn ngữ, {lau_prices} {lau_from} {goi_price}
+{cachim_price} {set2} {set4} = giá lấy tự động từ MENU.
 Nguyên tắc nội dung: chỉ viết thông tin có thật (thực đơn, giá, địa chỉ, kiến thức chung),
 không bịa câu chuyện / con số về quán.
 """
@@ -11,18 +15,50 @@ import json, os
 # True = đang cho xem trước: trang có noindex, không vào sitemap, trang chủ chưa có link. Duyệt xong đổi thành False.
 PREVIEW = True
 
+# ---------------------------------------------------------------- giao diện blog theo ngôn ngữ
+BUI = {
+    "vi": dict(home="Trang chủ", menu="Thực đơn", blog="Blog", book="Đặt bàn", more="Bài viết khác", total="Tổng cộng",
+               list_h="Blog ẩm thực Phan Thiết", list_title="Blog ẩm thực Phan Thiết",
+               list_lead="Món ngon xứ biển, cách ăn đặc sản và gợi ý gọi món từ Cơm Nhà Phan Thiết.",
+               list_desc="Blog ẩm thực Phan Thiết của Cơm Nhà Phan Thiết: lẩu thả, gỏi cá mai, món ngon nên thử và gợi ý gọi món cơm gia đình.",
+               footer_link="Blog ẩm thực Phan Thiết"),
+    "en": dict(home="Home", menu="Menu", blog="Blog", book="Book", more="More articles", total="Total",
+               list_h="Phan Thiet Food Blog", list_title="Phan Thiet Food Blog",
+               list_lead="Seaside specialties, how to eat them, and ordering tips from Cơm Nhà Phan Thiết.",
+               list_desc="Phan Thiet food blog by Cơm Nhà Phan Thiết: lẩu thả hotpot, mai fish salad, local dishes to try and family-style ordering tips.",
+               footer_link="Phan Thiet food blog"),
+    "zh": dict(home="首页", menu="菜单", blog="博客", book="订座", more="更多文章", total="合计",
+               list_h="藩切美食博客", list_title="藩切美食博客",
+               list_lead="海滨特色美食、地道吃法，以及 Cơm Nhà Phan Thiết 的点菜建议。",
+               list_desc="Cơm Nhà Phan Thiết 藩切美食博客：撒料火锅、生鱼沙拉、必吃美食推荐及家常菜点菜建议。",
+               footer_link="藩切美食博客"),
+    "ru": dict(home="Главная", menu="Меню", blog="Блог", book="Бронь", more="Другие статьи", total="Итого",
+               list_h="Блог о кухне Фантьета", list_title="Блог о кухне Фантьета",
+               list_lead="Морские деликатесы, как их правильно есть и советы по заказу от Cơm Nhà Phan Thiết.",
+               list_desc="Блог о кухне Фантьета от Cơm Nhà Phan Thiết: хого «лау тха», салат из рыбы май, что попробовать и как заказать семейный обед.",
+               footer_link="Блог о кухне Фантьета"),
+    "ja": dict(home="ホーム", menu="メニュー", blog="ブログ", book="予約", more="ほかの記事", total="合計",
+               list_h="ファンティエット グルメブログ", list_title="ファンティエット グルメブログ",
+               list_lead="海辺の名物料理、その食べ方、Cơm Nhà Phan Thiết からの注文のヒント。",
+               list_desc="Cơm Nhà Phan Thiết のファンティエット・グルメブログ：ラウター鍋、カーマイの和え物、おすすめ名物料理と家庭料理の頼み方。",
+               footer_link="ファンティエット グルメブログ"),
+    "ko": dict(home="홈", menu="메뉴", blog="블로그", book="예약", more="다른 글", total="합계",
+               list_h="판티엣 맛집 블로그", list_title="판티엣 맛집 블로그",
+               list_lead="바닷가 명물 요리, 먹는 법, 그리고 Cơm Nhà Phan Thiết의 주문 팁.",
+               list_desc="Cơm Nhà Phan Thiết의 판티엣 음식 블로그: 러우타 전골, 까마이 생선회 무침, 꼭 먹어볼 음식과 가정식 주문 팁.",
+               footer_link="판티엣 맛집 블로그"),
+}
+
+# ---------------------------------------------------------------- bài viết
 POSTS = [
-dict(
-    slug="lau-tha-phan-thiet",
+dict(slug="lau-tha-phan-thiet", date="2026-12-01", img="lau-tha", T={
+"vi": dict(
     title="Lẩu thả Phan Thiết là gì? Cách ăn lẩu thả đúng kiểu",
     h1="Lẩu thả Phan Thiết – món lẩu “cuốn rồi thả” đặc trưng xứ biển",
     desc="Lẩu thả Phan Thiết gồm những gì, ăn thế nào cho đúng và ăn lẩu thả ở đâu tại Phan Thiết. Giải thích dễ hiểu cho người lần đầu thưởng thức.",
-    date="2026-12-01",
-    img="lau-tha",
-    img_alt="Lẩu thả Phan Thiết bày trên mâm tròn cùng rau sống và nồi nước lẩu",
+    alt="Lẩu thả Phan Thiết bày trên mâm tròn cùng rau sống và nồi nước lẩu",
     body="""
 <p>Nhắc đến đặc sản Phan Thiết, nhiều người nghĩ ngay đến <strong>lẩu thả</strong>. Đây là món lẩu rất khác với lẩu thông thường: thay vì nhúng từng món vào nồi, người ăn <em>cuốn</em> nguyên liệu bằng bánh tráng hoặc gắp vào chén rồi <em>thả</em> nước lẩu nóng lên – vì vậy mới có tên “lẩu thả”.</p>
-
 <h2>Lẩu thả gồm những gì?</h2>
 <p>Lẩu thả thường được bày trên một chiếc mâm tròn lớn, các nguyên liệu xếp thành từng lớp nhiều màu như một bông hoa. Tùy mỗi nhà, mâm lẩu thả thường có:</p>
 <ul>
@@ -33,7 +69,6 @@ dict(
   <li><strong>Rau thơm</strong> các loại, <strong>bún</strong> và <strong>bánh tráng</strong>.</li>
 </ul>
 <p>Đi kèm là một nồi <strong>nước lẩu</strong> nóng, nêm vị thanh, và chén nước chấm.</p>
-
 <h2>Ăn lẩu thả thế nào cho đúng?</h2>
 <ol>
   <li>Lấy một ít bún, rau và các nguyên liệu trên mâm cho vào chén (hoặc cuốn trong bánh tráng).</li>
@@ -41,30 +76,170 @@ dict(
   <li>Thêm nước chấm, đậu phộng tùy khẩu vị rồi thưởng thức ngay khi còn nóng.</li>
 </ol>
 <p>Lẩu thả hợp nhất khi đi nhóm hoặc gia đình: cả bàn cùng cuốn, cùng chan, vừa ăn vừa trò chuyện.</p>
-
 <h2>Ăn lẩu thả ở đâu tại Phan Thiết?</h2>
-<p>Tại <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, P. Phú Thủy), món <strong>Lẩu thả Phan Thiết phiên bản gia đình</strong> có 3 cỡ:</p>
+<p>Tại <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, P. Phú Thủy), món <strong>{n_lau}</strong> có 3 cỡ:</p>
 {lau_prices}
 <p>Thành phần có thể thay đổi theo nguyên liệu trong ngày – bạn cứ hỏi nhân viên khi gọi món. Ngoài lẩu thả, quán còn có lẩu cá bớp lá giang, lẩu hải sản chua cay, lẩu gà lá é và lẩu riêu cua bắp bò.</p>
-""",
-),
-dict(
-    slug="goi-ca-mai-phan-thiet",
+"""),
+"en": dict(
+    title="What is Phan Thiet “lẩu thả”? How to eat this local hotpot",
+    h1="Phan Thiet “lẩu thả” – the roll-and-pour hotpot of the coast",
+    desc="What goes into Phan Thiet's lẩu thả hotpot, how to eat it the local way, and where to try it in Phan Thiet. A simple guide for first-timers.",
+    alt="Phan Thiet lẩu thả hotpot served on a round tray with fresh herbs and a pot of broth",
+    body="""
+<p>Ask anyone about Phan Thiet specialties and <strong>lẩu thả</strong> will come up. It is quite different from an ordinary hotpot: instead of dipping each ingredient into the pot, you <em>roll</em> the ingredients in rice paper or put them in your bowl, then <em>pour</em> (“thả”) the hot broth over them – hence the name.</p>
+<h2>What is in lẩu thả?</h2>
+<p>Lẩu thả is usually arranged on a large round tray, the ingredients laid out in colourful layers like a flower. Recipes vary from family to family, but a typical tray includes:</p>
+<ul>
+  <li><strong>Fish</strong>: mai fish or herring, cleaned and lightly cured with lime.</li>
+  <li>Thinly sliced <strong>boiled pork</strong>, <strong>shrimp</strong>, sometimes squid.</li>
+  <li>Thin <strong>omelette</strong> cut into strips.</li>
+  <li>Shredded <strong>green mango and carrot</strong>, <strong>roasted peanuts</strong>, fried shallots.</li>
+  <li>Assorted <strong>fresh herbs</strong>, <strong>rice vermicelli</strong> and <strong>rice paper</strong>.</li>
+</ul>
+<p>It comes with a pot of hot, light <strong>broth</strong> and a dipping sauce.</p>
+<h2>How to eat lẩu thả</h2>
+<ol>
+  <li>Put some vermicelli, herbs and ingredients from the tray into your bowl (or roll them in rice paper).</li>
+  <li>Pour the boiling broth over the top – the heat gently cooks the fish and releases the aroma of the herbs.</li>
+  <li>Add dipping sauce and peanuts to taste, and eat while it is hot.</li>
+</ol>
+<p>Lẩu thả is best shared with friends or family: everyone rolls, pours and chats around the same table.</p>
+<h2>Where to eat lẩu thả in Phan Thiet</h2>
+<p>At <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, Phú Thủy), our <strong>{n_lau}</strong> comes in 3 sizes:</p>
+{lau_prices}
+<p>Ingredients may vary with the day's market – just ask our staff when ordering. Besides lẩu thả, we also serve cobia hotpot with giang leaves, spicy &amp; sour seafood hotpot, chicken hotpot with lemon basil, and crab paste &amp; beef shank hotpot.</p>
+"""),
+"zh": dict(
+    title="藩切撒料火锅（Lẩu thả）是什么？地道吃法介绍",
+    h1="藩切撒料火锅 Lẩu thả——“卷好再浇汤”的海滨特色火锅",
+    desc="藩切撒料火锅有哪些食材、怎么吃才地道、在藩切哪里能吃到。写给第一次品尝的你。",
+    alt="摆在圆盘上的藩切撒料火锅，配新鲜香草和一锅热汤",
+    body="""
+<p>说起藩切（Phan Thiết）特色美食，很多人第一个想到的就是<strong>撒料火锅（lẩu thả）</strong>。它和一般火锅很不一样：不是把食材放进锅里涮，而是先用米纸<em>卷</em>好或夹进碗里，再把滚烫的汤<em>浇</em>上去——“thả”就是“放、浇”的意思。</p>
+<h2>撒料火锅有哪些食材？</h2>
+<p>撒料火锅通常摆在一个大圆盘上，各种食材一层层排开，色彩缤纷，像一朵花。各家做法不同，一般包括：</p>
+<ul>
+  <li><strong>鱼</strong>：处理干净、用青柠略微腌过的 mai 鱼或鲱鱼。</li>
+  <li>切薄片的<strong>白煮猪肉</strong>、<strong>虾</strong>，有时还有鱿鱼。</li>
+  <li>煎成薄片再切丝的<strong>鸡蛋</strong>。</li>
+  <li><strong>青芒果丝、胡萝卜丝</strong>、<strong>烤花生</strong>、炸红葱。</li>
+  <li>各种<strong>香草</strong>、<strong>米线</strong>和<strong>米纸</strong>。</li>
+</ul>
+<p>另配一锅清淡的热<strong>汤底</strong>和蘸酱。</p>
+<h2>怎么吃才地道？</h2>
+<ol>
+  <li>取一些米线、香草和盘中食材放进碗里（或用米纸卷起来）。</li>
+  <li>把滚烫的汤浇在上面——热度让鱼肉微熟，香草香气四溢。</li>
+  <li>按口味加蘸酱和花生，趁热享用。</li>
+</ol>
+<p>撒料火锅最适合朋友或家人一起吃：大家一起卷、一起浇，边吃边聊。</p>
+<h2>在藩切哪里吃撒料火锅？</h2>
+<p>在 <strong>Cơm Nhà Phan Thiết</strong>（F45 Tôn Thất Tùng, 富水坊），<strong>{n_lau}</strong> 有 3 种份量：</p>
+{lau_prices}
+<p>食材会依当天市场情况调整，点菜时可询问服务员。除撒料火锅外，本店还有 giang 叶军曹鱼火锅、酸辣海鲜火锅、柠檬罗勒鸡肉火锅和蟹膏牛腱火锅。</p>
+"""),
+"ru": dict(
+    title="Что такое «лау тха» из Фантьета и как его правильно есть",
+    h1="«Лау тха» – фантьетский хого, который заворачивают и заливают бульоном",
+    desc="Из чего состоит хого «лау тха», как его едят местные и где попробовать в Фантьете. Простое объяснение для тех, кто пробует впервые.",
+    alt="Фантьетский хого «лау тха» на круглом подносе со свежей зеленью и кастрюлей бульона",
+    body="""
+<p>Среди фирменных блюд Фантьета первым обычно вспоминают <strong>«лау тха» (lẩu thả)</strong>. Он совсем не похож на обычный хого: продукты не опускают в кастрюлю по одному, а <em>заворачивают</em> в рисовую бумагу или кладут в пиалу и <em>заливают</em> горячим бульоном – отсюда и название («thả» – «опускать, заливать»).</p>
+<h2>Из чего состоит «лау тха»?</h2>
+<p>Блюдо подают на большом круглом подносе, где продукты разложены разноцветными слоями, словно цветок. В каждой семье свой рецепт, но обычно там есть:</p>
+<ul>
+  <li><strong>Рыба</strong>: рыба май или сельдь, очищенная и слегка замаринованная в лайме.</li>
+  <li>Тонко нарезанная <strong>отварная свинина</strong>, <strong>креветки</strong>, иногда кальмар.</li>
+  <li>Тонкий <strong>омлет</strong>, нарезанный соломкой.</li>
+  <li>Тёртые <strong>зелёное манго и морковь</strong>, <strong>жареный арахис</strong>, жареный лук-шалот.</li>
+  <li>Разная <strong>зелень</strong>, <strong>рисовая вермишель</strong> и <strong>рисовая бумага</strong>.</li>
+</ul>
+<p>К этому подают кастрюлю горячего лёгкого <strong>бульона</strong> и соус.</p>
+<h2>Как правильно есть «лау тха»</h2>
+<ol>
+  <li>Положите в пиалу немного вермишели, зелени и продуктов с подноса (или заверните их в рисовую бумагу).</li>
+  <li>Залейте сверху кипящим бульоном – он слегка доводит рыбу до готовности и раскрывает аромат зелени.</li>
+  <li>Добавьте соус и арахис по вкусу и ешьте, пока горячее.</li>
+</ol>
+<p>«Лау тха» лучше всего есть компанией или всей семьёй: все вместе заворачивают, заливают и общаются за одним столом.</p>
+<h2>Где попробовать «лау тха» в Фантьете</h2>
+<p>В <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, Фу Тхюи) блюдо <strong>{n_lau}</strong> подаётся в 3 размерах:</p>
+{lau_prices}
+<p>Состав может меняться в зависимости от продуктов дня – уточняйте у персонала при заказе. Кроме «лау тха», у нас есть хого из кобии с листьями жанг, острый кисло-острый хого с морепродуктами, куриный хого с лимонным базиликом и хого с крабовой пастой и говяжьей голяшкой.</p>
+"""),
+"ja": dict(
+    title="ファンティエット名物「ラウター（Lẩu thả）」とは？正しい食べ方",
+    h1="ファンティエットの「ラウター」――巻いてスープをかける海辺の名物鍋",
+    desc="ファンティエット名物ラウター鍋の具材、地元流の食べ方、ファンティエットで食べられるお店をわかりやすく紹介します。",
+    alt="丸い大皿に盛られたファンティエットのラウター鍋と香草、スープの鍋",
+    body="""
+<p>ファンティエット（Phan Thiết）の名物といえば、まず挙がるのが<strong>ラウター（lẩu thả）</strong>です。一般的な鍋とは食べ方が違い、具材を鍋に入れるのではなく、ライスペーパーで<em>巻いたり</em>お椀に取ったりして、熱々のスープを<em>かけて</em>食べます。「thả」は「入れる・かける」という意味です。</p>
+<h2>ラウターの具材</h2>
+<p>ラウターは大きな丸皿に盛られ、色とりどりの具材が花のように並べられます。家庭によって違いますが、一般的には次のような具材です。</p>
+<ul>
+  <li><strong>魚</strong>：下処理してライムで軽くしめたカーマイ（cá mai）やニシン。</li>
+  <li>薄切りの<strong>ゆで豚</strong>、<strong>エビ</strong>、時にはイカ。</li>
+  <li>薄焼き<strong>卵</strong>の細切り。</li>
+  <li>千切りの<strong>青マンゴー・にんじん</strong>、<strong>ローストピーナッツ</strong>、揚げエシャロット。</li>
+  <li>いろいろな<strong>香草</strong>、<strong>ブン（米麺）</strong>、<strong>ライスペーパー</strong>。</li>
+</ul>
+<p>あっさりした熱々の<strong>スープ</strong>とつけだれが付きます。</p>
+<h2>ラウターの食べ方</h2>
+<ol>
+  <li>ブン、香草、皿の具材をお椀に取ります（またはライスペーパーで巻きます）。</li>
+  <li>沸騰したスープを上からかけます。熱で魚がほどよく火が通り、香草の香りが立ちます。</li>
+  <li>お好みでたれやピーナッツを加え、熱いうちにどうぞ。</li>
+</ol>
+<p>ラウターはグループや家族で囲むのがいちばん。みんなで巻いて、かけて、おしゃべりしながら楽しめます。</p>
+<h2>ファンティエットでラウターを食べるなら</h2>
+<p><strong>Cơm Nhà Phan Thiết</strong>（F45 Tôn Thất Tùng, フートゥイ）の<strong>{n_lau}</strong>は3サイズあります。</p>
+{lau_prices}
+<p>具材はその日の仕入れにより変わることがあります。ご注文の際にスタッフにお尋ねください。ラウターのほか、スギのザン葉鍋、海鮮の甘酸っぱ辛い鍋、鶏肉とレモンバジルの鍋、カニみそと牛すね肉の鍋もございます。</p>
+"""),
+"ko": dict(
+    title="판티엣 ‘러우타(Lẩu thả)’란? 제대로 먹는 법",
+    h1="판티엣 러우타 – 싸서 국물을 붓는 바닷가 명물 전골",
+    desc="판티엣 명물 러우타 전골에는 무엇이 들어가는지, 현지식으로 먹는 법, 판티엣에서 어디서 먹을 수 있는지 처음 먹는 분을 위해 쉽게 정리했습니다.",
+    alt="둥근 쟁반에 차려진 판티엣 러우타와 신선한 허브, 전골 국물",
+    body="""
+<p>판티엣(Phan Thiết)의 명물 요리라고 하면 많은 사람이 <strong>러우타(lẩu thả)</strong>를 떠올립니다. 일반 전골과는 먹는 방식이 다릅니다. 재료를 냄비에 넣어 익히는 대신, 라이스페이퍼에 <em>싸거나</em> 그릇에 담은 뒤 뜨거운 국물을 <em>부어</em> 먹습니다. ‘thả’는 ‘넣다, 붓다’라는 뜻입니다.</p>
+<h2>러우타에는 무엇이 들어가나요?</h2>
+<p>러우타는 보통 큰 원형 쟁반에 담겨 나오며, 재료들이 꽃처럼 알록달록하게 층층이 놓입니다. 집집마다 조금씩 다르지만 보통 다음과 같은 재료가 들어갑니다.</p>
+<ul>
+  <li><strong>생선</strong>: 손질 후 라임으로 살짝 절인 까마이(cá mai) 또는 청어.</li>
+  <li>얇게 썬 <strong>삶은 돼지고기</strong>, <strong>새우</strong>, 때로는 오징어.</li>
+  <li>얇게 부쳐 채 썬 <strong>달걀지단</strong>.</li>
+  <li>채 썬 <strong>그린망고와 당근</strong>, <strong>볶은 땅콩</strong>, 튀긴 샬롯.</li>
+  <li>여러 가지 <strong>허브</strong>, <strong>분(쌀국수면)</strong>, <strong>라이스페이퍼</strong>.</li>
+</ul>
+<p>여기에 담백하고 뜨거운 <strong>전골 국물</strong>과 소스가 함께 나옵니다.</p>
+<h2>러우타 먹는 법</h2>
+<ol>
+  <li>분, 허브, 쟁반 위 재료를 그릇에 담습니다(또는 라이스페이퍼에 쌉니다).</li>
+  <li>끓는 국물을 위에 붓습니다. 열기로 생선이 살짝 익고 허브 향이 살아납니다.</li>
+  <li>취향에 따라 소스와 땅콩을 더해 뜨거울 때 드세요.</li>
+</ol>
+<p>러우타는 친구나 가족과 함께 먹을 때 가장 좋습니다. 한 상에 둘러앉아 함께 싸고, 붓고, 이야기를 나누며 즐기세요.</p>
+<h2>판티엣에서 러우타를 먹으려면</h2>
+<p><strong>Cơm Nhà Phan Thiết</strong>(F45 Tôn Thất Tùng, 푸투이)의 <strong>{n_lau}</strong>는 3가지 크기가 있습니다.</p>
+{lau_prices}
+<p>재료는 그날 시장 상황에 따라 달라질 수 있으니 주문 시 직원에게 문의해 주세요. 러우타 외에도 코비아 쟝잎 전골, 새콤매콤 해산물 전골, 레몬바질 닭고기 전골, 게장 소정강이 전골이 있습니다.</p>
+"""),
+}),
+
+dict(slug="goi-ca-mai-phan-thiet", date="2026-12-01", img="goi-ca-mai", T={
+"vi": dict(
     title="Gỏi cá mai Phan Thiết: món gỏi cuốn bánh tráng nổi tiếng xứ biển",
     h1="Gỏi cá mai Phan Thiết – tươi, chua nhẹ, cuốn bánh tráng",
     desc="Gỏi cá mai là gì, làm từ cá gì, ăn kèm gì và ăn gỏi cá mai ở đâu tại Phan Thiết. Hướng dẫn cách cuốn và chấm cho người lần đầu thử.",
-    date="2026-12-01",
-    img="goi-ca-mai",
-    img_alt="Gỏi cá mai Phan Thiết với xoài xanh, rau thơm, bánh tráng mè và chén nước chấm",
+    alt="Gỏi cá mai Phan Thiết với xoài xanh, rau thơm, bánh tráng mè và chén nước chấm",
     body="""
 <p><strong>Gỏi cá mai</strong> là một trong những món đặc sản được nhắc đến nhiều nhất khi đến Phan Thiết. Món gỏi có vị chua nhẹ, thơm mùi thính và rau, ăn cuốn bánh tráng chấm nước sốt đậm đà.</p>
-
 <h2>Cá mai là cá gì?</h2>
 <p>Cá mai là loại cá biển nhỏ, thân dẹt, thịt trắng và ít tanh, phổ biến ở vùng biển miền Trung – Nam Trung Bộ. Vì cá nhỏ và thịt mềm nên rất hợp để làm gỏi.</p>
-
 <h2>Gỏi cá mai được làm thế nào?</h2>
 <p>Cá được làm sạch, lóc lấy phần thịt rồi “làm chín” bằng vị chua (chanh hoặc giấm) cho đến khi thịt chuyển màu trắng đục. Sau đó cá được trộn với <strong>thính</strong> (bột gạo rang), hành, ớt và rau thơm.</p>
-
 <h2>Ăn kèm và cách cuốn</h2>
 <ul>
   <li><strong>Bánh tráng</strong> (thường có thêm bánh tráng nướng mè để ăn giòn).</li>
@@ -72,136 +247,475 @@ dict(
   <li><strong>Nước chấm</strong> sệt, béo vị đậu phộng – linh hồn của món gỏi.</li>
 </ul>
 <p>Cách ăn: trải bánh tráng, xếp rau, xoài và một ít gỏi cá, cuộn lại rồi chấm ngập nước sốt.</p>
-
 <h2>Ăn gỏi cá mai ở đâu tại Phan Thiết?</h2>
-<p>Tại <strong>Cơm Nhà Phan Thiết</strong>, món <strong>Gỏi cá mai Phan Thiết cuốn bánh tráng</strong> có giá <strong>{goi_price}</strong>, gồm cá mai trộn thính và rau thơm, ăn kèm bánh tráng và nước chấm của quán. Món hợp làm khai vị cho cả bàn trước khi ăn cơm hoặc lẩu.</p>
-""",
-),
-dict(
-    slug="an-gi-o-phan-thiet",
+<p>Tại <strong>Cơm Nhà Phan Thiết</strong>, món <strong>{n_goi}</strong> có giá <strong>{goi_price}</strong>, gồm cá mai trộn thính và rau thơm, ăn kèm bánh tráng và nước chấm của quán. Món hợp làm khai vị cho cả bàn trước khi ăn cơm hoặc lẩu.</p>
+"""),
+"en": dict(
+    title="Phan Thiet mai fish salad (gỏi cá mai): the famous rice-paper roll",
+    h1="Phan Thiet “gỏi cá mai” – fresh, tangy and wrapped in rice paper",
+    desc="What gỏi cá mai is, which fish it uses, what it is served with and where to try it in Phan Thiet. How to roll and dip it, for first-timers.",
+    alt="Phan Thiet mai fish salad with green mango, herbs, sesame rice cracker and dipping sauce",
+    body="""
+<p><strong>Gỏi cá mai</strong> is one of the most talked-about specialties of Phan Thiet. This raw fish salad is lightly tangy, fragrant with toasted rice powder and herbs, and eaten wrapped in rice paper with a rich dipping sauce.</p>
+<h2>What is mai fish?</h2>
+<p>Mai fish is a small, flat sea fish with white, mild-tasting flesh, common along the coast of central and south-central Vietnam. Being small and tender, it is ideal for a salad.</p>
+<h2>How is gỏi cá mai made?</h2>
+<p>The fish is cleaned and filleted, then “cooked” with acidity (lime or vinegar) until the flesh turns opaque white. It is then tossed with <strong>thính</strong> (toasted rice powder), onion, chilli and herbs.</p>
+<h2>What it comes with, and how to roll it</h2>
+<ul>
+  <li><strong>Rice paper</strong> (often with a crispy grilled sesame rice cracker too).</li>
+  <li><strong>Fresh greens</strong>, herbs and shredded <strong>green mango</strong>.</li>
+  <li>A thick, nutty <strong>peanut-based dipping sauce</strong> – the soul of the dish.</li>
+</ul>
+<p>To eat: lay out a sheet of rice paper, add greens, mango and some fish salad, roll it up and dip generously in the sauce.</p>
+<h2>Where to try gỏi cá mai in Phan Thiet</h2>
+<p>At <strong>Cơm Nhà Phan Thiết</strong>, our <strong>{n_goi}</strong> is <strong>{goi_price}</strong>: mai fish tossed with toasted rice powder and herbs, served with rice paper and our house dipping sauce. It makes a great starter for the whole table before rice dishes or hotpot.</p>
+"""),
+"zh": dict(
+    title="藩切 mai 鱼生沙拉（Gỏi cá mai）：海滨名菜米纸卷",
+    h1="藩切 mai 鱼生沙拉——鲜嫩微酸，用米纸卷着吃",
+    desc="mai 鱼生沙拉是什么、用什么鱼做、配什么吃，以及在藩切哪里能吃到。第一次吃也能学会的卷法和蘸法。",
+    alt="藩切 mai 鱼生沙拉，配青芒果、香草、芝麻米饼和蘸酱",
+    body="""
+<p><strong>mai 鱼生沙拉（gỏi cá mai）</strong>是来藩切最常被提起的特色菜之一。味道微酸，带有炒米粉和香草的香气，用米纸卷起来蘸浓郁的酱汁吃。</p>
+<h2>mai 鱼是什么鱼？</h2>
+<p>mai 鱼是一种体形小而扁的海鱼，肉白、腥味轻，常见于越南中部和中南部沿海。鱼小肉嫩，非常适合做凉拌生鱼。</p>
+<h2>mai 鱼生沙拉怎么做？</h2>
+<p>鱼处理干净后取肉，用酸味（青柠或醋）“腌熟”，直到鱼肉变成乳白色。再拌入<strong>炒米粉（thính）</strong>、洋葱、辣椒和香草。</p>
+<h2>配菜和卷法</h2>
+<ul>
+  <li><strong>米纸</strong>（通常还配有烤芝麻米饼，口感香脆）。</li>
+  <li><strong>生菜</strong>、香草和<strong>青芒果丝</strong>。</li>
+  <li>浓稠、带花生香的<strong>蘸酱</strong>——这道菜的灵魂。</li>
+</ul>
+<p>吃法：铺开米纸，放上生菜、芒果和少许鱼生，卷起来，蘸满酱汁。</p>
+<h2>在藩切哪里吃 mai 鱼生沙拉？</h2>
+<p>在 <strong>Cơm Nhà Phan Thiết</strong>，<strong>{n_goi}</strong> 售价 <strong>{goi_price}</strong>：mai 鱼拌炒米粉和香草，配米纸及本店蘸酱。很适合全桌在吃饭或火锅前作为开胃菜。</p>
+"""),
+"ru": dict(
+    title="Салат из рыбы май (gỏi cá mai) – знаменитые роллы Фантьета",
+    h1="«Гои ка май» из Фантьета – свежо, с кислинкой и в рисовой бумаге",
+    desc="Что такое салат из рыбы май, из какой рыбы его готовят, с чем подают и где попробовать в Фантьете. Как заворачивать и макать – для новичков.",
+    alt="Салат из рыбы май с зелёным манго, зеленью, кунжутной рисовой лепёшкой и соусом",
+    body="""
+<p><strong>Салат из рыбы май (gỏi cá mai)</strong> – одно из самых известных фирменных блюд Фантьета. У него лёгкая кислинка, аромат обжаренной рисовой муки и зелени; его заворачивают в рисовую бумагу и макают в насыщенный соус.</p>
+<h2>Что за рыба май?</h2>
+<p>Май – небольшая плоская морская рыба с белым, почти не пахнущим мясом, распространённая у побережья центрального и южно-центрального Вьетнама. Маленькая и нежная, она идеально подходит для салата.</p>
+<h2>Как готовят «гои ка май»?</h2>
+<p>Рыбу чистят, снимают филе и «доводят до готовности» кислотой (лаймом или уксусом), пока мясо не станет матово-белым. Затем её смешивают с <strong>тхинь</strong> (обжаренной рисовой мукой), луком, перцем чили и зеленью.</p>
+<h2>С чем подают и как заворачивать</h2>
+<ul>
+  <li><strong>Рисовая бумага</strong> (часто ещё хрустящая рисовая лепёшка с кунжутом).</li>
+  <li><strong>Свежая зелень</strong>, травы и тёртое <strong>зелёное манго</strong>.</li>
+  <li>Густой <strong>соус на основе арахиса</strong> – душа этого блюда.</li>
+</ul>
+<p>Как есть: разложите лист рисовой бумаги, положите зелень, манго и немного салата, сверните и щедро обмакните в соус.</p>
+<h2>Где попробовать в Фантьете</h2>
+<p>В <strong>Cơm Nhà Phan Thiết</strong> блюдо <strong>{n_goi}</strong> стоит <strong>{goi_price}</strong>: рыба май с обжаренной рисовой мукой и зеленью, рисовая бумага и наш фирменный соус. Отличная закуска на весь стол перед основными блюдами или хого.</p>
+"""),
+"ja": dict(
+    title="ファンティエット名物「カーマイの和え物（Gỏi cá mai）」ライスペーパー巻き",
+    h1="ファンティエットの「ゴイ・カーマイ」――爽やかな酸味をライスペーパーで巻いて",
+    desc="ゴイ・カーマイとはどんな料理か、使う魚、付け合わせ、ファンティエットで食べられるお店を紹介。巻き方・つけ方も解説します。",
+    alt="青マンゴー、香草、ごま入りライスせんべい、つけだれを添えたファンティエットのカーマイの和え物",
+    body="""
+<p><strong>ゴイ・カーマイ（gỏi cá mai）</strong>は、ファンティエットでもっともよく知られた名物料理のひとつです。ほどよい酸味に炒り米粉と香草の香りが広がり、ライスペーパーで巻いて濃厚なたれにつけて食べます。</p>
+<h2>カーマイとはどんな魚？</h2>
+<p>カーマイは小さく平たい海水魚で、白身でくせが少なく、ベトナム中部から南中部の沿岸でよく獲れます。小ぶりで身がやわらかいため、和え物にぴったりです。</p>
+<h2>ゴイ・カーマイの作り方</h2>
+<p>魚を下処理して身を取り、ライムや酢の酸味で身が白くなるまで「しめ」ます。そこに<strong>ティン（炒り米粉）</strong>、玉ねぎ、唐辛子、香草を和えます。</p>
+<h2>付け合わせと巻き方</h2>
+<ul>
+  <li><strong>ライスペーパー</strong>（パリッとしたごま入りライスせんべいが付くことも）。</li>
+  <li><strong>生野菜</strong>、香草、千切りの<strong>青マンゴー</strong>。</li>
+  <li>とろりとしたピーナッツ風味の<strong>つけだれ</strong>――この料理の決め手です。</li>
+</ul>
+<p>食べ方：ライスペーパーを広げ、野菜、マンゴー、和え物を少しのせて巻き、たれにたっぷりつけてどうぞ。</p>
+<h2>ファンティエットでゴイ・カーマイを食べるなら</h2>
+<p><strong>Cơm Nhà Phan Thiết</strong>の<strong>{n_goi}</strong>は<strong>{goi_price}</strong>。カーマイを炒り米粉と香草で和え、ライスペーパーと当店のつけだれを添えてお出しします。ご飯や鍋の前に、みんなでつまむ前菜におすすめです。</p>
+"""),
+"ko": dict(
+    title="판티엣 까마이 생선회 무침(Gỏi cá mai): 유명한 라이스페이퍼 쌈",
+    h1="판티엣 고이 까마이 – 상큼하고 신선한 라이스페이퍼 쌈",
+    desc="고이 까마이가 무엇인지, 어떤 생선으로 만드는지, 무엇과 함께 먹는지, 판티엣 어디서 먹을 수 있는지 소개합니다. 싸는 법과 찍어 먹는 법도 정리했습니다.",
+    alt="그린망고, 허브, 참깨 라이스크래커, 소스를 곁들인 판티엣 까마이 생선회 무침",
+    body="""
+<p><strong>고이 까마이(gỏi cá mai)</strong>는 판티엣에서 가장 많이 이야기되는 명물 요리 중 하나입니다. 은은한 새콤함에 볶은 쌀가루와 허브 향이 어우러지며, 라이스페이퍼에 싸서 진한 소스에 찍어 먹습니다.</p>
+<h2>까마이는 어떤 생선인가요?</h2>
+<p>까마이는 작고 납작한 바닷물고기로, 살이 희고 비린내가 적어 베트남 중부와 중남부 해안에서 흔히 잡힙니다. 작고 살이 부드러워 무침에 잘 어울립니다.</p>
+<h2>고이 까마이는 어떻게 만드나요?</h2>
+<p>생선을 손질해 살만 발라낸 뒤, 라임이나 식초의 신맛으로 살이 하얗게 될 때까지 ‘익힙니다’. 그다음 <strong>틴(볶은 쌀가루)</strong>, 양파, 고추, 허브와 함께 버무립니다.</p>
+<h2>곁들임과 싸는 법</h2>
+<ul>
+  <li><strong>라이스페이퍼</strong>(바삭한 참깨 라이스크래커가 함께 나오기도 합니다).</li>
+  <li><strong>생채소</strong>, 허브, 채 썬 <strong>그린망고</strong>.</li>
+  <li>걸쭉하고 고소한 <strong>땅콩 소스</strong> – 이 요리의 핵심입니다.</li>
+</ul>
+<p>먹는 법: 라이스페이퍼를 펴고 채소, 망고, 생선 무침을 조금 올려 말아서 소스에 듬뿍 찍어 드세요.</p>
+<h2>판티엣에서 고이 까마이를 먹으려면</h2>
+<p><strong>Cơm Nhà Phan Thiết</strong>의 <strong>{n_goi}</strong>는 <strong>{goi_price}</strong>입니다. 까마이를 볶은 쌀가루와 허브로 버무리고 라이스페이퍼와 가게 특제 소스를 곁들여 드립니다. 식사나 전골 전에 함께 나눠 먹는 전채로 좋습니다.</p>
+"""),
+}),
+
+dict(slug="an-gi-o-phan-thiet", date="2026-12-01", img="ca-chim", T={
+"vi": dict(
     title="Ăn gì ở Phan Thiết? Gợi ý các món đặc sản nên thử",
     h1="Ăn gì ở Phan Thiết? Những món đặc sản nên thử",
     desc="Gợi ý món ngon Phan Thiết cho khách du lịch: lẩu thả, gỏi cá mai, bánh căn, bánh canh chả cá, hải sản… và nơi ăn cơm gia đình ngay trung tâm Phan Thiết.",
-    date="2026-12-01",
-    img="ca-chim",
-    img_alt="Cá chim biển chiên giòn ăn kèm xoài xanh và rau thơm",
+    alt="Cá chim biển chiên giòn ăn kèm xoài xanh và rau thơm",
     body="""
 <p>Phan Thiết không chỉ có biển và đồi cát – ẩm thực nơi đây gắn liền với <strong>cá, hải sản và nước mắm</strong>. Dưới đây là những món bạn nên thử khi ghé thành phố biển này.</p>
-
 <h2>1. Lẩu thả</h2>
-<p>Món lẩu “cuốn rồi chan” với cá, thịt, trứng thái sợi, xoài xanh, rau thơm và bánh tráng. Xem thêm: <a href="/blog/lau-tha-phan-thiet/">Lẩu thả Phan Thiết là gì?</a></p>
-
+<p>Món lẩu “cuốn rồi chan” với cá, thịt, trứng thái sợi, xoài xanh, rau thơm và bánh tráng. Xem thêm: <a href="{b}lau-tha-phan-thiet/">Lẩu thả Phan Thiết là gì?</a></p>
 <h2>2. Gỏi cá mai</h2>
-<p>Cá mai trộn chua nhẹ với thính và rau, cuốn bánh tráng chấm nước sốt đậu phộng. Xem thêm: <a href="/blog/goi-ca-mai-phan-thiet/">Gỏi cá mai Phan Thiết</a>.</p>
-
+<p>Cá mai trộn chua nhẹ với thính và rau, cuốn bánh tráng chấm nước sốt đậu phộng. Xem thêm: <a href="{b}goi-ca-mai-phan-thiet/">Gỏi cá mai Phan Thiết</a>.</p>
 <h2>3. Bánh căn</h2>
 <p>Bánh nhỏ đổ trong khuôn đất, ăn với nước mắm hoặc nước chấm cá, thường bán vào buổi sáng và chiều tối.</p>
-
 <h2>4. Bánh canh chả cá</h2>
 <p>Sợi bánh canh dai, nước dùng ngọt từ cá và chả cá chiên – món ăn sáng quen thuộc của người Phan Thiết.</p>
-
 <h2>5. Hải sản và cá khô</h2>
 <p>Mực, tôm, cá chim, cá khô… là những thứ dễ tìm ở Phan Thiết, có thể ăn tại chỗ hoặc mua làm quà.</p>
-
 <h2>Muốn ăn cơm nhà, món Phan Thiết – ghé đâu?</h2>
 <p>Nếu bạn muốn một bữa cơm kiểu gia đình với món Phan Thiết, <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, P. Phú Thủy) có:</p>
 <ul>
-  <li>Lẩu thả Phan Thiết phiên bản gia đình – {lau_from}</li>
-  <li>Gỏi cá mai Phan Thiết cuốn bánh tráng – {goi_price}</li>
-  <li>Cá chim biển chiên mắm xoài – {cachim_price}</li>
+  <li>{n_lau} – {lau_from}</li>
+  <li>{n_goi} – {goi_price}</li>
+  <li>{n_cachim} – {cachim_price}</li>
   <li>Món theo ngày như mắm chưng, cá khô đổng chiên, mẹt chả cuốn cá trích (tùy nguyên liệu trong ngày, vui lòng hỏi nhân viên).</li>
 </ul>
 <p>Quán phục vụ món mặn, canh, gỏi, lẩu ăn kèm cơm thố – mức chi khoảng 100.000–200.000 VNĐ/người.</p>
 <p><em>Lưu ý: bánh căn và bánh canh chả cá là món đường phố Phan Thiết, không có trong thực đơn của quán.</em></p>
-""",
-),
-dict(
-    slug="com-gia-dinh-phan-thiet",
+"""),
+"en": dict(
+    title="What to eat in Phan Thiet: local specialties worth trying",
+    h1="What to eat in Phan Thiet? Specialties you should try",
+    desc="Phan Thiet food guide for travellers: lẩu thả hotpot, mai fish salad, bánh căn, fish cake noodle soup, seafood… and where to have a family-style Vietnamese meal in town.",
+    alt="Crispy fried pomfret with green mango and fresh herbs",
+    body="""
+<p>Phan Thiet is more than beaches and sand dunes – its food is all about <strong>fish, seafood and fish sauce</strong>. Here are the dishes worth trying when you visit this seaside city.</p>
+<h2>1. Lẩu thả</h2>
+<p>A “roll and pour” hotpot with fish, pork, shredded omelette, green mango, herbs and rice paper. Read more: <a href="{b}lau-tha-phan-thiet/">What is Phan Thiet lẩu thả?</a></p>
+<h2>2. Gỏi cá mai (mai fish salad)</h2>
+<p>Lightly cured mai fish tossed with toasted rice powder and herbs, rolled in rice paper and dipped in peanut sauce. Read more: <a href="{b}goi-ca-mai-phan-thiet/">Phan Thiet mai fish salad</a>.</p>
+<h2>3. Bánh căn</h2>
+<p>Small rice cakes cooked in clay moulds, eaten with fish sauce or a fish-based dip, usually sold in the morning and early evening.</p>
+<h2>4. Bánh canh chả cá</h2>
+<p>Chewy thick noodles in a sweet fish broth with fried fish cake – a classic Phan Thiet breakfast.</p>
+<h2>5. Seafood and dried fish</h2>
+<p>Squid, shrimp, pomfret, dried fish… are easy to find in Phan Thiet, to eat on the spot or take home as gifts.</p>
+<h2>Looking for a home-style meal with Phan Thiet dishes?</h2>
+<p>For a family-style Vietnamese meal with local flavours, <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, Phú Thủy) serves:</p>
+<ul>
+  <li>{n_lau} – {lau_from}</li>
+  <li>{n_goi} – {goi_price}</li>
+  <li>{n_cachim} – {cachim_price}</li>
+  <li>Daily specials such as steamed fermented fish custard, fried dried threadfin bream and herring fish roll platter (depending on the day's market – please ask our staff).</li>
+</ul>
+<p>We serve braised dishes, soups, salads and hotpots with pot-cooked rice – around 100,000–200,000 VND per person.</p>
+<p><em>Note: bánh căn and bánh canh chả cá are Phan Thiet street foods and are not on our menu.</em></p>
+"""),
+"zh": dict(
+    title="藩切吃什么？必尝特色美食推荐",
+    h1="藩切吃什么？这些特色美食一定要尝",
+    desc="写给游客的藩切美食指南：撒料火锅、mai 鱼生沙拉、陶模小米饼、鱼饼粗米粉汤、海鲜……以及在市区哪里能吃到越南家常菜。",
+    alt="香脆炸鲳鱼配青芒果和香草",
+    body="""
+<p>藩切不只有海滩和沙丘——这里的饮食离不开<strong>鱼、海鲜和鱼露</strong>。来到这座海滨城市，以下美食值得一试。</p>
+<h2>1. 撒料火锅（Lẩu thả）</h2>
+<p>“卷好再浇汤”的火锅，有鱼、猪肉、蛋丝、青芒果、香草和米纸。延伸阅读：<a href="{b}lau-tha-phan-thiet/">藩切撒料火锅是什么？</a></p>
+<h2>2. mai 鱼生沙拉（Gỏi cá mai）</h2>
+<p>微酸腌制的 mai 鱼拌炒米粉和香草，用米纸卷起，蘸花生酱汁。延伸阅读：<a href="{b}goi-ca-mai-phan-thiet/">藩切 mai 鱼生沙拉</a>。</p>
+<h2>3. 陶模小米饼（Bánh căn）</h2>
+<p>用陶土模具烤成的小米饼，配鱼露或鱼汁蘸酱，通常在早上和傍晚售卖。</p>
+<h2>4. 鱼饼粗米粉汤（Bánh canh chả cá）</h2>
+<p>筋道的粗米粉，配鲜甜鱼汤和炸鱼饼——藩切人常吃的早餐。</p>
+<h2>5. 海鲜和鱼干</h2>
+<p>鱿鱼、虾、鲳鱼、鱼干……在藩切都很容易买到，可以当场吃，也可以买回去送人。</p>
+<h2>想吃藩切风味的家常饭，去哪里？</h2>
+<p>想吃一顿带藩切风味的越南家常饭，<strong>Cơm Nhà Phan Thiết</strong>（F45 Tôn Thất Tùng, 富水坊）供应：</p>
+<ul>
+  <li>{n_lau} – {lau_from}</li>
+  <li>{n_goi} – {goi_price}</li>
+  <li>{n_cachim} – {cachim_price}</li>
+  <li>每日特色菜，如蒸鱼酱、炸金线鱼干、鲱鱼卷拼盘（视当天食材而定，请咨询服务员）。</li>
+</ul>
+<p>本店提供炖菜、汤、凉拌和火锅，配瓦盅米饭——人均约 100,000–200,000 越南盾。</p>
+<p><em>注：陶模小米饼和鱼饼粗米粉汤是藩切街头小吃，本店菜单中没有。</em></p>
+"""),
+"ru": dict(
+    title="Что попробовать в Фантьете: местные блюда, которые стоит съесть",
+    h1="Что поесть в Фантьете? Блюда, которые стоит попробовать",
+    desc="Гастрогид по Фантьету: хого «лау тха», салат из рыбы май, бань кан, суп с рыбными котлетками, морепродукты… и где пообедать по-домашнему в центре города.",
+    alt="Хрустящий жареный помфрет с зелёным манго и свежей зеленью",
+    body="""
+<p>Фантьет – это не только пляжи и песчаные дюны. Местная кухня держится на <strong>рыбе, морепродуктах и рыбном соусе</strong>. Вот что стоит попробовать в этом приморском городе.</p>
+<h2>1. «Лау тха»</h2>
+<p>Хого, который «заворачивают и заливают»: рыба, свинина, омлет соломкой, зелёное манго, зелень и рисовая бумага. Подробнее: <a href="{b}lau-tha-phan-thiet/">Что такое «лау тха»?</a></p>
+<h2>2. «Гои ка май» (салат из рыбы май)</h2>
+<p>Слегка замаринованная рыба май с обжаренной рисовой мукой и зеленью, в рисовой бумаге с арахисовым соусом. Подробнее: <a href="{b}goi-ca-mai-phan-thiet/">Салат из рыбы май</a>.</p>
+<h2>3. Бань кан (bánh căn)</h2>
+<p>Маленькие рисовые лепёшки, испечённые в глиняных формочках, с рыбным соусом. Обычно продаются утром и ранним вечером.</p>
+<h2>4. Бань кань ча ка (bánh canh chả cá)</h2>
+<p>Толстая упругая лапша в сладковатом рыбном бульоне с жареными рыбными котлетками – классический завтрак Фантьета.</p>
+<h2>5. Морепродукты и сушёная рыба</h2>
+<p>Кальмары, креветки, помфрет, сушёная рыба… в Фантьете их легко найти – поесть на месте или купить в подарок.</p>
+<h2>Хотите домашнюю еду с блюдами Фантьета?</h2>
+<p>Для семейного вьетнамского обеда с местным колоритом <strong>Cơm Nhà Phan Thiết</strong> (F45 Tôn Thất Tùng, Фу Тхюи) предлагает:</p>
+<ul>
+  <li>{n_lau} – {lau_from}</li>
+  <li>{n_goi} – {goi_price}</li>
+  <li>{n_cachim} – {cachim_price}</li>
+  <li>Блюда дня: паровой суфле из ферментированной рыбы, жареная сушёная рыба донг, ассорти роллов из сельди (в зависимости от продуктов дня – уточняйте у персонала).</li>
+</ul>
+<p>У нас тушёные блюда, супы, салаты и хого с рисом в горшочке – около 100 000–200 000 донгов на человека.</p>
+<p><em>Примечание: бань кан и бань кань ча ка – уличная еда Фантьета, в нашем меню их нет.</em></p>
+"""),
+"ja": dict(
+    title="ファンティエットで何を食べる？ぜひ試したい名物料理",
+    h1="ファンティエットで何を食べる？おすすめの名物料理",
+    desc="旅行者向けファンティエット・グルメガイド：ラウター鍋、カーマイの和え物、バインカン、魚のさつま揚げ入り麺、海鮮…と、町なかで家庭料理が食べられるお店。",
+    alt="カリッと揚げたマナガツオ、青マンゴーと香草添え",
+    body="""
+<p>ファンティエットは海と砂丘だけではありません。この町の食は<strong>魚、海鮮、ヌックマム（魚醤）</strong>とともにあります。海辺の町を訪れたらぜひ試したい料理をご紹介します。</p>
+<h2>1. ラウター（Lẩu thả）</h2>
+<p>魚、豚肉、錦糸卵、青マンゴー、香草、ライスペーパーを「巻いてスープをかける」鍋。詳しくは<a href="{b}lau-tha-phan-thiet/">ラウターとは？</a></p>
+<h2>2. ゴイ・カーマイ（カーマイの和え物）</h2>
+<p>軽くしめたカーマイを炒り米粉と香草で和え、ライスペーパーで巻いてピーナッツだれで。詳しくは<a href="{b}goi-ca-mai-phan-thiet/">ファンティエットのゴイ・カーマイ</a>。</p>
+<h2>3. バインカン（Bánh căn）</h2>
+<p>素焼きの型で焼く小さな米粉の焼き菓子風料理。ヌックマムや魚のたれで食べます。朝と夕方に売られていることが多いです。</p>
+<h2>4. バインカイン・チャーカー（Bánh canh chả cá）</h2>
+<p>もちもちの太麺に、甘みのある魚のスープと揚げた魚のさつま揚げ。ファンティエットの定番朝ごはんです。</p>
+<h2>5. 海鮮と干物</h2>
+<p>イカ、エビ、マナガツオ、干物…ファンティエットでは手軽に手に入り、その場で食べてもお土産にしても。</p>
+<h2>ファンティエットの味で家庭料理を食べるなら</h2>
+<p>地元の味が楽しめるベトナムの家庭料理なら、<strong>Cơm Nhà Phan Thiết</strong>（F45 Tôn Thất Tùng, フートゥイ）で次の料理をどうぞ。</p>
+<ul>
+  <li>{n_lau} – {lau_from}</li>
+  <li>{n_goi} – {goi_price}</li>
+  <li>{n_cachim} – {cachim_price}</li>
+  <li>本日のおすすめ：発酵魚の蒸し物、干しイトヨリの揚げ物、ニシンのロール盛り合わせなど（仕入れにより変わります。スタッフにお尋ねください）。</li>
+</ul>
+<p>煮物、スープ、和え物、鍋を土鍋ご飯とともに――お一人様約100,000〜200,000ドンです。</p>
+<p><em>注：バインカンとバインカイン・チャーカーはファンティエットの屋台料理で、当店のメニューにはありません。</em></p>
+"""),
+"ko": dict(
+    title="판티엣에서 뭐 먹지? 꼭 먹어볼 명물 요리",
+    h1="판티엣에서 뭐 먹지? 꼭 먹어볼 명물 요리",
+    desc="여행자를 위한 판티엣 맛집 가이드: 러우타 전골, 까마이 생선회 무침, 반깐, 어묵 쌀국수, 해산물… 그리고 시내에서 베트남 가정식을 먹을 수 있는 곳.",
+    alt="그린망고와 허브를 곁들인 바삭한 병어 튀김",
+    body="""
+<p>판티엣은 바다와 모래언덕만 있는 곳이 아닙니다. 이곳의 음식은 <strong>생선, 해산물, 느억맘(생선 소스)</strong>과 떼려야 뗄 수 없습니다. 바닷가 도시 판티엣에서 꼭 먹어볼 요리를 소개합니다.</p>
+<h2>1. 러우타(Lẩu thả)</h2>
+<p>생선, 돼지고기, 달걀지단, 그린망고, 허브, 라이스페이퍼를 ‘싸서 국물을 붓는’ 전골. 더 보기: <a href="{b}lau-tha-phan-thiet/">판티엣 러우타란?</a></p>
+<h2>2. 고이 까마이(까마이 생선회 무침)</h2>
+<p>살짝 절인 까마이를 볶은 쌀가루와 허브로 버무려 라이스페이퍼에 싸서 땅콩 소스에 찍어 먹습니다. 더 보기: <a href="{b}goi-ca-mai-phan-thiet/">판티엣 고이 까마이</a>.</p>
+<h2>3. 반깐(Bánh căn)</h2>
+<p>토기 틀에 구운 작은 쌀가루 전으로, 느억맘이나 생선 소스에 찍어 먹습니다. 주로 아침과 초저녁에 팝니다.</p>
+<h2>4. 반깐 짜까(Bánh canh chả cá)</h2>
+<p>쫄깃한 굵은 면에 달큰한 생선 육수와 튀긴 어묵을 올린 요리 – 판티엣 사람들의 대표 아침 식사입니다.</p>
+<h2>5. 해산물과 건어물</h2>
+<p>오징어, 새우, 병어, 건어물… 판티엣에서 쉽게 구할 수 있어 바로 먹거나 선물로 사 가기 좋습니다.</p>
+<h2>판티엣 요리로 가정식을 먹고 싶다면?</h2>
+<p>현지 맛이 담긴 베트남 가정식을 원하신다면 <strong>Cơm Nhà Phan Thiết</strong>(F45 Tôn Thất Tùng, 푸투이)에서 다음 요리를 드실 수 있습니다.</p>
+<ul>
+  <li>{n_lau} – {lau_from}</li>
+  <li>{n_goi} – {goi_price}</li>
+  <li>{n_cachim} – {cachim_price}</li>
+  <li>오늘의 특선: 발효 생선 찜, 말린 실꼬리돔 튀김, 청어 쌈 플래터 등(그날 재료에 따라 다르니 직원에게 문의해 주세요).</li>
+</ul>
+<p>조림, 국, 무침, 전골을 뚝배기 밥과 함께 – 1인 약 100,000~200,000동입니다.</p>
+<p><em>참고: 반깐과 반깐 짜까는 판티엣 길거리 음식으로, 저희 메뉴에는 없습니다.</em></p>
+"""),
+}),
+
+dict(slug="com-gia-dinh-phan-thiet", date="2026-12-01", img="suon-ram", T={
+"vi": dict(
     title="Cơm gia đình ở Phan Thiết: gợi ý thực đơn cho 2, 4 người",
     h1="Cơm gia đình Phan Thiết – gợi ý gọi món cho 2 và 4 người",
     desc="Gợi ý gọi món cơm gia đình tại Cơm Nhà Phan Thiết: thực đơn mẫu cho 2 người và 4 người kèm giá, món mặn, canh, rau ăn với cơm thố.",
-    date="2026-12-01",
-    img="suon-ram",
-    img_alt="Sườn non ram mặn tỏi ớt – món mặn ăn với cơm",
+    alt="Sườn non ram mặn tỏi ớt – món mặn ăn với cơm",
     body="""
 <p>Đi du lịch nhiều ngày, nhiều người lại thèm một bữa <strong>cơm nhà</strong>: có món mặn, có canh, có rau, ăn với cơm nóng. Đó cũng là tinh thần của <strong>Cơm Nhà Phan Thiết</strong> – món ăn gia đình kiểu Việt, dùng chung cho cả bàn, ăn kèm cơm thố.</p>
-
 <h2>Gọi món thế nào cho đủ?</h2>
 <p>Một bữa cơm gia đình thường có đủ 4 phần: <strong>món mặn</strong> (kho, ram, chiên), <strong>canh</strong>, <strong>rau</strong> và có thể thêm <strong>gỏi</strong> làm khai vị. Mỗi món đều là phần dùng chung cho cả bàn.</p>
-
 <h2>Gợi ý cho 2 người</h2>
 {set2}
-
 <h2>Gợi ý cho 4 người</h2>
 {set4}
-
-<p>Giá trên chưa gồm thức uống. Bạn có thể đổi bất kỳ món nào theo khẩu vị – xem <a href="/#menu">thực đơn đầy đủ</a>. Món theo ngày thay đổi tùy nguyên liệu, nhân viên sẽ tư vấn khi bạn gọi món.</p>
-
+<p>Giá trên chưa gồm thức uống. Bạn có thể đổi bất kỳ món nào theo khẩu vị – xem <a href="{home}#menu">thực đơn đầy đủ</a>. Món theo ngày thay đổi tùy nguyên liệu, nhân viên sẽ tư vấn khi bạn gọi món.</p>
 <h2>Đi nhóm đông?</h2>
-<p>Với nhóm từ 4–6 người trở lên, một nồi <a href="/blog/lau-tha-phan-thiet/">lẩu thả Phan Thiết</a> cỡ vừa hoặc lớn kết hợp vài món mặn là lựa chọn được nhiều gia đình ưa thích. Nên gọi điện đặt bàn trước vào cuối tuần.</p>
-""",
-),
+<p>Với nhóm từ 4–6 người trở lên, một nồi <a href="{b}lau-tha-phan-thiet/">lẩu thả Phan Thiết</a> cỡ vừa hoặc lớn kết hợp vài món mặn là lựa chọn được nhiều gia đình ưa thích. Nên gọi điện đặt bàn trước vào cuối tuần.</p>
+"""),
+"en": dict(
+    title="Family-style Vietnamese meals in Phan Thiet: what to order for 2 or 4",
+    h1="Family-style dining in Phan Thiet – what to order for 2 and 4 people",
+    desc="Ordering ideas for a family-style meal at Cơm Nhà Phan Thiết: sample menus for 2 and 4 people with prices – braised dishes, soup and greens with pot-cooked rice.",
+    alt="Caramelised pork ribs with garlic and chilli – a classic dish to eat with rice",
+    body="""
+<p>After a few days of travelling, many people start craving a <strong>home-cooked meal</strong>: a savoury main, a soup, some greens and hot rice. That is the spirit of <strong>Cơm Nhà Phan Thiết</strong> (“Phan Thiet home cooking”) – Vietnamese family-style dishes, shared by the whole table and served with pot-cooked rice.</p>
+<h2>How to order a balanced meal</h2>
+<p>A Vietnamese family meal usually has four parts: a <strong>savoury main</strong> (braised, caramelised or fried), a <strong>soup</strong>, <strong>greens</strong>, and optionally a <strong>salad</strong> as a starter. Every dish is meant to be shared.</p>
+<h2>Suggested order for 2 people</h2>
+{set2}
+<h2>Suggested order for 4 people</h2>
+{set4}
+<p>Prices exclude drinks. Feel free to swap any dish to suit your taste – see the <a href="{home}#menu">full menu</a>. Daily specials change with the market; our staff will be happy to advise when you order.</p>
+<h2>Coming as a big group?</h2>
+<p>For groups of 4–6 or more, a medium or large <a href="{b}lau-tha-phan-thiet/">Phan Thiet lẩu thả hotpot</a> plus a few mains is a popular choice. We recommend calling ahead to book at weekends.</p>
+"""),
+"zh": dict(
+    title="藩切越南家常饭：2 人、4 人点菜推荐",
+    h1="藩切家常饭——2 人和 4 人点菜推荐",
+    desc="Cơm Nhà Phan Thiết 家常饭点菜建议：2 人和 4 人参考菜单及价格，炖菜、汤、青菜配瓦盅米饭。",
+    alt="蒜香辣味焦糖排骨——下饭的经典家常菜",
+    body="""
+<p>出门旅行几天后，很多人都会想念一顿<strong>家常饭</strong>：有荤菜、有汤、有青菜，配上热腾腾的米饭。这正是 <strong>Cơm Nhà Phan Thiết</strong>（意为“藩切家常饭”）的理念——越南家常菜，全桌共享，配瓦盅米饭。</p>
+<h2>怎么点才均衡？</h2>
+<p>一顿越南家常饭通常包括四部分：<strong>荤菜</strong>（炖、焦糖烧、炸）、<strong>汤</strong>、<strong>青菜</strong>，还可以加一道<strong>凉拌</strong>作开胃菜。每道菜都是全桌共享的份量。</p>
+<h2>2 人推荐</h2>
+{set2}
+<h2>4 人推荐</h2>
+{set4}
+<p>以上价格不含饮料。可按口味替换任何一道菜——请查看<a href="{home}#menu">完整菜单</a>。每日特色菜视当天食材而定，点菜时服务员会为您推荐。</p>
+<h2>人多聚餐？</h2>
+<p>4–6 人以上的团体，点一锅中份或大份<a href="{b}lau-tha-phan-thiet/">藩切撒料火锅</a>再加几道荤菜，是很受欢迎的选择。周末建议提前打电话订座。</p>
+"""),
+"ru": dict(
+    title="Семейный вьетнамский обед в Фантьете: что заказать на 2 и 4 человек",
+    h1="Семейный обед в Фантьете – что заказать на 2 и 4 человек",
+    desc="Идеи для семейного обеда в Cơm Nhà Phan Thiết: примерные заказы на 2 и 4 человек с ценами – тушёные блюда, суп и овощи с рисом в горшочке.",
+    alt="Карамелизированные свиные рёбрышки с чесноком и чили – классика к рису",
+    body="""
+<p>После нескольких дней в поездке многим хочется <strong>домашней еды</strong>: основное блюдо, суп, овощи и горячий рис. Именно в этом идея <strong>Cơm Nhà Phan Thiết</strong> («Домашняя еда Фантьета») – вьетнамские семейные блюда, которые ставят на общий стол и едят с рисом в горшочке.</p>
+<h2>Как заказать сбалансированно</h2>
+<p>Вьетнамский семейный обед обычно состоит из четырёх частей: <strong>основное блюдо</strong> (тушёное, карамелизированное или жареное), <strong>суп</strong>, <strong>овощи</strong> и, по желанию, <strong>салат</strong> на закуску. Все блюда рассчитаны на общий стол.</p>
+<h2>Пример заказа на 2 человек</h2>
+{set2}
+<h2>Пример заказа на 4 человек</h2>
+{set4}
+<p>Цены указаны без напитков. Любое блюдо можно заменить по вкусу – смотрите <a href="{home}#menu">полное меню</a>. Блюда дня зависят от продуктов, персонал с радостью подскажет при заказе.</p>
+<h2>Большая компания?</h2>
+<p>Для компании от 4–6 человек популярный выбор – средний или большой <a href="{b}lau-tha-phan-thiet/">хого «лау тха»</a> и несколько основных блюд. В выходные рекомендуем бронировать заранее по телефону.</p>
+"""),
+"ja": dict(
+    title="ファンティエットでベトナム家庭料理：2人・4人の注文例",
+    h1="ファンティエットの家庭料理――2人・4人のおすすめ注文例",
+    desc="Cơm Nhà Phan Thiết での家庭料理の頼み方：2人・4人の注文例と価格。煮物、スープ、野菜を土鍋ご飯とともに。",
+    alt="スペアリブのにんにく唐辛子甘辛焼き――ご飯がすすむ定番料理",
+    body="""
+<p>旅が数日続くと、<strong>家庭のごはん</strong>が恋しくなるものです。おかず、スープ、野菜、そして炊きたてのご飯。それが <strong>Cơm Nhà Phan Thiết</strong>（「ファンティエットの家ごはん」）のコンセプトです。ベトナムの家庭料理をテーブルみんなで取り分け、土鍋ご飯とともに楽しみます。</p>
+<h2>バランスよく頼むには</h2>
+<p>ベトナムの家庭の食卓は、ふつう4つで構成されます。<strong>メインのおかず</strong>（煮物・甘辛焼き・揚げ物）、<strong>スープ</strong>、<strong>野菜</strong>、お好みで前菜の<strong>和え物</strong>。どの料理もみんなで取り分ける量です。</p>
+<h2>2人の注文例</h2>
+{set2}
+<h2>4人の注文例</h2>
+{set4}
+<p>価格はドリンク別です。お好みでどの料理にも替えられます――<a href="{home}#menu">メニュー一覧</a>をご覧ください。本日のおすすめは仕入れにより変わります。ご注文の際にスタッフがご案内します。</p>
+<h2>大人数なら</h2>
+<p>4〜6人以上なら、<a href="{b}lau-tha-phan-thiet/">ファンティエットのラウター鍋</a>の中または大サイズに、おかずを数品合わせるのが人気です。週末はお電話でのご予約をおすすめします。</p>
+"""),
+"ko": dict(
+    title="판티엣 베트남 가정식: 2인·4인 주문 추천",
+    h1="판티엣 가정식 – 2인과 4인 주문 추천",
+    desc="Cơm Nhà Phan Thiết 가정식 주문 팁: 2인·4인 추천 메뉴와 가격 – 조림, 국, 채소 요리를 뚝배기 밥과 함께.",
+    alt="마늘 고추 돼지갈비 조림 – 밥과 잘 어울리는 대표 반찬",
+    body="""
+<p>여행이 며칠째 이어지면 <strong>집밥</strong>이 그리워지곤 합니다. 메인 반찬, 국, 채소, 그리고 따끈한 밥. 그것이 바로 <strong>Cơm Nhà Phan Thiết</strong>(‘판티엣 집밥’)의 콘셉트입니다. 베트남 가정식을 온 테이블이 함께 나눠 먹고, 뚝배기 밥과 곁들여 드립니다.</p>
+<h2>균형 있게 주문하려면</h2>
+<p>베트남 가정식 한 상은 보통 네 가지로 구성됩니다. <strong>메인 반찬</strong>(조림·졸임·튀김), <strong>국</strong>, <strong>채소</strong>, 그리고 원하면 전채로 <strong>무침</strong>. 모든 요리는 함께 나눠 먹는 양입니다.</p>
+<h2>2인 추천</h2>
+{set2}
+<h2>4인 추천</h2>
+{set4}
+<p>가격은 음료 별도입니다. 취향에 따라 어떤 요리든 바꾸실 수 있습니다 – <a href="{home}#menu">전체 메뉴</a>를 확인하세요. 오늘의 특선은 재료에 따라 달라지며, 주문 시 직원이 안내해 드립니다.</p>
+<h2>단체로 오신다면</h2>
+<p>4~6인 이상이라면 <a href="{b}lau-tha-phan-thiet/">판티엣 러우타 전골</a> 중·대 사이즈에 반찬 몇 가지를 곁들이는 것이 인기입니다. 주말에는 전화로 미리 예약하시길 권합니다.</p>
+"""),
+}),
 ]
+
+SET2 = ["Sườn non ram mặn tỏi ớt", "Canh bí đỏ nấu tôm đất", "Rau muống xào tỏi chảo nóng"]
+SET4 = ["Gỏi cá mai Phan Thiết cuốn bánh tráng", "Thịt ba chỉ kho nước dừa trứng vịt",
+        "Cá nục kho thơm ớt xiêm", "Canh chua cá bớp lá me non", "Bông bí xào tỏi"]
+
+
+def blog_path(lang, slug=""):
+    return ("/blog/" if lang == "vi" else f"/{lang}/blog/") + (f"{slug}/" if slug else "")
 
 
 def _menu_lookup(g):
     d = {}
     for cid, emo, cnames, items in g["MENU"]:
         for it in items:
-            d[it[0]] = it[6]
+            d[it[0]] = it
     return d
 
 
-def _set_table(g, menu, names):
-    price = g["price"]; e = g["e"]
+def _set_table(g, lang, menu, names, total_label):
+    price = g["price"]; e = g["e"]; i = g["LANGS"].index(lang)
     rows, total = [], 0
     for n in names:
-        p = menu[n]
-        total += p
-        rows.append(f"<tr><td>{e(n)}</td><td>{price(p, 'vi')}</td></tr>")
+        it = menu[n]; p = it[6]; total += p
+        sub = "" if lang == "vi" else f'<small>{e(it[0])}</small>'
+        rows.append(f"<tr><td>{e(it[i])}{sub}</td><td>{price(p, lang)}</td></tr>")
     return (f'<table class="pset"><tbody>{"".join(rows)}</tbody>'
-            f'<tfoot><tr><td>Tổng cộng</td><td>{price(total, "vi")}</td></tr></tfoot></table>')
+            f'<tfoot><tr><td>{e(total_label)}</td><td>{price(total, lang)}</td></tr></tfoot></table>')
 
 
-def _fill(g, body):
-    price = g["price"]
+def _fill(g, lang, body):
+    price = g["price"]; e = g["e"]; i = g["LANGS"].index(lang)
     m = _menu_lookup(g)
-    lau = m["Lẩu thả Phan Thiết phiên bản gia đình"]
-    sizes = g["UI"]["vi"]["sizes"]
-    lau_prices = "<ul>" + "".join(f"<li>{sizes[k]}: <strong>{price(v, 'vi')}</strong></li>" for k, v in enumerate(lau)) + "</ul>"
+    lau, goi, cachim = m["Lẩu thả Phan Thiết phiên bản gia đình"], m["Gỏi cá mai Phan Thiết cuốn bánh tráng"], m["Cá chim biển chiên mắm xoài"]
+    sizes = g["UI"][lang]["sizes"]
+    lau_prices = "<ul>" + "".join(f"<li>{e(sizes[k])}: <strong>{price(v, lang)}</strong></li>" for k, v in enumerate(lau[6])) + "</ul>"
+    nm = lambda it: e(it[i]) if lang == "vi" else f"{e(it[i])} ({e(it[0])})"
     return body.format(
+        b=blog_path(lang), home=g["home_path"](lang),
+        n_lau=nm(lau), n_goi=nm(goi), n_cachim=nm(cachim),
         lau_prices=lau_prices,
-        lau_from="từ " + price(lau[0], "vi"),
-        goi_price=price(m["Gỏi cá mai Phan Thiết cuốn bánh tráng"], "vi"),
-        cachim_price=price(m["Cá chim biển chiên mắm xoài"], "vi"),
-        set2=_set_table(g, m, ["Sườn non ram mặn tỏi ớt", "Canh bí đỏ nấu tôm đất", "Rau muống xào tỏi chảo nóng"]),
-        set4=_set_table(g, m, ["Gỏi cá mai Phan Thiết cuốn bánh tráng", "Thịt ba chỉ kho nước dừa trứng vịt",
-                               "Cá nục kho thơm ớt xiêm", "Canh chua cá bớp lá me non", "Bông bí xào tỏi"]),
+        lau_from=g["UI"][lang]["from_tpl"].format(p=price(lau[6][0], lang)),
+        goi_price=price(goi[6], lang), cachim_price=price(cachim[6], lang),
+        set2=_set_table(g, lang, m, SET2, BUI[lang]["total"]),
+        set4=_set_table(g, lang, m, SET4, BUI[lang]["total"]),
     )
 
 
-def _page(g, *, title, desc, canonical, og_type, img, ld, main, extra_head=""):
-    e = g["e"]; SITE = g["SITE"]
-    head_font, body_font, head_fam, body_fam = g["FONTS"]["vi"]
-    fonts = (f"https://fonts.googleapis.com/css2?family={head_font}&family={body_font}"
-             "&display=swap&subset=vietnamese")
+def _date(lang, d):
+    y, mo, dd = (int(x) for x in d.split("-"))
+    return {"vi": f"{dd}/{mo}/{y}", "en": f"{dd}/{mo}/{y}", "ru": f"{dd:02d}.{mo:02d}.{y}",
+            "zh": f"{y}年{mo}月{dd}日", "ja": f"{y}年{mo}月{dd}日", "ko": f"{y}년 {mo}월 {dd}일"}[lang]
+
+
+def _page(g, lang, *, title, desc, canonical, path_fn, og_type, img, ld, main, extra_head=""):
+    e = g["e"]; SITE = g["SITE"]; LANGS = g["LANGS"]; HL = g["HTML_LANG"]; u = BUI[lang]; t = g["UI"][lang]
+    head_font, body_font, head_fam, body_fam = g["FONTS"][lang]
+    fonts = f"https://fonts.googleapis.com/css2?family={head_font}&family={body_font}&display=swap"
+    if lang == "vi":
+        fonts += "&subset=vietnamese"
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{HL[l]}" href="{SITE}{path_fn(l)}">' for l in LANGS)
+    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{path_fn("vi")}">'
+    items = "".join(
+        f'<a href="{path_fn(l)}" hreflang="{HL[l]}" lang="{HL[l]}" class="lang{" on" if l == lang else ""}"'
+        f' data-lang="{l}" title="{g["LANG_LABEL"][l]}">{g["LANG_LABEL"][l]}</a>' for l in LANGS)
+    robots = '<meta name="robots" content="noindex">\n' if PREVIEW else ""
+    home = g["home_path"](lang)
     return f"""<!DOCTYPE html>
-<html lang="vi">
+<html lang="{HL[lang]}">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#8e1b1b">
-{'<meta name="robots" content="noindex">' if PREVIEW else ""}
-<link rel="canonical" href="{canonical}">
+{robots}<link rel="canonical" href="{canonical}">
+{alternates}
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{img}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="Cơm Nhà Phan Thiết">
-<meta property="og:locale" content="vi_VN">
+<meta property="og:locale" content="{g["OG_LOCALE"][lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
@@ -214,83 +728,89 @@ def _page(g, *, title, desc, canonical, og_type, img, ld, main, extra_head=""):
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}</style>
 {extra_head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
-<body class="policy-page blog-page">
+<body data-lang="{lang}" class="policy-page blog-page">
 <div class="topbar">{g["XMAS_LIGHTS"]}<div class="wrap tb">
-  <a class="brand{g["XMAS_CLS"]}" href="/" aria-label="Cơm Nhà Phan Thiết">{g["LOGO_IMG"]}</a>
-  <a class="btn primary blogcall" href="tel:{g["TEL"]}">{g["ICON"]["phone"]}<span>Đặt bàn</span></a>
+  <a class="brand{g["XMAS_CLS"]}" href="{home}" aria-label="Cơm Nhà Phan Thiết">{g["LOGO_IMG"]}</a>
+  <div class="tbr">{g["lang_menu"](lang, items)}<a class="btn primary blogcall" href="tel:{g["TEL"]}">{g["ICON"]["phone"]}<span>{e(u["book"])}</span></a></div>
 </div></div>
 {main}
 <footer><div class="wrap">
   <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
-  <p class="ftag">{e(g["UI"]["vi"]["tagline"])}</p>
+  <p class="ftag">{e(t["tagline"])}</p>
   <p>{e(g["ADDRESS"])} · <a href="tel:{g["TEL"]}">{g["TEL_TXT"]}</a></p>
-  <p><a href="/">Trang chủ</a> · <a href="/#menu">Thực đơn</a> · <a href="/blog/">Blog</a></p>
+  <p><a href="{home}">{e(u["home"])}</a> · <a href="{home}#menu">{e(u["menu"])}</a> · <a href="{blog_path(lang)}">{e(u["blog"])}</a></p>
 </div></footer>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
 """
 
 
-def _date_vi(d):
-    y, m, dd = d.split("-")
-    return f"{int(dd)}/{int(m)}/{y}"
+def _write(root, path, content):
+    d = os.path.join(root, path.strip("/").replace("/", os.sep))
+    os.makedirs(d, exist_ok=True)
+    with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
 
 
 def build_blog(g):
-    """Ghi /blog/ và /blog/<slug>/; trả về danh sách đường dẫn để đưa vào sitemap."""
-    e = g["e"]; SITE = g["SITE"]; ROOT = g["ROOT"]
+    """Ghi blog cho mọi ngôn ngữ; trả về danh sách nhóm (path_fn) để đưa vào sitemap."""
+    e = g["e"]; SITE = g["SITE"]; ROOT = g["ROOT"]; ICON = g["ICON"]
     org = {"@type": "Organization", "name": "Cơm Nhà Phan Thiết", "url": SITE + "/",
            "logo": SITE + "/img/icon-512.png"}
-    paths = ["/blog/"]
+    groups = [lambda l: blog_path(l)]
 
-    cta = (f'<div class="cta"><p><strong>Cơm Nhà Phan Thiết</strong><br>{e(g["ADDRESS"])}<br>'
-           f'{e(g["UI"]["vi"]["hours"])}</p><div class="acts">'
-           f'<a class="btn primary" href="tel:{g["TEL"]}">{g["ICON"]["phone"]}<span>Gọi đặt bàn<small>{g["TEL_TXT"]}</small></span></a>'
-           f'<a class="btn ghost" href="{g["MAPS"]}" target="_blank" rel="noopener">{g["ICON"]["pin"]}<span>Chỉ đường</span></a>'
-           f'<a class="btn ghost" href="/#menu">{g["ICON"]["menu"]}<span>Xem thực đơn</span></a></div></div>')
+    for lang in g["LANGS"]:
+        u = BUI[lang]; t = g["UI"][lang]; home = g["home_path"](lang); HLl = g["HTML_LANG"][lang]
+        cta = (f'<div class="cta"><p><strong>Cơm Nhà Phan Thiết</strong><br>{e(g["ADDRESS"])}<br>{e(t["hours"])}</p>'
+               f'<div class="acts">'
+               f'<a class="btn primary" href="tel:{g["TEL"]}">{ICON["phone"]}<span>{e(t["call"])}<small>{g["TEL_TXT"]}</small></span></a>'
+               f'<a class="btn ghost" href="{g["MAPS"]}" target="_blank" rel="noopener">{ICON["pin"]}<span>{e(t["dir"])}</span></a>'
+               f'<a class="btn ghost" href="{home}#menu">{ICON["menu"]}<span>{e(t["see_menu"])}</span></a></div></div>')
+
+        for p in POSTS:
+            T = p["T"][lang]
+            url = SITE + blog_path(lang, p["slug"])
+            img = f"{SITE}/img/{p['img']}.webp"
+            others = "".join(f'<li><a href="{blog_path(lang, q["slug"])}">{e(q["T"][lang]["title"])}</a></li>'
+                             for q in POSTS if q is not p)
+            ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": T["title"],
+                   "description": T["desc"], "image": [img], "datePublished": p["date"], "dateModified": p["date"],
+                   "author": org, "publisher": org, "mainEntityOfPage": url, "inLanguage": HLl},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": u["home"], "item": SITE + home},
+                      {"@type": "ListItem", "position": 2, "name": u["blog"], "item": SITE + blog_path(lang)},
+                      {"@type": "ListItem", "position": 3, "name": T["title"], "item": url}]}]
+            main = (f'<main class="wrap policy post"><nav class="crumbs"><a href="{home}">{e(u["home"])}</a> › '
+                    f'<a href="{blog_path(lang)}">{e(u["blog"])}</a></nav>'
+                    f'<article><h1>{e(T["h1"])}</h1><p class="upd">Cơm Nhà Phan Thiết · {_date(lang, p["date"])}</p>'
+                    f'<figure class="hero"><img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></figure>'
+                    f'{_fill(g, lang, T["body"])}</article>{cta}'
+                    f'<aside class="more"><h2>{e(u["more"])}</h2><ul>{others}</ul></aside></main>')
+            slug = p["slug"]
+            _write(ROOT, blog_path(lang, slug), _page(
+                g, lang, title=T["title"] + " | Cơm Nhà Phan Thiết", desc=T["desc"], canonical=url,
+                path_fn=lambda l, s=slug: blog_path(l, s), og_type="article", img=img, ld=ld, main=main,
+                extra_head=f'<meta property="article:published_time" content="{p["date"]}">\n'))
+
+        cards = "".join(
+            f'<a class="feat" href="{blog_path(lang, p["slug"])}"><div class="ph"><img src="/img/{p["img"]}.webp"'
+            f' alt="{e(p["T"][lang]["alt"])}" loading="lazy" width="900" height="680"></div><div class="fb">'
+            f'<strong>{e(p["T"][lang]["title"])}</strong><span class="sec">{e(p["T"][lang]["desc"])}</span></div></a>'
+            for p in POSTS)
+        ld = {"@context": "https://schema.org", "@type": "Blog", "name": u["list_title"] + " – Cơm Nhà Phan Thiết",
+              "url": SITE + blog_path(lang), "publisher": org, "inLanguage": HLl,
+              "blogPost": [{"@type": "BlogPosting", "headline": p["T"][lang]["title"],
+                            "url": SITE + blog_path(lang, p["slug"]), "datePublished": p["date"]} for p in POSTS]}
+        main = (f'<main class="wrap bloglist"><nav class="crumbs"><a href="{home}">{e(u["home"])}</a> › {e(u["blog"])}</nav>'
+                f'<h1>{e(u["list_h"])}</h1><p class="lead">{e(u["list_lead"])}</p>'
+                f'<div class="fgrid blogs">{cards}</div></main>')
+        _write(ROOT, blog_path(lang), _page(
+            g, lang, title=u["list_title"] + " | Cơm Nhà Phan Thiết", desc=u["list_desc"],
+            canonical=SITE + blog_path(lang), path_fn=lambda l: blog_path(l), og_type="website",
+            img=SITE + "/img/og.jpg", ld=ld, main=main))
 
     for p in POSTS:
-        url = f"{SITE}/blog/{p['slug']}/"
-        img = f"{SITE}/img/{p['img']}.webp"
-        body = _fill(g, p["body"])
-        others = "".join(f'<li><a href="/blog/{q["slug"]}/">{e(q["title"])}</a></li>' for q in POSTS if q is not p)
-        ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
-               "description": p["desc"], "image": [img], "datePublished": p["date"], "dateModified": p["date"],
-               "author": org, "publisher": org, "mainEntityOfPage": url, "inLanguage": "vi"},
-              {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                  {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": SITE + "/"},
-                  {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + "/blog/"},
-                  {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]
-        main = (f'<main class="wrap policy post"><nav class="crumbs"><a href="/">Trang chủ</a> › <a href="/blog/">Blog</a></nav>'
-                f'<article><h1>{e(p["h1"])}</h1><p class="upd">Cơm Nhà Phan Thiết · {_date_vi(p["date"])}</p>'
-                f'<figure class="hero"><img src="/img/{p["img"]}.webp" alt="{e(p["img_alt"])}" width="900" height="680"></figure>'
-                f'{body}</article>{cta}'
-                f'<aside class="more"><h2>Bài viết khác</h2><ul>{others}</ul></aside></main>')
-        html_ = _page(g, title=p["title"] + " | Cơm Nhà Phan Thiết", desc=p["desc"], canonical=url,
-                      og_type="article", img=img, ld=ld, main=main,
-                      extra_head=f'<meta property="article:published_time" content="{p["date"]}">\n')
-        d = os.path.join(ROOT, "blog", p["slug"])
-        os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(html_)
-        paths.append(f"/blog/{p['slug']}/")
-
-    cards = "".join(
-        f'<a class="feat" href="/blog/{p["slug"]}/"><div class="ph"><img src="/img/{p["img"]}.webp" alt="{e(p["img_alt"])}"'
-        f' loading="lazy" width="900" height="680"></div><div class="fb"><strong>{e(p["title"])}</strong>'
-        f'<span class="sec">{e(p["desc"])}</span></div></a>' for p in POSTS)
-    desc = "Blog ẩm thực Phan Thiết của Cơm Nhà Phan Thiết: lẩu thả, gỏi cá mai, món ngon nên thử và gợi ý gọi món cơm gia đình."
-    ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Blog Cơm Nhà Phan Thiết",
-          "url": SITE + "/blog/", "publisher": org, "inLanguage": "vi",
-          "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE}/blog/{p['slug']}/",
-                        "datePublished": p["date"]} for p in POSTS]}
-    main = (f'<main class="wrap bloglist"><nav class="crumbs"><a href="/">Trang chủ</a> › Blog</nav>'
-            f'<h1>Blog ẩm thực Phan Thiết</h1><p class="lead">Món ngon xứ biển, cách ăn đặc sản và gợi ý gọi món từ Cơm Nhà Phan Thiết.</p>'
-            f'<div class="fgrid blogs">{cards}</div></main>')
-    html_ = _page(g, title="Blog ẩm thực Phan Thiết | Cơm Nhà Phan Thiết", desc=desc, canonical=SITE + "/blog/",
-                  og_type="website", img=SITE + "/img/og.jpg", ld=ld, main=main)
-    os.makedirs(os.path.join(ROOT, "blog"), exist_ok=True)
-    with open(os.path.join(ROOT, "blog", "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(html_)
-    print("ok blog", len(POSTS), "(PREVIEW - noindex)" if PREVIEW else "")
-    return [] if PREVIEW else paths
+        groups.append(lambda l, s=p["slug"]: blog_path(l, s))
+    print("ok blog", len(POSTS), "x", len(g["LANGS"]), "(PREVIEW - noindex)" if PREVIEW else "")
+    return [] if PREVIEW else groups
