@@ -20,6 +20,25 @@
     document.querySelectorAll('.cat').forEach(function (s) { io.observe(s); });
   }
 
+  // dish photo: tap the small image to see it large
+  var lb = null;
+  document.querySelectorAll('.th').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!lb) {
+        lb = document.createElement('dialog');
+        lb.className = 'lb';
+        lb.innerHTML = '<img alt=""><p></p><button type="button" aria-label="Close">×</button>';
+        document.body.appendChild(lb);
+        lb.addEventListener('click', function () { lb.close(); });
+      }
+      var img = lb.querySelector('img');
+      img.src = b.dataset.full;
+      img.alt = b.getAttribute('aria-label');
+      lb.querySelector('p').textContent = b.getAttribute('aria-label');
+      if (lb.showModal) lb.showModal(); else window.open(b.dataset.full, '_blank');
+    });
+  });
+
   // close the language menu when tapping outside it
   document.addEventListener('click', function (ev) {
     document.querySelectorAll('details.langsel[open]').forEach(function (d) {

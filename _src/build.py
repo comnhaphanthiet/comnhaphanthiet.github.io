@@ -5,7 +5,7 @@ Sửa giá / món trong MENU bên dưới rồi chạy:  py _src/build.py
 Kết quả: index.html (vi), en/, zh/, ru/, ja/, ko/
 """
 import datetime
-import html, json, os
+import html, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.comnhaphanthiet.vn"
@@ -314,6 +314,20 @@ MENU = [
  ]),
 ]
 
+def dish_slug(vi_name):
+    """'Gỏi cá mai Phan Thiết' -> 'goi-ca-mai-phan-thiet' (tên file ảnh trong img/mon/)."""
+    import unicodedata
+    s = unicodedata.normalize("NFD", vi_name.replace("đ", "d").replace("Đ", "D"))
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def dish_img(vi_name):
+    """Ảnh món (cắt từ menu) nếu có: img/mon/<slug>-s.webp (nhỏ) + <slug>.webp (lớn)."""
+    slug = dish_slug(vi_name)
+    return slug if os.path.exists(os.path.join(ROOT, "img", "mon", slug + "-s.webp")) else None
+
+
 # món nổi bật có ảnh: (ảnh, mã danh mục, chỉ số món, là đặc sản?)
 FEATURED = [("lau-tha", "lau", 0, True), ("goi-ca-mai", "goi", 4, True),
             ("ca-chim", "ca", 4, False), ("suon-ram", "thit", 4, False)]
@@ -592,7 +606,13 @@ def render(lang):
             else:
                 ptxt = price(pr, lang)
                 cls = "item"
-            rows.append(f'<li class="{cls}"><div class="nm"><strong>{e(p_name)}</strong>'
+            slug = dish_img(it[0])
+            th = (f'<button type="button" class="th" data-full="/img/mon/{slug}.webp" aria-label="{e(p_name)}">'
+                  f'<img src="/img/mon/{slug}-s.webp" alt="{e(p_name)}" width="88" height="88" loading="lazy"></button>'
+                  if slug else "")
+            if slug:
+                cls += " has-th"
+            rows.append(f'<li class="{cls}">{th}<div class="nm"><strong>{e(p_name)}</strong>'
                         f'<span class="sec">{e(s_name)}</span></div><div class="pr">{ptxt}</div></li>')
         sub = f'<small>{e(cnames[1])}</small>' if lang == "vi" else f'<small>{e(cnames[0])}</small>'
         note = f'<p class="note">{e(t["note"])}</p>' if cid == "dacbiet" else ""
