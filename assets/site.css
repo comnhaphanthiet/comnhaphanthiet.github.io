@@ -232,3 +232,27 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 @media (max-width:760px){.brand.xmas .logo-full{height:41px;margin-top:-5px}}
 @media (max-width:400px){.brand.xmas .logo-full{height:38px}}
 @media (prefers-reduced-motion:reduce){.brand.xmas .snow{display:none}.xlights i{animation:none}}
+
+/* ---------- blog ---------- */
+.blog-page .tb{justify-content:space-between}
+.blogcall{padding:9px 16px;font-size:15px}
+.blogcall svg{width:18px}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}
+.crumbs a{color:var(--muted)}
+.bloglist{padding-top:36px;padding-bottom:40px}
+.bloglist h1{font-size:clamp(30px,5vw,42px);color:var(--red);line-height:1.2}
+.bloglist .lead{color:var(--muted);margin:8px 0 24px}
+.fgrid.blogs{grid-template-columns:repeat(2,1fr);gap:20px}
+.fgrid.blogs .sec{display:block;margin-top:6px}
+@media(max-width:640px){.fgrid.blogs{grid-template-columns:1fr}}
+.post article h2{font-family:var(--fh);font-size:24px;color:var(--red)}
+.post ol{padding-left:22px}
+.post figure.hero{margin:0 0 22px}
+.post figure.hero img{width:100%;height:auto;border-radius:20px;box-shadow:var(--shadow);display:block;aspect-ratio:900/680;object-fit:cover}
+.post .pset{width:100%;border-collapse:collapse;margin:6px 0 18px;background:var(--card);border-radius:14px;overflow:hidden}
+.post .pset td{padding:10px 14px;border-bottom:1px solid var(--line)}
+.post .pset td:last-child{text-align:right;white-space:nowrap}
+.post .pset tfoot td{font-weight:700;color:var(--red);border-bottom:0}
+.post .cta{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:30px 0}
+.post .cta .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.post .more ul{padding-left:20px}
