@@ -39,7 +39,16 @@ MAPS = ("https://www.google.com/maps/search/?api=1&query="
 MAP_EMBED = ("https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d582.315324849087!2d108.1238683696113"
              "!3d10.93805085327984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1zY8ahbSBuaMOgIHBoYW4gdGhp4bq_dA"
              "!5e0!3m2!1svi!2svn!4v1796016331048!5m2!1svi!2svn")
-ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, Phan Thiết, Lâm Đồng"
+ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, tỉnh Lâm Đồng"
+# Địa chỉ cũ (trước sáp nhập) – chỉ hiện ở ô "Địa chỉ" trang chủ. Muốn bỏ: đổi SHOW_OLD_ADDR = False rồi build lại.
+SHOW_OLD_ADDR = True
+OLD_ADDR = {"vi": "(TP.00a0Phan00a0Thiết, Bình00a0Thuận00a0cũ)", "en": "(formerly Phan Thiet City, Binh Thuan)",
+            "zh": "（原平顺省藩切市）", "ru": "(бывш. г. Фантьет, пров. Биньтхуан)",
+            "ja": "（旧ビントゥアン省ファンティエット市）", "ko": "(구 빈투언성 판티엣시)"}
+
+
+def old_addr(lang):
+    return f' <span class="oldaddr">{html.escape(OLD_ADDR[lang])}</span>' if SHOW_OLD_ADDR else ""
 
 LANGS = ["vi", "en", "zh", "ru", "ja", "ko"]
 LANG_LABEL = {"vi": "Tiếng Việt", "en": "English", "zh": "中文", "ru": "Русский",
@@ -667,7 +676,7 @@ def render(lang):
 
 <main class="wrap">
   <div class="info">
-    <div class="card">{ICON["pin"]}<div><h4>{e(t["addr_l"])}</h4><p>{e(ADDRESS)}</p></div></div>
+    <div class="card">{ICON["pin"]}<div><h4>{e(t["addr_l"])}</h4><p>{e(ADDRESS)}{old_addr(lang)}</p></div></div>
     <div class="card">{ICON["clock"]}<div><h4>{e(t["hours_l"])}</h4><p>{e(t["hours"])}<br><a href="{MAPS}" target="_blank" rel="noopener">{e(t["hours_link"])} →</a></p></div></div>
     <div class="card">{ICON["phone"]}<div><h4>{e(t["book_l"])}</h4><p><a href="tel:{TEL}">{TEL_TXT}</a> · <a href="{ZALO}">Zalo</a></p></div></div>
   </div>

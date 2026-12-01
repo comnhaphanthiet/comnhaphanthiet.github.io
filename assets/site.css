@@ -259,3 +259,4 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 .blog-page .tbr{display:flex;align-items:center;gap:10px}
 .post .pset td small{display:block;color:var(--muted);font-size:13px}
 @media(max-width:480px){.blogcall span{display:none}.blogcall{padding:9px 11px}}
+.oldaddr{color:var(--muted);font-size:.92em}
