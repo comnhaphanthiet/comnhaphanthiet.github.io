@@ -441,7 +441,9 @@ def render_privacy(lang):
 <title>{e(p["h"])} – Cơm Nhà Phan Thiết</title>
 <link rel="canonical" href="{SITE}{privacy_path(lang)}">
 {alternates}
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -559,7 +561,9 @@ def render(lang):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="{page_url(lang)}">
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/icon-96.png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
