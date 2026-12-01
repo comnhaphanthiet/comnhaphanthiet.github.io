@@ -41,8 +41,8 @@ MAP_EMBED = ("https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d582.31532484
              "!5e0!3m2!1svi!2svn!4v1796016331048!5m2!1svi!2svn")
 ADDRESS = "F45 Tôn Thất Tùng, P. Phú Thủy, tỉnh Lâm Đồng"
 # Địa chỉ cũ (trước sáp nhập) – chỉ hiện ở ô "Địa chỉ" trang chủ. Muốn bỏ: đổi SHOW_OLD_ADDR = False rồi build lại.
-SHOW_OLD_ADDR = True
-OLD_ADDR = {"vi": "(TP.00a0Phan00a0Thiết, Bình00a0Thuận00a0cũ)", "en": "(formerly Phan Thiet City, Binh Thuan)",
+SHOW_OLD_ADDR = False
+OLD_ADDR = {"vi": "(TP. Phan Thiết, Bình Thuận cũ)", "en": "(formerly Phan Thiet City, Binh Thuan)",
             "zh": "（原平顺省藩切市）", "ru": "(бывш. г. Фантьет, пров. Биньтхуан)",
             "ja": "（旧ビントゥアン省ファンティエット市）", "ko": "(구 빈투언성 판티엣시)"}
 
