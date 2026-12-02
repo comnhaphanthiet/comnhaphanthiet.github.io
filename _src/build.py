@@ -650,7 +650,6 @@ def render(lang):
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
             "opens": "10:00", "closes": "21:00"}],
     }
-    switch_strings = {l: UI[l]["switch"] for l in LANGS if l != "vi"}
     og_alt = "\n".join(f'<meta property="og:locale:alternate" content="{OG_LOCALE[l]}">' for l in LANGS if l != lang)
 
     return f"""<!DOCTYPE html>
@@ -693,7 +692,6 @@ def render(lang):
   <a class="brand{XMAS_CLS}" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
   {lang_menu(lang, langs)}
 </div></div>
-<div id="suggest" class="suggest" hidden></div>
 
 <header class="hero"><div class="wrap hg">
   <div class="htext">
@@ -760,7 +758,6 @@ def render(lang):
   <a class="b-zalo" href="{ZALO}">{ICON["chat"]}<span>{e(t["bar"][2])}</span></a>
 </nav>
 
-<script>window.SWITCH={json.dumps(switch_strings, ensure_ascii=False)};</script>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>

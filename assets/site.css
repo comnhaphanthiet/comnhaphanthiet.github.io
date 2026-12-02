@@ -61,9 +61,6 @@ svg{width:20px;height:20px;fill:currentColor;flex:none}
   .bar svg{width:18px;height:18px}
 }
 
-.suggest{background:var(--ink);color:#fff;text-align:center;padding:10px 44px;font-size:14px;position:relative}
-.suggest a{color:#ffd99a;font-weight:700}
-.suggest button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
 
 /* hero */
 .hero{padding:42px 0 18px}

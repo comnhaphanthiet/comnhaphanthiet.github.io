@@ -53,25 +53,4 @@
     });
   });
 
-  // on the Vietnamese page, suggest the visitor's own language (no auto-redirect)
-  if (document.body.dataset.lang !== 'vi') return;
-  var saved = null;
-  try { saved = localStorage.getItem('cnpt_lang'); } catch (e) {}
-  if (saved) return;
-  var prefs = navigator.languages || [navigator.language || ''];
-  var match = null;
-  for (var i = 0; i < prefs.length && !match; i++) {
-    var code = (prefs[i] || '').toLowerCase().slice(0, 2);
-    if (code === 'vi') return;
-    if (window.SWITCH && window.SWITCH[code]) match = code;
-  }
-  if (!match) return;
-  var box = document.getElementById('suggest');
-  box.innerHTML = '<a href="/' + match + '/">' + window.SWITCH[match] + ' →</a>' +
-    '<button type="button" aria-label="Close">×</button>';
-  box.hidden = false;
-  box.querySelector('button').addEventListener('click', function () {
-    box.hidden = true;
-    try { localStorage.setItem('cnpt_lang', 'vi'); } catch (e) {}
-  });
 })();
