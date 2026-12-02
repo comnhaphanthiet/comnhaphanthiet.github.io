@@ -15,7 +15,7 @@ XMAS = True
 from blog import PREVIEW as BLOG_PREVIEW, BUI, blog_path  # bật/tắt trong _src/blog.py
 XMAS_CLS = " xmas" if XMAS else ""
 XMAS_LIGHTS = '<div class="xlights" aria-hidden="true"><i></i><i></i></div>' if XMAS else ""
-LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.png" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
+LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.webp" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
             + '<span class="snow" aria-hidden="true">' + "<i></i>" * 8 + "</span>") if XMAS else            '<img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48">'
 PHOTO_MENU = SITE + "/menu-comnhaphanthiet/"
 GEO = (10.93805, 108.12387)
@@ -314,6 +314,16 @@ MENU = [
  ]),
 ]
 
+# ảnh nổi bật có bản nhỏ (img/<tên>-sm.webp, rộng 560px) cho điện thoại
+SM = {"goi-ca-mai": "-sm", "ca-chim": "-sm", "suon-ram": "-sm"}
+
+
+def srcset_feat(img):
+    if img not in SM:
+        return ""
+    return f' srcset="/img/{img}-sm.webp 560w, /img/{img}.webp 900w" sizes="(max-width:720px) 92vw, 280px"'
+
+
 def dish_slug(vi_name):
     """'Gỏi cá mai Phan Thiết' -> 'goi-ca-mai-phan-thiet' (tên file ảnh trong img/mon/)."""
     import unicodedata
@@ -485,7 +495,8 @@ def render_privacy(lang):
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}</style>
 </head>
@@ -525,7 +536,8 @@ def render_404():
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}.nf{{text-align:center;padding-top:60px;padding-bottom:60px}}.nf .big{{font-family:var(--fh);font-size:72px;color:var(--red);line-height:1;margin:0 0 14px}}.nf .acts{{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}}</style>
 </head>
@@ -587,7 +599,7 @@ def render(lang):
         ptxt = t["from_tpl"].format(p=price(pr[0], lang)) if isinstance(pr, tuple) else price(pr, lang)
         tag = f'<span class="tag">{e(t["tag"])}</span>' if special else ""
         feat.append(
-            f'<a class="feat" href="#{cid}"><div class="ph"><img src="/img/{img}.webp" alt="{e(p_name)}"'
+            f'<a class="feat" href="#{cid}"><div class="ph"><img src="/img/{img}{SM.get(img, "")}.webp"{srcset_feat(img)} alt="{e(p_name)}"'
             f' loading="lazy" width="900" height="680">{tag}</div><div class="fb"><strong>{e(p_name)}</strong>'
             f'<span class="sec">{e(s_name)}</span><span class="fp">{ptxt}</span></div></a>')
 
@@ -665,7 +677,9 @@ def render(lang):
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{fonts}"></noscript>
+<link rel="preload" as="image" href="/img/khong-gian-1-sm.webp" imagesrcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" imagesizes="(max-width:720px) 100vw, 560px" fetchpriority="high">
 <link rel="stylesheet" href="/assets/site.css">
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -691,14 +705,14 @@ def render(lang):
       <a class="btn link" href="#menu">{ICON["menu"]}<span>{e(t["see_menu"])}</span></a>
     </div>
   </div>
-  <div class="hphoto"><img src="/img/khong-gian-1.webp" alt="{e(t["hero_alt"])}" width="630" height="430" fetchpriority="high"></div>
+  <div class="hphoto"><img src="/img/khong-gian-1-sm.webp" srcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" sizes="(max-width:720px) 100vw, 560px" alt="{e(t["hero_alt"])}" width="630" height="430" fetchpriority="high"></div>
 </div></header>
 
 <main class="wrap">
   <div class="info">
-    <div class="card">{ICON["pin"]}<div><h4>{e(t["addr_l"])}</h4><p>{e(ADDRESS)}{old_addr(lang)}</p></div></div>
-    <div class="card">{ICON["clock"]}<div><h4>{e(t["hours_l"])}</h4><p>{e(t["hours"])}<br><a href="{MAPS}" target="_blank" rel="noopener">{e(t["hours_link"])} →</a></p></div></div>
-    <div class="card">{ICON["phone"]}<div><h4>{e(t["book_l"])}</h4><p><a href="tel:{TEL}">{TEL_TXT}</a> · <a href="{ZALO}">Zalo</a></p></div></div>
+    <div class="card">{ICON["pin"]}<div><p class="cl">{e(t["addr_l"])}</p><p>{e(ADDRESS)}{old_addr(lang)}</p></div></div>
+    <div class="card">{ICON["clock"]}<div><p class="cl">{e(t["hours_l"])}</p><p>{e(t["hours"])}<br><a href="{MAPS}" target="_blank" rel="noopener">{e(t["hours_link"])} →</a></p></div></div>
+    <div class="card">{ICON["phone"]}<div><p class="cl">{e(t["book_l"])}</p><p><a href="tel:{TEL}">{TEL_TXT}</a> · <a href="{ZALO}">Zalo</a></p></div></div>
   </div>
 
   <section class="featured">
@@ -718,8 +732,8 @@ def render(lang):
     <h2>{e(t["space_h"])}</h2>
     <p class="sub">{e(t["space_sub"])}</p>
     <div class="sgrid">
-      <figure><img src="/img/khong-gian-2.webp" alt="{e(t["cap_in"])}" width="600" height="400" loading="lazy"></figure>
-      <figure><img src="/img/mat-tien.webp" alt="{e(t["cap_out"])}" width="600" height="400" loading="lazy"></figure>
+      <figure><img src="/img/khong-gian-2-sm.webp" srcset="/img/khong-gian-2-sm.webp 640w, /img/khong-gian-2.webp 1200w" sizes="(max-width:720px) 100vw, 540px" alt="{e(t["cap_in"])}" width="600" height="400" loading="lazy"></figure>
+      <figure><img src="/img/mat-tien-sm.webp" srcset="/img/mat-tien-sm.webp 640w, /img/mat-tien.webp 1200w" sizes="(max-width:720px) 100vw, 540px" alt="{e(t["cap_out"])}" width="600" height="400" loading="lazy"></figure>
     </div>
   </section>
 

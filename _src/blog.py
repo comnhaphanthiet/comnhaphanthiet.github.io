@@ -251,7 +251,7 @@ dict(slug="goi-ca-mai-phan-thiet", date="2026-12-01", img="goi-ca-mai", T={
 <p>Tại <strong>Cơm Nhà Phan Thiết</strong>, món <strong>{n_goi}</strong> có giá <strong>{goi_price}</strong>, gồm cá mai trộn thính và rau thơm, ăn kèm bánh tráng và nước chấm của quán. Món hợp làm khai vị cho cả bàn trước khi ăn cơm hoặc lẩu.</p>
 """),
 "en": dict(
-    title="Phan Thiet mai fish salad (gỏi cá mai): the famous rice-paper roll",
+    title="Gỏi cá mai: Phan Thiet’s famous mai fish rice-paper roll",
     h1="Phan Thiet “gỏi cá mai” – fresh, tangy and wrapped in rice paper",
     desc="What gỏi cá mai is, which fish it uses, what it is served with and where to try it in Phan Thiet. How to roll and dip it, for first-timers.",
     alt="Phan Thiet mai fish salad with green mango, herbs, sesame rice cracker and dipping sauce",
@@ -389,7 +389,7 @@ dict(slug="an-gi-o-phan-thiet", date="2026-12-01", img="ca-chim", T={
 "en": dict(
     title="What to eat in Phan Thiet: local specialties worth trying",
     h1="What to eat in Phan Thiet? Specialties you should try",
-    desc="Phan Thiet food guide for travellers: lẩu thả hotpot, mai fish salad, bánh căn, fish cake noodle soup, seafood… and where to have a family-style Vietnamese meal in town.",
+    desc="Phan Thiet food guide: lẩu thả hotpot, mai fish salad, bánh căn, fish cake noodle soup, seafood… and where to have a family-style Vietnamese meal.",
     alt="Crispy fried pomfret with green mango and fresh herbs",
     body="""
 <p>Phan Thiet is more than beaches and sand dunes – its food is all about <strong>fish, seafood and fish sauce</strong>. Here are the dishes worth trying when you visit this seaside city.</p>
@@ -547,9 +547,9 @@ dict(slug="com-gia-dinh-phan-thiet", date="2026-12-01", img="suon-ram", T={
 <p>Với nhóm từ 4–6 người trở lên, một nồi <a href="{b}lau-tha-phan-thiet/">lẩu thả Phan Thiết</a> cỡ vừa hoặc lớn kết hợp vài món mặn là lựa chọn được nhiều gia đình ưa thích. Nên gọi điện đặt bàn trước vào cuối tuần.</p>
 """),
 "en": dict(
-    title="Family-style Vietnamese meals in Phan Thiet: what to order for 2 or 4",
+    title="Family-style meals in Phan Thiet: what to order for 2 or 4",
     h1="Family-style dining in Phan Thiet – what to order for 2 and 4 people",
-    desc="Ordering ideas for a family-style meal at Cơm Nhà Phan Thiết: sample menus for 2 and 4 people with prices – braised dishes, soup and greens with pot-cooked rice.",
+    desc="What to order for a family-style meal at Cơm Nhà Phan Thiết: sample menus for 2 and 4 people with prices – braised dishes, soup, greens and pot rice.",
     alt="Caramelised pork ribs with garlic and chilli – a classic dish to eat with rice",
     body="""
 <p>After a few days of travelling, many people start craving a <strong>home-cooked meal</strong>: a savoury main, a soup, some greens and hot rice. That is the spirit of <strong>Cơm Nhà Phan Thiết</strong> (“Phan Thiet home cooking”) – Vietnamese family-style dishes, shared by the whole table and served with pot-cooked rice.</p>
@@ -581,7 +581,7 @@ dict(slug="com-gia-dinh-phan-thiet", date="2026-12-01", img="suon-ram", T={
 <p>4–6 人以上的团体，点一锅中份或大份<a href="{b}lau-tha-phan-thiet/">藩切撒料火锅</a>再加几道荤菜，是很受欢迎的选择。周末建议提前打电话订座。</p>
 """),
 "ru": dict(
-    title="Семейный вьетнамский обед в Фантьете: что заказать на 2 и 4 человек",
+    title="Семейный обед в Фантьете: что заказать на 2 и 4 человек",
     h1="Семейный обед в Фантьете – что заказать на 2 и 4 человек",
     desc="Идеи для семейного обеда в Cơm Nhà Phan Thiết: примерные заказы на 2 и 4 человек с ценами – тушёные блюда, суп и овощи с рисом в горшочке.",
     alt="Карамелизированные свиные рёбрышки с чесноком и чили – классика к рису",
@@ -723,7 +723,8 @@ def _page(g, lang, *, title, desc, canonical, path_fn, og_type, img, ld, main, e
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{fonts}">
+<link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}</style>
 {extra_head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -789,7 +790,7 @@ def build_blog(g):
                     f'<aside class="more"><h2>{e(u["more"])}</h2><ul>{others}</ul></aside></main>')
             slug = p["slug"]
             _write(ROOT, blog_path(lang, slug), _page(
-                g, lang, title=T["title"] + " | Cơm Nhà Phan Thiết", desc=T["desc"], canonical=url,
+                g, lang, title=T["title"] + (" | Cơm Nhà Phan Thiết" if len(T["title"]) <= 45 else ""), desc=T["desc"], canonical=url,
                 path_fn=lambda l, s=slug: blog_path(l, s), og_type="article", img=img, ld=ld, main=main,
                 extra_head=f'<meta property="article:published_time" content="{p["date"]}">\n'))
 

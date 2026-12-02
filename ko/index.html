@@ -35,7 +35,9 @@
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="image" href="/img/khong-gian-1-sm.webp" imagesrcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" imagesizes="(max-width:720px) 100vw, 560px" fetchpriority="high">
 <link rel="stylesheet" href="/assets/site.css">
 <style>:root{--fh:'Noto Serif KR',Georgia,serif;--fb:'Noto Sans KR',system-ui,sans-serif}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Cơm Nhà Phan Thiết", "url": "https://www.comnhaphanthiet.vn/ko/", "menu": "https://www.comnhaphanthiet.vn/ko/#menu", "telephone": "+84866461221", "servesCuisine": ["Vietnamese"], "priceRange": "100.000–200.000 VNĐ", "image": ["https://www.comnhaphanthiet.vn/img/khong-gian-1.webp", "https://www.comnhaphanthiet.vn/img/mat-tien.webp", "https://www.comnhaphanthiet.vn/img/lau-tha.webp"], "inLanguage": "ko", "address": {"@type": "PostalAddress", "streetAddress": "F45 Tôn Thất Tùng", "addressLocality": "Phường Phú Thủy", "addressRegion": "Lâm Đồng", "postalCode": "77120", "addressCountry": "VN"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.93805, "longitude": 108.12387}, "hasMap": "https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng", "logo": "https://www.comnhaphanthiet.vn/img/icon-512.png", "sameAs": ["https://www.facebook.com/profile.php?id=61578522723072", "https://www.instagram.com/comnhaphanthiet/", "https://www.tiktok.com/@comnhaphanthiet"], "acceptsReservations": "True", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "21:00"}]}</script>
@@ -43,7 +45,7 @@
 <body data-lang="ko">
 
 <div class="topbar"><div class="xlights" aria-hidden="true"><i></i><i></i></div><div class="wrap tb">
-  <a class="brand xmas" href="/ko/" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo-xmas.png" alt="Cơm Nhà Phan Thiết" width="179" height="55"><span class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+  <a class="brand xmas" href="/ko/" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo-xmas.webp" alt="Cơm Nhà Phan Thiết" width="179" height="55"><span class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
   <details class="langsel"><summary aria-label="Language / Ngôn ngữ"><svg class="globe" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.4 8.1 12s1.3 6.6 3.9 9.2"/></svg><span class="ll">한국어</span><span class="ls">KO</span><svg class="caret" viewBox="0 0 12 12" width="10" height="10"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><nav class="langs" aria-label="Language"><a href="/" hreflang="vi" lang="vi" class="lang" data-lang="vi" title="Tiếng Việt">Tiếng Việt</a><a href="/en/" hreflang="en" lang="en" class="lang" data-lang="en" title="English">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" class="lang" data-lang="zh" title="中文">中文</a><a href="/ru/" hreflang="ru" lang="ru" class="lang" data-lang="ru" title="Русский">Русский</a><a href="/ja/" hreflang="ja" lang="ja" class="lang" data-lang="ja" title="日本語">日本語</a><a href="/ko/" hreflang="ko" lang="ko" class="lang on" data-lang="ko" title="한국어">한국어</a></nav></details>
 </div></div>
 <div id="suggest" class="suggest" hidden></div>
@@ -61,20 +63,20 @@
       <a class="btn link" href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg><span>메뉴 보기</span></a>
     </div>
   </div>
-  <div class="hphoto"><img src="/img/khong-gian-1.webp" alt="Cơm Nhà Phan Thiết 매장 내부" width="630" height="430" fetchpriority="high"></div>
+  <div class="hphoto"><img src="/img/khong-gian-1-sm.webp" srcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" sizes="(max-width:720px) 100vw, 560px" alt="Cơm Nhà Phan Thiết 매장 내부" width="630" height="430" fetchpriority="high"></div>
 </div></header>
 
 <main class="wrap">
   <div class="info">
-    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><h4>주소</h4><p>F45 Tôn Thất Tùng, P. Phú Thủy, tỉnh Lâm Đồng</p></div></div>
-    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg><div><h4>영업시간</h4><p>매일 10:00–21:00 영업<br><a href="https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng" target="_blank" rel="noopener">구글 지도에서 보기 →</a></p></div></div>
-    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><div><h4>예약</h4><p><a href="tel:+84866461221">0866 461 221</a> · <a href="https://zalo.me/0866461221">Zalo</a></p></div></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><p class="cl">주소</p><p>F45 Tôn Thất Tùng, P. Phú Thủy, tỉnh Lâm Đồng</p></div></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg><div><p class="cl">영업시간</p><p>매일 10:00–21:00 영업<br><a href="https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng" target="_blank" rel="noopener">구글 지도에서 보기 →</a></p></div></div>
+    <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><div><p class="cl">예약</p><p><a href="tel:+84866461221">0866 461 221</a> · <a href="https://zalo.me/0866461221">Zalo</a></p></div></div>
   </div>
 
   <section class="featured">
     <h2>대표 메뉴 &amp; 판티엣 명물</h2>
     <p class="sub">러우타 전골과 생선회 샐러드는 판티엣을 대표하는 음식입니다</p>
-    <div class="fgrid"><a class="feat" href="#lau"><div class="ph"><img src="/img/lau-tha.webp" alt="판티엣 전통 &#x27;러우타&#x27; 전골(가족용)" loading="lazy" width="900" height="680"><span class="tag">판티엣 명물</span></div><div class="fb"><strong>판티엣 전통 &#x27;러우타&#x27; 전골(가족용)</strong><span class="sec">Lẩu thả Phan Thiết phiên bản gia đình</span><span class="fp">259,000 VND부터</span></div></a><a class="feat" href="#goi"><div class="ph"><img src="/img/goi-ca-mai.webp" alt="판티엣식 생선회 샐러드 라이스페이퍼 쌈" loading="lazy" width="900" height="680"><span class="tag">판티엣 명물</span></div><div class="fb"><strong>판티엣식 생선회 샐러드 라이스페이퍼 쌈</strong><span class="sec">Gỏi cá mai Phan Thiết cuốn bánh tráng</span><span class="fp">169,000 VND</span></div></a><a class="feat" href="#ca"><div class="ph"><img src="/img/ca-chim.webp" alt="바삭한 병어 튀김 그린망고 소스" loading="lazy" width="900" height="680"></div><div class="fb"><strong>바삭한 병어 튀김 그린망고 소스</strong><span class="sec">Cá chim biển chiên mắm xoài</span><span class="fp">229,000 VND</span></div></a><a class="feat" href="#thit"><div class="ph"><img src="/img/suon-ram.webp" alt="마늘 고추 돼지갈비 조림" loading="lazy" width="900" height="680"></div><div class="fb"><strong>마늘 고추 돼지갈비 조림</strong><span class="sec">Sườn non ram mặn tỏi ớt</span><span class="fp">169,000 VND</span></div></a></div>
+    <div class="fgrid"><a class="feat" href="#lau"><div class="ph"><img src="/img/lau-tha.webp" alt="판티엣 전통 &#x27;러우타&#x27; 전골(가족용)" loading="lazy" width="900" height="680"><span class="tag">판티엣 명물</span></div><div class="fb"><strong>판티엣 전통 &#x27;러우타&#x27; 전골(가족용)</strong><span class="sec">Lẩu thả Phan Thiết phiên bản gia đình</span><span class="fp">259,000 VND부터</span></div></a><a class="feat" href="#goi"><div class="ph"><img src="/img/goi-ca-mai-sm.webp" srcset="/img/goi-ca-mai-sm.webp 560w, /img/goi-ca-mai.webp 900w" sizes="(max-width:720px) 92vw, 280px" alt="판티엣식 생선회 샐러드 라이스페이퍼 쌈" loading="lazy" width="900" height="680"><span class="tag">판티엣 명물</span></div><div class="fb"><strong>판티엣식 생선회 샐러드 라이스페이퍼 쌈</strong><span class="sec">Gỏi cá mai Phan Thiết cuốn bánh tráng</span><span class="fp">169,000 VND</span></div></a><a class="feat" href="#ca"><div class="ph"><img src="/img/ca-chim-sm.webp" srcset="/img/ca-chim-sm.webp 560w, /img/ca-chim.webp 900w" sizes="(max-width:720px) 92vw, 280px" alt="바삭한 병어 튀김 그린망고 소스" loading="lazy" width="900" height="680"></div><div class="fb"><strong>바삭한 병어 튀김 그린망고 소스</strong><span class="sec">Cá chim biển chiên mắm xoài</span><span class="fp">229,000 VND</span></div></a><a class="feat" href="#thit"><div class="ph"><img src="/img/suon-ram-sm.webp" srcset="/img/suon-ram-sm.webp 560w, /img/suon-ram.webp 900w" sizes="(max-width:720px) 92vw, 280px" alt="마늘 고추 돼지갈비 조림" loading="lazy" width="900" height="680"></div><div class="fb"><strong>마늘 고추 돼지갈비 조림</strong><span class="sec">Sườn non ram mặn tỏi ớt</span><span class="fp">169,000 VND</span></div></a></div>
   </section>
 
   <section id="menu" class="menu">
@@ -88,8 +90,8 @@
     <h2>매장 분위기</h2>
     <p class="sub">베트남 가정집 같은 아늑한 공간 – 실내석과 야외석</p>
     <div class="sgrid">
-      <figure><img src="/img/khong-gian-2.webp" alt="매장 내부" width="600" height="400" loading="lazy"></figure>
-      <figure><img src="/img/mat-tien.webp" alt="저녁의 매장 외관 – 노란 간판을 찾아주세요" width="600" height="400" loading="lazy"></figure>
+      <figure><img src="/img/khong-gian-2-sm.webp" srcset="/img/khong-gian-2-sm.webp 640w, /img/khong-gian-2.webp 1200w" sizes="(max-width:720px) 100vw, 540px" alt="매장 내부" width="600" height="400" loading="lazy"></figure>
+      <figure><img src="/img/mat-tien-sm.webp" srcset="/img/mat-tien-sm.webp 640w, /img/mat-tien.webp 1200w" sizes="(max-width:720px) 100vw, 540px" alt="저녁의 매장 외관 – 노란 간판을 찾아주세요" width="600" height="400" loading="lazy"></figure>
     </div>
   </section>
 
