@@ -314,14 +314,14 @@ MENU = [
  ]),
 ]
 
-# ảnh nổi bật có bản nhỏ (img/<tên>-sm.webp, rộng 560px) cho điện thoại
-SM = {"goi-ca-mai": "-sm", "ca-chim": "-sm", "suon-ram": "-sm"}
+# ảnh nổi bật: bản -xs (360px) cho điện thoại, -sm (560px) nếu có, bản gốc cho màn hình nét
+FEAT_W = {"lau-tha": (630, False), "goi-ca-mai": (900, True), "ca-chim": (900, True), "suon-ram": (850, True)}
 
 
 def srcset_feat(img):
-    if img not in SM:
-        return ""
-    return f' srcset="/img/{img}-sm.webp 560w, /img/{img}.webp 900w" sizes="(max-width:720px) 92vw, 280px"'
+    full, has_sm = FEAT_W[img]
+    parts = [f"/img/{img}-xs.webp 360w"] + ([f"/img/{img}-sm.webp 560w"] if has_sm else []) + [f"/img/{img}.webp {full}w"]
+    return f' srcset="{", ".join(parts)}" sizes="(max-width:720px) 46vw, 270px"'
 
 
 def dish_slug(vi_name):
@@ -564,6 +564,9 @@ def render_404():
 """
 
 
+SITE_CSS = open(os.path.join(ROOT, "assets", "site.css"), encoding="utf-8").read().strip()
+
+
 def render(lang):
     t = UI[lang]
     i = LI(lang)
@@ -599,7 +602,7 @@ def render(lang):
         ptxt = t["from_tpl"].format(p=price(pr[0], lang)) if isinstance(pr, tuple) else price(pr, lang)
         tag = f'<span class="tag">{e(t["tag"])}</span>' if special else ""
         feat.append(
-            f'<a class="feat" href="#{cid}"><div class="ph"><img src="/img/{img}{SM.get(img, "")}.webp"{srcset_feat(img)} alt="{e(p_name)}"'
+            f'<a class="feat" href="#{cid}"><div class="ph"><img src="/img/{img}-xs.webp"{srcset_feat(img)} alt="{e(p_name)}"'
             f' loading="lazy" width="900" height="680">{tag}</div><div class="fb"><strong>{e(p_name)}</strong>'
             f'<span class="sec">{e(s_name)}</span><span class="fp">{ptxt}</span></div></a>')
 
@@ -679,8 +682,8 @@ def render(lang):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{fonts}"></noscript>
-<link rel="preload" as="image" href="/img/khong-gian-1-sm.webp" imagesrcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" imagesizes="(max-width:720px) 100vw, 560px" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="preload" as="image" href="/img/khong-gian-1-sm.webp" imagesrcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" imagesizes="(max-width:720px) calc(100vw - 32px), 560px" fetchpriority="high">
+<style>{SITE_CSS}</style>
 <style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -705,7 +708,7 @@ def render(lang):
       <a class="btn link" href="#menu">{ICON["menu"]}<span>{e(t["see_menu"])}</span></a>
     </div>
   </div>
-  <div class="hphoto"><img src="/img/khong-gian-1-sm.webp" srcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" sizes="(max-width:720px) 100vw, 560px" alt="{e(t["hero_alt"])}" width="630" height="430" fetchpriority="high"></div>
+  <div class="hphoto"><img src="/img/khong-gian-1-sm.webp" srcset="/img/khong-gian-1-sm.webp 700w, /img/khong-gian-1.webp 1260w" sizes="(max-width:720px) calc(100vw - 32px), 560px" alt="{e(t["hero_alt"])}" width="630" height="430" fetchpriority="high"></div>
 </div></header>
 
 <main class="wrap">
