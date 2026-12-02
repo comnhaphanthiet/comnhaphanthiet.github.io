@@ -17,7 +17,7 @@ ERASE = {3: [(480, 1330, 1070, 1400), (560, 1400, 1070, 1440)],
          9: [(600, 100, 830, 300), (600, 1840, 830, 1905), (880, 1500, 935, 1600), (880, 1900, 1320, 1965)]}
 # trang -> (mã danh mục, thứ tự món trong MENU cho từng ảnh trên trang)
 PAGE = {3: ("goi", [0, 1, 2, 3, 4]), 4: ("canh", [0, 1, 2, 3, 4]), 5: ("thit", [0, 1, 2, 3, 4]),
-        6: ("rau", [0, 1, 2, 3, 4]), 7: ("xao", [0, 1, 2, 3, 4]), 8: ("ca", [0, 1, 2, 3, 4]),
+        6: ("rau", [0, 1, 2, 3, 4]), 7: ("xao", [0, 1, None, 2, 3]), 8: ("ca", [0, 1, 2, 3, 4]),
         9: ("lau", [1, 2, 0, 3, 4])}
 import sys, time
 def save(img, path, q):  # file có thể bị khoá tạm (server/antivirus) -> thử lại
@@ -39,6 +39,7 @@ for pg, boxes in BOX.items():
                 im.paste(paper.crop((0, 0, min(140, a1 - xx), min(140, b1 - yy))), (xx, yy))
     cid, order = PAGE[pg]
     for (x0, y0, x1, y1), idx in zip(boxes, order):
+        if idx is None: continue  # món đã ngưng bán (vẫn còn trên menu hình)
         name = CAT[cid][idx][0]
         slug = dish_slug(name)
         pad = 18

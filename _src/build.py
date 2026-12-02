@@ -265,7 +265,6 @@ MENU = [
  ("xao", "🦐", ("Thịt / Hải sản xào", "Wok-fried meat & seafood", "小炒肉类·海鲜", "Жареное мясо и морепродукты", "肉・海鮮の炒め物", "고기·해산물 볶음"), [
   ("Mực lá xào sa tế cần tây", "Squid stir-fried with sate & celery", "沙爹西芹炒鱿鱼", "Кальмар, жаренный с сате и сельдереем", "イカのサテー炒め セロリ添え", "오징어 사테 셀러리 볶음", 189),
   ("Bò xào lá lốt hành tây", "Beef stir-fried with lolot leaves & onion", "假蒟叶洋葱炒牛肉", "Говядина, жаренная с листьями лолот и луком", "牛肉とロロット葉、玉ねぎの炒め物", "소고기 롯잎 양파 볶음", 199),
-  ("Sò điệp xào măng tây tỏi bơ", "Scallops with asparagus & garlic butter", "蒜香黄油芦笋炒扇贝", "Гребешки со спаржей в чесночном масле", "ホタテとアスパラのガーリックバター炒め", "가리비 아스파라거스 갈릭버터 볶음", 249),
   ("Ba chỉ heo xào dưa chua", "Pork belly with pickled mustard greens", "酸菜炒五花肉", "Свиная грудинка с квашеной горчичной зеленью", "豚バラと高菜漬けの炒め物", "삼겹살 갓절임 볶음", 149),
   ("Tôm sú xào bông thiên lý", "Tiger prawns with tonkin jasmine flowers", "夜来香花炒虎虾", "Тигровые креветки с цветами телосмы", "ブラックタイガーとテロスマの花炒め", "타이거새우 텔로스마꽃 볶음", 209),
  ]),
