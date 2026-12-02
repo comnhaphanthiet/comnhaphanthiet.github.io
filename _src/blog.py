@@ -13,7 +13,7 @@ không bịa câu chuyện / con số về quán.
 import json, os
 
 # True = đang cho xem trước: trang có noindex, không vào sitemap, trang chủ chưa có link. Duyệt xong đổi thành False.
-PREVIEW = True
+PREVIEW = False
 
 # ---------------------------------------------------------------- giao diện blog theo ngôn ngữ
 BUI = {
