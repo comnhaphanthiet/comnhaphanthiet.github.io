@@ -797,7 +797,7 @@ def build_blog(g):
         cards = "".join(
             f'<a class="feat" href="{blog_path(lang, p["slug"])}"><div class="ph"><img src="/img/{p["img"]}.webp"'
             f' alt="{e(p["T"][lang]["alt"])}" loading="lazy" width="900" height="680"></div><div class="fb">'
-            f'<strong>{e(p["T"][lang]["title"])}</strong><span class="sec">{e(p["T"][lang]["desc"])}</span></div></a>'
+            f'<strong>{e(p["T"][lang]["title"])}</strong> <span class="sec">{e(p["T"][lang]["desc"])}</span></div></a>'
             for p in POSTS)
         ld = {"@context": "https://schema.org", "@type": "Blog", "name": u["list_title"] + " – Cơm Nhà Phan Thiết",
               "url": SITE + blog_path(lang), "publisher": org, "inLanguage": HLl,
