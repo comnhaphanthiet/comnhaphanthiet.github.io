@@ -34,6 +34,7 @@ PRIV_DESC = {
 TEL = "+84866461221"
 TEL_TXT = "0866 461 221"
 ZALO = "https://zalo.me/0866461221"
+WHATSAPP = "https://wa.me/84866461221"
 MAPS = ("https://www.google.com/maps/search/?api=1&query="
         "C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng")
 MAP_EMBED = ("https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d582.315324849087!2d108.1238683696113"
@@ -105,7 +106,7 @@ UI = {
     space_h="Không gian quán", space_sub="Ấm cúng kiểu nhà Việt – có bàn trong nhà và bàn ngoài trời",
     cap_in="Bên trong quán", cap_out="Mặt tiền quán buổi tối – tìm biển hiệu đèn vàng", hero_alt="Không gian bên trong Cơm Nhà Phan Thiết",
     map_h="Đường đến quán", map_sub="F45 Tôn Thất Tùng, P. Phú Thủy – gần đường Hùng Vương",
-    privacy="Chính sách bảo mật", bar=["Gọi", "Chỉ đường", "Zalo"],
+    privacy="Chính sách bảo mật", bar=["Gọi", "Chỉ đường", "Zalo", "WhatsApp"],
     switch="Xem trang này bằng tiếng Việt",
 ),
 "en": dict(
@@ -129,7 +130,7 @@ UI = {
     space_h="Our space", space_sub="A cosy Vietnamese home feel – indoor and outdoor tables",
     cap_in="Inside the restaurant", cap_out="Our front in the evening – look for the yellow sign", hero_alt="Inside Cơm Nhà Phan Thiết",
     map_h="How to get here", map_sub="F45 Tôn Thất Tùng, Phú Thủy – near Hùng Vương Street",
-    privacy="Privacy policy", bar=["Call", "Directions", "Zalo"],
+    privacy="Privacy policy", bar=["Call", "Directions", "Zalo", "WhatsApp"],
     switch="View this page in English",
 ),
 "zh": dict(
@@ -153,7 +154,7 @@ UI = {
     space_h="用餐环境", space_sub="温馨的越南家居风格 – 室内及户外座位",
     cap_in="店内环境", cap_out="傍晚的店面 – 认准黄色灯牌", hero_alt="Cơm Nhà Phan Thiết 店内环境",
     map_h="如何到达", map_sub="F45 Tôn Thất Tùng, 富水坊 (Phú Thủy) – 靠近雄王路 (Hùng Vương)",
-    privacy="隐私政策", bar=["电话", "导航", "Zalo"],
+    privacy="隐私政策", bar=["电话", "导航", "Zalo", "WhatsApp"],
     switch="查看中文版",
 ),
 "ru": dict(
@@ -177,7 +178,7 @@ UI = {
     space_h="Наш интерьер", space_sub="Уютная атмосфера вьетнамского дома – столики внутри и на улице",
     cap_in="В зале", cap_out="Вход вечером – ищите жёлтую вывеску", hero_alt="Интерьер Cơm Nhà Phan Thiết",
     map_h="Как добраться", map_sub="F45 Tôn Thất Tùng, Phú Thủy – рядом с улицей Hùng Vương",
-    privacy="Политика конфиденциальности", bar=["Позвонить", "Маршрут", "Zalo"],
+    privacy="Политика конфиденциальности", bar=["Позвонить", "Маршрут", "Zalo", "WhatsApp"],
     switch="Открыть на русском",
 ),
 "ja": dict(
@@ -201,7 +202,7 @@ UI = {
     space_h="店内の雰囲気", space_sub="ベトナムの家庭のような温かい空間 – 店内席とテラス席",
     cap_in="店内", cap_out="夕方の外観 – 黄色い看板が目印", hero_alt="Cơm Nhà Phan Thiết の店内",
     map_h="アクセス", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương通りの近く",
-    privacy="プライバシーポリシー", bar=["電話", "道順", "Zalo"],
+    privacy="プライバシーポリシー", bar=["電話", "道順", "Zalo", "WhatsApp"],
     switch="日本語で見る",
 ),
 "ko": dict(
@@ -225,7 +226,7 @@ UI = {
     space_h="매장 분위기", space_sub="베트남 가정집 같은 아늑한 공간 – 실내석과 야외석",
     cap_in="매장 내부", cap_out="저녁의 매장 외관 – 노란 간판을 찾아주세요", hero_alt="Cơm Nhà Phan Thiết 매장 내부",
     map_h="오시는 길", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương 거리 근처",
-    privacy="개인정보 처리방침", bar=["전화", "길찾기", "Zalo"],
+    privacy="개인정보 처리방침", bar=["전화", "길찾기", "Zalo", "WhatsApp"],
     switch="한국어로 보기",
 ),
 }
@@ -346,6 +347,7 @@ ICON = {
  "phone": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
  "pin": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
  "chat": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg>',
+ "wa": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
  "clock": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg>',
  "menu": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>',
 }
@@ -756,6 +758,7 @@ def render(lang):
   <a class="b-call" href="tel:{TEL}">{ICON["phone"]}<span>{e(t["bar"][0])}</span></a>
   <a class="b-dir" href="{MAPS}" target="_blank" rel="noopener">{ICON["pin"]}<span>{e(t["bar"][1])}</span></a>
   <a class="b-zalo" href="{ZALO}">{ICON["chat"]}<span>{e(t["bar"][2])}</span></a>
+  <a class="b-wa" href="{WHATSAPP}">{ICON["wa"]}<span>{e(t["bar"][3])}</span></a>
 </nav>
 
 <script src="/assets/site.js" defer></script>

@@ -726,13 +726,13 @@ def _page(g, lang, *, title, desc, canonical, path_fn, og_type, img, ld, main, e
 <link rel="stylesheet" href="{fonts}" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="{fonts}"></noscript>
 <link rel="stylesheet" href="/assets/site.css">
-<style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}body{{padding-bottom:0}}</style>
+<style>:root{{--fh:{head_fam},Georgia,serif;--fb:{body_fam},system-ui,sans-serif}}</style>
 {extra_head}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body data-lang="{lang}" class="policy-page blog-page">
 <div class="topbar">{g["XMAS_LIGHTS"]}<div class="wrap tb">
   <a class="brand{g["XMAS_CLS"]}" href="{home}" aria-label="Cơm Nhà Phan Thiết">{g["LOGO_IMG"]}</a>
-  <div class="tbr">{g["lang_menu"](lang, items)}<a class="btn primary blogcall" href="tel:{g["TEL"]}">{g["ICON"]["phone"]}<span>{e(u["book"])}</span></a></div>
+  <div class="tbr">{g["lang_menu"](lang, items)}</div>
 </div></div>
 {main}
 <footer><div class="wrap">
@@ -741,6 +741,12 @@ def _page(g, lang, *, title, desc, canonical, path_fn, og_type, img, ld, main, e
   <p>{e(g["ADDRESS"])} · <a href="tel:{g["TEL"]}">{g["TEL_TXT"]}</a></p>
   <p><a href="{home}">{e(u["home"])}</a> · <a href="{home}#menu">{e(u["menu"])}</a> · <a href="{blog_path(lang)}">{e(u["blog"])}</a></p>
 </div></footer>
+<nav class="bar">
+  <a class="b-call" href="tel:{g["TEL"]}">{g["ICON"]["phone"]}<span>{e(t["bar"][0])}</span></a>
+  <a class="b-dir" href="{g["MAPS"]}" target="_blank" rel="noopener">{g["ICON"]["pin"]}<span>{e(t["bar"][1])}</span></a>
+  <a class="b-zalo" href="{g["ZALO"]}">{g["ICON"]["chat"]}<span>{e(t["bar"][2])}</span></a>
+  <a class="b-wa" href="{g["WHATSAPP"]}">{g["ICON"]["wa"]}<span>{e(t["bar"][3])}</span></a>
+</nav>
 <script src="/assets/site.js" defer></script>
 </body>
 </html>
