@@ -331,7 +331,6 @@ KG_GROUPS = [
  (('Ngoài trời', 'Outdoors', '户外', 'На улице', 'テラス・外観', '야외'), [
   ("/img/mat-tien", "cap_out"),
   ("/img/kg/mat-tien-den", ('Mặt tiền rực đèn với biển hiệu', 'Our lit-up front and sign', '灯光点亮的店面招牌', 'Фасад с вывеской в огнях', 'ライトアップされた外観と看板', '불 밝힌 매장 외관과 간판')),
-  ("/img/kg/duong-pho", ('Quán nhìn từ phía đường, dưới tán cây lớn', 'The restaurant from the street, under a big tree', '从街边看餐厅，大树成荫', 'Ресторан с улицы, под большим деревом', '通りから見たお店と大きな木', '길에서 본 매장과 큰 나무')),
   ("/img/kg/ban-ngoai-troi", ('Bàn ngoài trời dưới tán cây', 'Outdoor tables under the tree', '树荫下的户外餐桌', 'Столики на улице под деревом', '木の下のテラス席', '나무 아래 야외 테이블')),
   ("/img/kg/an-ngoai-troi", ('Gia đình dùng bữa ngoài trời', 'A family dining outdoors', '一家人在户外用餐', 'Семья обедает на улице', 'テラス席で食事する家族', '야외에서 식사하는 가족')),
   ("/img/kg/co-tuong", ('Đánh cờ tướng bên bàn ngoài trời', 'Chinese chess at an outdoor table', '户外桌边下象棋', 'Китайские шахматы на улице', 'テラス席でシャンチー（中国将棋）', '야외 테이블에서 장기')),
