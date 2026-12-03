@@ -51,6 +51,104 @@ BUI = {
 
 # ---------------------------------------------------------------- bài viết
 POSTS = [
+dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
+"vi": dict(
+    title='Trà chiều áo dài ở Phan Thiết: một buổi trà chạm hồn Việt',
+    h1='Một buổi trà, chạm vào hồn Việt',
+    desc='Một buổi trà chiều bình yên tại Cơm Nhà Phan Thiết: tách trà nóng, bánh dân gian, tà áo dài và không gian nón lá đậm chất Việt.',
+    alt='Cô gái mặc áo dài đỏ bên bàn trà chiều với ấm trà sứ và bánh dân gian, phía sau là bức tường nón lá',
+    body="""
+<p>Những chiều mát trời, chẳng cần đi đâu xa, chỉ cần ngồi lại bên tách trà nóng, để lòng lắng xuống giữa hương thơm của cỏ cây.</p>
+<p>Một chút ngọt ngào từ những chiếc bánh dân gian, một tà áo dài thướt tha, và ánh hoàng hôn dịu dàng rớt bên hiên... Tất cả như đang phác thảo bức họa về nét đẹp Việt Nam với sự mộc mạc, thanh tao và yên bình.</p>
+<div class="pair"><img src="/img/tra-chieu-2.webp" alt="Rót trà nóng từ ấm sứ hoa sen xanh bên bàn trà chiều" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="Cô gái mặc áo dài cầm quạt nan ngồi bên bàn trà" width="600" height="902" loading="lazy"></div>
+<h2>Góc trà giữa không gian nón lá</h2>
+<p>Bộ ảnh được chụp ngay trong không gian của Cơm Nhà Phan Thiết: bức tường nón lá, nền xanh trầm, cành hoa hồng phấn, ấm trà sứ vẽ hoa sen xanh và những đĩa bánh nhỏ trên chiếc bàn gỗ tròn.</p>
+<h2>Chậm lại một chút</h2>
+<p>Đó không chỉ là một buổi trà chiều, mà còn là khoảng thời gian để ta chậm lại, lắng nghe chính mình và yêu thêm những điều rất đỗi thân quen.</p>
+<p>Bạn sẽ chọn ai để cùng thưởng một buổi trà chiều bình yên như thế?</p>
+<p><em>Cơm Nhà Phan Thiết – ăn là nhớ, nhớ là thương.</em></p>
+"""),
+"en": dict(
+    title='Afternoon tea in áo dài: a taste of Vietnam in Phan Thiet',
+    h1='An afternoon tea that touches the Vietnamese soul',
+    desc='A peaceful afternoon at Cơm Nhà Phan Thiết: hot tea, traditional Vietnamese cakes, a flowing áo dài and a wall of conical hats.',
+    alt='Woman in a red áo dài at an afternoon tea table with a porcelain teapot and traditional cakes, a wall of conical hats behind',
+    body="""
+<p>On cool afternoons there is no need to go far – just sit down with a cup of hot tea and let your mind settle among the scent of leaves and flowers.</p>
+<p>A little sweetness from traditional Vietnamese cakes, a flowing áo dài, and soft sunset light falling across the porch… Together they sketch a picture of Vietnamese beauty: simple, graceful and peaceful.</p>
+<div class="pair"><img src="/img/tra-chieu-2.webp" alt="Hot tea poured from a blue-lotus porcelain teapot at the tea table" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="Woman in áo dài holding a woven fan beside the tea table" width="600" height="902" loading="lazy"></div>
+<h2>A tea corner among conical hats</h2>
+<p>These photos were taken right inside Cơm Nhà Phan Thiết: a wall of conical hats (nón lá), deep green walls, pink blossom branches, a porcelain teapot painted with blue lotus, and small plates of cakes on a round wooden table.</p>
+<h2>Slow down for a moment</h2>
+<p>It is not just an afternoon tea, but a moment to slow down, listen to yourself and love the familiar things a little more.</p>
+<p>Who would you choose to share a peaceful afternoon tea like this with?</p>
+<p><em>Cơm Nhà Phan Thiết – a taste to remember, a memory to cherish.</em></p>
+"""),
+"zh": dict(
+    title='藩切奥黛下午茶：一场触动越南灵魂的茶会',
+    h1='一场茶，触动越南的灵魂',
+    desc='在藩切 Cơm Nhà Phan Thiết 度过一个宁静的午后：一杯热茶、越南传统糕点、飘逸的奥黛，还有满墙斗笠的越式空间。',
+    alt='身穿红色奥黛的女子坐在下午茶桌旁，桌上有瓷茶壶和越南传统糕点，背后是斗笠墙',
+    body="""
+<p>在凉爽的午后，不必远行，只要坐下来捧一杯热茶，让心在草木的清香中慢慢沉静。</p>
+<p>一点来自越南传统糕点的甜，一袭飘逸的奥黛，还有洒落在廊前的温柔夕阳……这一切仿佛在描绘一幅越南之美的画卷：质朴、清雅、宁静。</p>
+<div class="pair"><img src="/img/tra-chieu-2.webp" alt="从青花莲纹瓷壶中倒出热茶" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="身穿奥黛、手持编织扇的女子坐在茶桌旁" width="600" height="902" loading="lazy"></div>
+<h2>斗笠墙下的茶角</h2>
+<p>这组照片就拍摄于 Cơm Nhà Phan Thiết 店内：满墙的越南斗笠（nón lá）、深绿色的墙面、粉色花枝、绘有青色莲花的瓷茶壶，以及圆木桌上的几碟小点心。</p>
+<h2>让自己慢下来</h2>
+<p>这不只是一场下午茶，更是让我们慢下来、倾听自己、更加珍惜那些熟悉事物的时光。</p>
+<p>你会选择和谁一起，享受这样一个宁静的下午茶呢？</p>
+<p><em>Cơm Nhà Phan Thiết——吃过难忘，忆起是情。</em></p>
+"""),
+"ru": dict(
+    title='Чаепитие в аозай в Фантьете: прикосновение к душе Вьетнама',
+    h1='Чаепитие, которое касается души Вьетнама',
+    desc='Спокойный вечер в Cơm Nhà Phan Thiết: горячий чай, традиционные вьетнамские сладости, струящееся аозай и стена из конических шляп.',
+    alt='Девушка в красном аозай за столиком для чаепития с фарфоровым чайником и традиционными сладостями, позади стена из конических шляп',
+    body="""
+<p>В прохладный вечер не нужно никуда ехать – достаточно присесть с чашкой горячего чая и позволить мыслям успокоиться среди аромата трав и цветов.</p>
+<p>Немного сладости от традиционных вьетнамских десертов, струящееся аозай и мягкий закатный свет на веранде… Всё это словно рисует картину вьетнамской красоты – простой, изящной и умиротворённой.</p>
+<div class="pair"><img src="/img/tra-chieu-2.webp" alt="Горячий чай из фарфорового чайника с синим лотосом" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="Девушка в аозай с плетёным веером у чайного столика" width="600" height="902" loading="lazy"></div>
+<h2>Чайный уголок среди конических шляп</h2>
+<p>Эти фотографии сделаны прямо в Cơm Nhà Phan Thiết: стена из вьетнамских конических шляп (нон-ла), глубокие зелёные стены, ветви розовых цветов, фарфоровый чайник с синим лотосом и маленькие тарелочки со сладостями на круглом деревянном столике.</p>
+<h2>Остановиться на мгновение</h2>
+<p>Это не просто чаепитие, а время, чтобы замедлиться, прислушаться к себе и чуть сильнее полюбить то, что давно знакомо.</p>
+<p>С кем бы вы разделили такое спокойное чаепитие?</p>
+<p><em>Cơm Nhà Phan Thiết – попробуешь – запомнишь, запомнишь – полюбишь.</em></p>
+"""),
+"ja": dict(
+    title='ファンティエットでアオザイ・アフタヌーンティー',
+    h1='ベトナムの心にふれる、ひとときのお茶',
+    desc='Cơm Nhà Phan Thiếtで過ごす穏やかな午後。温かいお茶、ベトナムの素朴なお菓子、なびくアオザイ、ノンラー（すげ笠）の壁。',
+    alt='赤いアオザイの女性がアフタヌーンティーの席に座る。磁器のティーポットと伝統菓子、背景にはノンラーの壁',
+    body="""
+<p>涼しい午後は、遠くへ出かけなくても大丈夫。温かいお茶を前に腰を下ろし、草花の香りの中で心を静かに落ち着かせてみてください。</p>
+<p>ベトナムの素朴なお菓子のやさしい甘さ、なびくアオザイ、軒先にこぼれる夕陽……そのすべてが、素朴で上品で穏やかなベトナムの美しさを描き出しているようです。</p>
+<div class="pair"><img src="/img/tra-chieu-2.webp" alt="青い蓮の絵柄の磁器ポットから温かいお茶を注ぐ" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="アオザイ姿で編み団扇を持ち、お茶の席に座る女性" width="600" height="902" loading="lazy"></div>
+<h2>ノンラーに囲まれたお茶の席</h2>
+<p>写真はすべてCơm Nhà Phan Thiếtの店内で撮影しました。ノンラー（すげ笠）を飾った壁、深い緑の壁、ピンクの花枝、青い蓮が描かれた磁器のティーポット、そして丸い木のテーブルに並ぶ小皿のお菓子。</p>
+<h2>少しだけ、ゆっくりと</h2>
+<p>それは単なるアフタヌーンティーではなく、ゆっくりと立ち止まり、自分の心に耳を傾け、身近なものをもっと好きになるための時間です。</p>
+<p>こんな穏やかなお茶の時間を、あなたは誰と過ごしたいですか？</p>
+<p><em>Cơm Nhà Phan Thiết ― 食べれば忘れられない、思い出せば愛しくなる。</em></p>
+"""),
+"ko": dict(
+    title='판티엣에서 아오자이 애프터눈 티: 베트남의 정취',
+    h1='베트남의 영혼에 닿는 한 잔의 차',
+    desc='Cơm Nhà Phan Thiết에서 보내는 평온한 오후: 따뜻한 차, 베트남 전통 과자, 하늘거리는 아오자이, 논라(삿갓)로 꾸민 벽.',
+    alt='빨간 아오자이를 입은 여성이 도자기 찻주전자와 전통 과자가 놓인 찻상 옆에 앉아 있고, 뒤로 논라 벽이 보인다',
+    body="""
+<p>선선한 오후에는 멀리 갈 필요가 없습니다. 따뜻한 차 한 잔 앞에 앉아 풀과 꽃의 향기 속에서 마음을 가라앉혀 보세요.</p>
+<p>베트남 전통 과자의 은은한 단맛, 하늘거리는 아오자이, 처마 끝에 내려앉는 부드러운 노을… 이 모든 것이 소박하고 우아하며 평화로운 베트남의 아름다움을 그려 내는 듯합니다.</p>
+<div class="pair"><img src="/img/tra-chieu-2.webp" alt="푸른 연꽃 무늬 도자기 주전자로 따뜻한 차를 따르는 모습" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="아오자이를 입고 엮은 부채를 든 채 찻상 옆에 앉은 여성" width="600" height="902" loading="lazy"></div>
+<h2>논라 벽 아래의 찻자리</h2>
+<p>이 사진들은 Cơm Nhà Phan Thiết 안에서 촬영했습니다. 베트남 삿갓 논라(nón lá)로 꾸민 벽, 짙은 초록빛 벽, 분홍 꽃가지, 푸른 연꽃이 그려진 도자기 찻주전자, 그리고 둥근 나무 테이블 위의 작은 과자 접시들.</p>
+<h2>잠시 천천히</h2>
+<p>그것은 단순한 애프터눈 티가 아니라, 잠시 속도를 늦추고 내 마음에 귀 기울이며 익숙한 것들을 조금 더 사랑하게 되는 시간입니다.</p>
+<p>이렇게 평온한 오후의 차를 누구와 함께하고 싶으신가요?</p>
+<p><em>Cơm Nhà Phan Thiết – 한 번 맛보면 잊지 못하고, 떠올리면 그리워집니다.</em></p>
+"""),
+}),
 dict(slug="lau-tha-phan-thiet", date="2026-12-01", img="lau-tha", T={
 "vi": dict(
     title="Lẩu thả Phan Thiết là gì? Cách ăn lẩu thả đúng kiểu",
