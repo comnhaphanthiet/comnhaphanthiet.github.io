@@ -100,6 +100,14 @@
     });
   });
 
+  // back-to-top button (home page): shows after ~2 screens of scrolling
+  var top = document.querySelector('.totop');
+  if (top) {
+    var tick = function () { top.classList.toggle('on', window.scrollY > window.innerHeight * 2); };
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+    top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+
   // close the language menu when tapping outside it
   document.addEventListener('click', function (ev) {
     document.querySelectorAll('details.langsel[open]').forEach(function (d) {

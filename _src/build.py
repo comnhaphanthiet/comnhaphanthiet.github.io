@@ -589,6 +589,9 @@ def render_404():
 SITE_CSS = open(os.path.join(ROOT, "assets", "site.css"), encoding="utf-8").read().strip()
 
 
+TOTOP = {"vi": "Lên đầu trang", "en": "Back to top", "zh": "返回顶部", "ru": "Наверх", "ja": "トップへ戻る", "ko": "맨 위로"}
+
+
 def render(lang):
     t = UI[lang]
     i = LI(lang)
@@ -773,6 +776,7 @@ def render(lang):
   <p>{'' if BLOG_PREVIEW else f'<a href="{blog_path(lang)}">{e(BUI[lang]["footer_link"])}</a> · '}<a href="{privacy_path(lang)}">{e(t["privacy"])}</a></p>
 </div></footer>
 
+<button type="button" class="totop" aria-label="{TOTOP[lang]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg></button>
 <nav class="bar">
   <a class="b-call" href="tel:{TEL}">{ICON["phone"]}<span>{e(t["bar"][0])}</span></a>
   <a class="b-dir" href="{MAPS}" target="_blank" rel="noopener">{ICON["pin"]}<span>{e(t["bar"][1])}</span></a>
