@@ -80,6 +80,26 @@
     pics.forEach(function (b, k) { b.addEventListener('click', function () { open(k); }); });
   }
 
+  // blog share buttons: native share sheet (phones), Facebook link, copy link
+  document.querySelectorAll('.share').forEach(function (box) {
+    var url = box.dataset.url, title = box.dataset.title;
+    var nat = box.querySelector('.sh-native');
+    if (nat && navigator.share) {
+      nat.hidden = false;
+      nat.addEventListener('click', function () { navigator.share({ title: title, url: url }).catch(function () {}); });
+    }
+    var cp = box.querySelector('.sh-copy');
+    if (cp) cp.addEventListener('click', function () {
+      var lab = cp.querySelector('span'), old = lab.textContent;
+      var ok = function () {
+        cp.classList.add('ok'); lab.textContent = cp.dataset.done;
+        setTimeout(function () { cp.classList.remove('ok'); lab.textContent = old; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt('', url); });
+      else window.prompt('', url);
+    });
+  });
+
   // close the language menu when tapping outside it
   document.addEventListener('click', function (ev) {
     document.querySelectorAll('details.langsel[open]').forEach(function (d) {

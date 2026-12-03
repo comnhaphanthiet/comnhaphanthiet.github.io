@@ -737,6 +737,31 @@ SET4 = ["Gỏi cá mai Phan Thiết cuốn bánh tráng", "Thịt ba chỉ kho n
         "Cá nục kho thơm ớt xiêm", "Canh chua cá bớp lá me non", "Bông bí xào tỏi"]
 
 
+# Nút chia sẻ cuối bài (không dùng script bên ngoài): (nhãn, Chia sẻ, Sao chép link, Đã sao chép)
+SHARE_TXT = {
+    "vi": ("Chia sẻ bài viết", "Chia sẻ", "Sao chép link", "Đã sao chép"),
+    "en": ("Share this article", "Share", "Copy link", "Copied"),
+    "zh": ("分享文章", "分享", "复制链接", "已复制"),
+    "ru": ("Поделиться статьёй", "Поделиться", "Копировать ссылку", "Скопировано"),
+    "ja": ("この記事をシェア", "シェア", "リンクをコピー", "コピーしました"),
+    "ko": ("이 글 공유하기", "공유", "링크 복사", "복사됨"),
+}
+SHARE_ICON = {
+    "share": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>',
+    "fb": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg>',
+    "link": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5 1.4 1.4 1.5-1.5a2 2 0 1 1 2.9 2.9l-3 3a2 2 0 0 1-2.9 0zm2.8-2.8a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5-1.4-1.4-1.5 1.5a2 2 0 1 1-2.9-2.9l3-3a2 2 0 0 1 2.9 0z"/></svg>',
+}
+
+
+def share_bar(e, lang, url, title):
+    from urllib.parse import quote
+    lab, sh, cp, done = SHARE_TXT[lang]
+    return (f'<div class="share" data-url="{e(url)}" data-title="{e(title)}"><span class="sl">{e(lab)}</span>'
+            f'<button type="button" class="sh-native" hidden>{SHARE_ICON["share"]}<span>{e(sh)}</span></button>'
+            f'<a class="sh-fb" href="https://www.facebook.com/sharer/sharer.php?u={quote(url, safe="")}" target="_blank" rel="noopener">{SHARE_ICON["fb"]}<span>Facebook</span></a>'
+            f'<button type="button" class="sh-copy" data-done="{e(done)}">{SHARE_ICON["link"]}<span>{e(cp)}</span></button></div>')
+
+
 def blog_path(lang, slug=""):
     return ("/blog/" if lang == "vi" else f"/{lang}/blog/") + (f"{slug}/" if slug else "")
 
@@ -890,7 +915,7 @@ def build_blog(g):
                     f'<a href="{blog_path(lang)}">{e(u["blog"])}</a></nav>'
                     f'<article><h1>{e(T["h1"])}</h1><p class="upd">Cơm Nhà Phan Thiết · {_date(lang, p["date"])}</p>'
                     f'<figure class="hero"><img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></figure>'
-                    f'{_fill(g, lang, T["body"])}</article>{cta}'
+                    f'{_fill(g, lang, T["body"])}{share_bar(e, lang, url, T["title"])}</article>{cta}'
                     f'<aside class="more"><h2>{e(u["more"])}</h2><ul>{others}</ul></aside></main>')
             slug = p["slug"]
             _write(ROOT, blog_path(lang, slug), _page(
