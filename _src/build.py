@@ -315,6 +315,16 @@ MENU = [
 ]
 
 # ảnh nổi bật: bản -xs (360px) cho điện thoại, -sm (560px) nếu có, bản gốc cho màn hình nét
+# Bộ ảnh "Không gian quán" (img/kg/<slug>.webp 1200x800 + <slug>-sm.webp 600x400); chú thích theo LANGS
+KG_PHOTOS = [
+ ("phong-an", ("Phòng ăn nhiều cây xanh", "Dining room with plenty of greenery", "绿植环绕的用餐区", "Зал с зеленью", "緑あふれる客席", "초록 식물이 가득한 홀")),
+ ("phong-rieng", ("Phòng tường xanh với tranh biển", "Green room with a seaside painting", "挂着海景画的绿色包间", "Зелёный зал с морской картиной", "海の絵が飾られた緑の部屋", "바다 그림이 걸린 초록 방")),
+ ("mam-com", ("Mâm cơm gia đình", "A family-style spread", "家常菜一桌", "Семейный стол", "家庭料理の食卓", "가정식 한 상")),
+ ("gia-dinh", ("Gia đình dùng bữa tại quán", "A family enjoying lunch", "一家人在店里用餐", "Семья за обедом", "家族でお食事", "가족 식사")),
+ ("trai-cay", ("Góc trái cây tươi: dừa, dưa hấu, thơm", "Fresh fruit corner: coconuts, watermelon, pineapple", "新鲜水果角：椰子、西瓜、菠萝", "Свежие фрукты: кокосы, арбуз, ананас", "新鮮なフルーツ：ココナッツ、スイカ、パイナップル", "신선한 과일: 코코넛, 수박, 파인애플")),
+ ("ban-an", ("Bàn ăn bày sẵn chén sứ", "Tables set with porcelain bowls", "摆好瓷碗的餐桌", "Сервированные столы", "磁器の器が並ぶテーブル", "도자기 그릇이 놓인 테이블")),
+]
+
 FEAT_W = {"lau-tha": (630, False), "goi-ca-mai": (900, True), "ca-chim": (900, True), "suon-ram": (850, True)}
 
 
@@ -323,6 +333,17 @@ def srcset_feat(img):
     parts = [f"/img/{img}-xs.webp 360w"] + ([f"/img/{img}-sm.webp 560w"] if has_sm else []) + [f"/img/{img}.webp {full}w"]
     return f' srcset="{", ".join(parts)}" sizes="(max-width:720px) 46vw, 270px"'
 
+
+
+def kg_gallery(lang):
+    """Lưới ảnh không gian: bấm để xem lớn (dùng chung lightbox với ảnh món)."""
+    t = UI[lang]; i = LANGS.index(lang)
+    items = [(f"/img/kg/{slug}", cap[i]) for slug, cap in KG_PHOTOS]
+    items += [("/img/khong-gian-2", t["cap_in"]), ("/img/mat-tien", t["cap_out"])]
+    return "\n".join(
+        f'      <button type="button" class="zoom" data-full="{src}.webp" aria-label="{e(cap)}">'
+        f'<img src="{src}-sm.webp" alt="{e(cap)}" width="600" height="400" loading="lazy"></button>'
+        for src, cap in items)
 
 def dish_slug(vi_name):
     """'Gỏi cá mai Phan Thiết' -> 'goi-ca-mai-phan-thiet' (tên file ảnh trong img/mon/)."""
@@ -734,8 +755,7 @@ def render(lang):
     <h2>{e(t["space_h"])}</h2>
     <p class="sub">{e(t["space_sub"])}</p>
     <div class="sgrid">
-      <figure><img src="/img/khong-gian-2-sm.webp" srcset="/img/khong-gian-2-sm.webp 640w, /img/khong-gian-2.webp 1200w" sizes="(max-width:720px) 100vw, 540px" alt="{e(t["cap_in"])}" width="600" height="400" loading="lazy"></figure>
-      <figure><img src="/img/mat-tien-sm.webp" srcset="/img/mat-tien-sm.webp 640w, /img/mat-tien.webp 1200w" sizes="(max-width:720px) 100vw, 540px" alt="{e(t["cap_out"])}" width="600" height="400" loading="lazy"></figure>
+{kg_gallery(lang)}
     </div>
   </section>
 

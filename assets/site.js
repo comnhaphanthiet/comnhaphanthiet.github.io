@@ -39,6 +39,47 @@
     });
   });
 
+  // space photos: full-screen slideshow (swipe / arrows / keys), no caption
+  var pics = Array.prototype.slice.call(document.querySelectorAll('.zoom'));
+  if (pics.length) {
+    var gv = null, gi = 0, gimg = null;
+    var show = function (k) {
+      gi = (k + pics.length) % pics.length;
+      gimg.src = pics[gi].dataset.full;
+      gimg.alt = pics[gi].getAttribute('aria-label');
+      gv.querySelector('.cnt').textContent = (gi + 1) + ' / ' + pics.length;
+    };
+    var open = function (k) {
+      if (!gv) {
+        gv = document.createElement('dialog');
+        gv.className = 'lb gal';
+        gv.innerHTML = '<img alt=""><button type="button" class="nv pv" aria-label="Previous">‹</button>' +
+          '<button type="button" class="nv nx" aria-label="Next">›</button>' +
+          '<button type="button" class="cl" aria-label="Close">×</button><span class="cnt"></span>';
+        document.body.appendChild(gv);
+        gimg = gv.querySelector('img');
+        gv.querySelector('.pv').addEventListener('click', function (ev) { ev.stopPropagation(); show(gi - 1); });
+        gv.querySelector('.nx').addEventListener('click', function (ev) { ev.stopPropagation(); show(gi + 1); });
+        gimg.addEventListener('click', function (ev) { ev.stopPropagation(); show(gi + 1); });
+        gv.addEventListener('click', function () { gv.close(); });
+        gv.addEventListener('keydown', function (ev) {
+          if (ev.key === 'ArrowLeft') show(gi - 1);
+          if (ev.key === 'ArrowRight') show(gi + 1);
+        });
+        var x0 = null;
+        gv.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+        gv.addEventListener('touchend', function (ev) {
+          if (x0 === null) return;
+          var dx = ev.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) show(gi + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+      }
+      show(k);
+      if (gv.showModal) gv.showModal(); else window.open(pics[k].dataset.full, '_blank');
+    };
+    pics.forEach(function (b, k) { b.addEventListener('click', function () { open(k); }); });
+  }
+
   // close the language menu when tapping outside it
   document.addEventListener('click', function (ev) {
     document.querySelectorAll('details.langsel[open]').forEach(function (d) {
