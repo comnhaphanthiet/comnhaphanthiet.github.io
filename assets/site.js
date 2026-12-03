@@ -40,8 +40,8 @@
   });
 
   // space photos: full-screen slideshow (swipe / arrows / keys), no caption
-  var pics = Array.prototype.slice.call(document.querySelectorAll('.zoom'));
-  if (pics.length) {
+  var pics = [];
+  if (document.querySelector('.zoom')) {
     var gv = null, gi = 0, gimg = null;
     var show = function (k) {
       gi = (k + pics.length) % pics.length;
@@ -77,7 +77,19 @@
       show(k);
       if (gv.showModal) gv.showModal(); else window.open(pics[k].dataset.full, '_blank');
     };
-    pics.forEach(function (b, k) { b.addEventListener('click', function () { open(k); }); });
+    document.querySelectorAll('.zoom').forEach(function (b) {
+      b.addEventListener('click', function () {
+        pics = Array.prototype.slice.call(b.parentNode.querySelectorAll('.zoom'));
+        open(pics.indexOf(b));
+      });
+    });
+    // tabs: show one photo group at a time
+    document.querySelectorAll('.kgtab').forEach(function (tb) {
+      tb.addEventListener('click', function () {
+        document.querySelectorAll('.kgtab').forEach(function (x) { x.classList.toggle('on', x === tb); });
+        document.querySelectorAll('.kgset').forEach(function (g) { g.hidden = g.dataset.k !== tb.dataset.k; });
+      });
+    });
   }
 
   // blog share buttons: native share sheet (phones), Facebook link, copy link

@@ -103,7 +103,7 @@ UI = {
     photo="Xem menu bằng hình ảnh",
     sizes=["Nhỏ", "Vừa", "Lớn"],
     note="Món theo ngày tùy nguyên liệu, vui lòng hỏi nhân viên.",
-    space_h="Không gian quán", space_sub="Ấm cúng kiểu nhà Việt – có bàn trong nhà và bàn ngoài trời",
+    space_h="Không gian quán", space_sub="Ấm cúng kiểu nhà Việt – bàn trong nhà, ngoài trời và góc vui chơi cho trẻ em",
     cap_in="Bên trong quán", cap_out="Mặt tiền quán buổi tối – tìm biển hiệu đèn vàng", hero_alt="Không gian bên trong Cơm Nhà Phan Thiết",
     map_h="Đường đến quán", map_sub="F45 Tôn Thất Tùng, P. Phú Thủy – gần đường Hùng Vương",
     privacy="Chính sách bảo mật", bar=["Gọi", "Chỉ đường", "Zalo", "WhatsApp"],
@@ -127,7 +127,7 @@ UI = {
     photo="View the photo menu",
     sizes=["Small", "Medium", "Large"],
     note="Daily specials depend on the catch of the day – please ask our staff.",
-    space_h="Our space", space_sub="A cosy Vietnamese home feel – indoor and outdoor tables",
+    space_h="Our space", space_sub="A cosy Vietnamese home feel – indoor and outdoor tables, plus a kids' play corner",
     cap_in="Inside the restaurant", cap_out="Our front in the evening – look for the yellow sign", hero_alt="Inside Cơm Nhà Phan Thiết",
     map_h="How to get here", map_sub="F45 Tôn Thất Tùng, Phú Thủy – near Hùng Vương Street",
     privacy="Privacy policy", bar=["Call", "Directions", "Zalo", "WhatsApp"],
@@ -151,7 +151,7 @@ UI = {
     photo="查看图片菜单",
     sizes=["小", "中", "大"],
     note="每日特色菜视当天食材而定，请咨询服务员。",
-    space_h="用餐环境", space_sub="温馨的越南家居风格 – 室内及户外座位",
+    space_h="用餐环境", space_sub="温馨的越南家居风格 – 室内及户外座位，还有儿童游乐角",
     cap_in="店内环境", cap_out="傍晚的店面 – 认准黄色灯牌", hero_alt="Cơm Nhà Phan Thiết 店内环境",
     map_h="如何到达", map_sub="F45 Tôn Thất Tùng, 富水坊 (Phú Thủy) – 靠近雄王路 (Hùng Vương)",
     privacy="隐私政策", bar=["电话", "导航", "Zalo", "WhatsApp"],
@@ -175,7 +175,7 @@ UI = {
     photo="Меню с фотографиями",
     sizes=["Малый", "Средний", "Большой"],
     note="Блюда дня зависят от свежего улова — уточняйте у персонала.",
-    space_h="Наш интерьер", space_sub="Уютная атмосфера вьетнамского дома – столики внутри и на улице",
+    space_h="Наш интерьер", space_sub="Уютная атмосфера вьетнамского дома – столики внутри и на улице и детский уголок",
     cap_in="В зале", cap_out="Вход вечером – ищите жёлтую вывеску", hero_alt="Интерьер Cơm Nhà Phan Thiết",
     map_h="Как добраться", map_sub="F45 Tôn Thất Tùng, Phú Thủy – рядом с улицей Hùng Vương",
     privacy="Политика конфиденциальности", bar=["Позвонить", "Маршрут", "Zalo", "WhatsApp"],
@@ -199,7 +199,7 @@ UI = {
     photo="写真付きメニューを見る",
     sizes=["小", "中", "大"],
     note="本日のおすすめは仕入れにより変わります。スタッフにお尋ねください。",
-    space_h="店内の雰囲気", space_sub="ベトナムの家庭のような温かい空間 – 店内席とテラス席",
+    space_h="店内の雰囲気", space_sub="ベトナムの家庭のような温かい空間 – 店内席・テラス席・キッズコーナー",
     cap_in="店内", cap_out="夕方の外観 – 黄色い看板が目印", hero_alt="Cơm Nhà Phan Thiết の店内",
     map_h="アクセス", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương通りの近く",
     privacy="プライバシーポリシー", bar=["電話", "道順", "Zalo", "WhatsApp"],
@@ -223,7 +223,7 @@ UI = {
     photo="사진 메뉴 보기",
     sizes=["소", "중", "대"],
     note="오늘의 특선은 재료 상황에 따라 달라집니다. 직원에게 문의해 주세요.",
-    space_h="매장 분위기", space_sub="베트남 가정집 같은 아늑한 공간 – 실내석과 야외석",
+    space_h="매장 분위기", space_sub="베트남 가정집 같은 아늑한 공간 – 실내석, 야외석, 어린이 놀이 코너",
     cap_in="매장 내부", cap_out="저녁의 매장 외관 – 노란 간판을 찾아주세요", hero_alt="Cơm Nhà Phan Thiết 매장 내부",
     map_h="오시는 길", map_sub="F45 Tôn Thất Tùng, Phú Thủy – Hùng Vương 거리 근처",
     privacy="개인정보 처리방침", bar=["전화", "길찾기", "Zalo", "WhatsApp"],
@@ -315,14 +315,63 @@ MENU = [
 ]
 
 # ảnh nổi bật: bản -xs (360px) cho điện thoại, -sm (560px) nếu có, bản gốc cho màn hình nét
-# Bộ ảnh "Không gian quán" (img/kg/<slug>.webp 1200x800 + <slug>-sm.webp 600x400); chú thích theo LANGS
-KG_PHOTOS = [
- ("phong-an", ("Phòng ăn nhiều cây xanh", "Dining room with plenty of greenery", "绿植环绕的用餐区", "Зал с зеленью", "緑あふれる客席", "초록 식물이 가득한 홀")),
- ("phong-rieng", ("Phòng tường xanh với tranh biển", "Green room with a seaside painting", "挂着海景画的绿色包间", "Зелёный зал с морской картиной", "海の絵が飾られた緑の部屋", "바다 그림이 걸린 초록 방")),
- ("mam-com", ("Mâm cơm gia đình", "A family-style spread", "家常菜一桌", "Семейный стол", "家庭料理の食卓", "가정식 한 상")),
- ("gia-dinh", ("Gia đình dùng bữa tại quán", "A family enjoying lunch", "一家人在店里用餐", "Семья за обедом", "家族でお食事", "가족 식사")),
- ("trai-cay", ("Góc trái cây tươi: dừa, dưa hấu, thơm", "Fresh fruit corner: coconuts, watermelon, pineapple", "新鲜水果角：椰子、西瓜、菠萝", "Свежие фрукты: кокосы, арбуз, ананас", "新鮮なフルーツ：ココナッツ、スイカ、パイナップル", "신선한 과일: 코코넛, 수박, 파인애플")),
- ("ban-an", ("Bàn ăn bày sẵn chén sứ", "Tables set with porcelain bowls", "摆好瓷碗的餐桌", "Сервированные столы", "磁器の器が並ぶテーブル", "도자기 그릇이 놓인 테이블")),
+# Bộ ảnh "Không gian quán" theo nhóm (tab). Ảnh: img/kg/<slug>-sm.webp (600x400, lưới) + <slug>.webp (lớn, slide).
+# "cap_in"/"cap_out" = 2 ảnh cũ ở img/ dùng chú thích trong UI. Tên nhóm & chú thích theo thứ tự LANGS.
+KG_GROUPS = [
+ (('Trong nhà', 'Indoors', '室内', 'В зале', '店内', '실내'), [
+  ("/img/khong-gian-2", "cap_in"),
+  ("/img/kg/phong-dong-khach", ('Phòng ăn đông khách buổi trưa', 'A busy dining room at lunchtime', '午间热闹的用餐区', 'Зал в обеденное время', 'にぎわうランチタイムの店内', '점심시간의 붐비는 홀')),
+  ("/img/kg/phong-an", ('Phòng ăn nhiều cây xanh', 'Dining room with plenty of greenery', '绿植环绕的用餐区', 'Зал с зеленью', '緑あふれる客席', '초록 식물이 가득한 홀')),
+  ("/img/kg/ban-bay-san", ('Bàn ăn bày chén sứ hoa lam', 'Tables laid with blue-and-white porcelain', '摆着青花瓷碗的餐桌', 'Столы с бело-синим фарфором', '青花磁器が並ぶテーブル', '청화 자기가 놓인 테이블')),
+  ("/img/kg/goc-trong-nha", ('Góc phòng ăn nhiều cây xanh và ánh nắng', 'A sunny, leafy corner of the dining room', '阳光与绿植环绕的用餐角', 'Солнечный уголок зала с растениями', '日差しと緑の客席コーナー', '햇살과 식물이 가득한 홀 한쪽')),
+  ("/img/kg/dan-guitar", ('Tường bản đồ hoa đỏ và đàn guitar', 'Red-flower map wall and live guitar', '红花地图墙与吉他弹唱', 'Стена-карта из красных цветов и гитара', '赤い花の地図の壁とギター演奏', '붉은 꽃 지도 벽과 기타 연주')),
+  ("/img/kg/tranh-den-non", ('Tranh đồng lúa và đèn nón lá', 'Rice-field painting and conical-hat lamps', '稻田画与斗笠吊灯', 'Картина с рисовым полем и лампы-шляпы', '田んぼの絵とノンラーのランプ', '논 풍경화와 삿갓 조명')),
+  ("/img/kg/phong-rieng", ('Phòng tường xanh với tranh biển', 'Green room with a seaside painting', '挂着海景画的绿色包间', 'Зелёный зал с морской картиной', '海の絵が飾られた緑の部屋', '바다 그림이 걸린 초록 방')),
+ ]),
+ (('Ngoài trời', 'Outdoors', '户外', 'На улице', 'テラス・外観', '야외'), [
+  ("/img/mat-tien", "cap_out"),
+  ("/img/kg/mat-tien-den", ('Mặt tiền rực đèn với biển hiệu', 'Our lit-up front and sign', '灯光点亮的店面招牌', 'Фасад с вывеской в огнях', 'ライトアップされた外観と看板', '불 밝힌 매장 외관과 간판')),
+  ("/img/kg/duong-pho", ('Quán nhìn từ phía đường, dưới tán cây lớn', 'The restaurant from the street, under a big tree', '从街边看餐厅，大树成荫', 'Ресторан с улицы, под большим деревом', '通りから見たお店と大きな木', '길에서 본 매장과 큰 나무')),
+  ("/img/kg/ban-ngoai-troi", ('Bàn ngoài trời dưới tán cây', 'Outdoor tables under the tree', '树荫下的户外餐桌', 'Столики на улице под деревом', '木の下のテラス席', '나무 아래 야외 테이블')),
+  ("/img/kg/an-ngoai-troi", ('Gia đình dùng bữa ngoài trời', 'A family dining outdoors', '一家人在户外用餐', 'Семья обедает на улице', 'テラス席で食事する家族', '야외에서 식사하는 가족')),
+  ("/img/kg/co-tuong", ('Đánh cờ tướng bên bàn ngoài trời', 'Chinese chess at an outdoor table', '户外桌边下象棋', 'Китайские шахматы на улице', 'テラス席でシャンチー（中国将棋）', '야외 테이블에서 장기')),
+  ("/img/kg/co-tuong-tra", ('Bàn cờ tướng, trà và món nhắm', 'Chess board, tea and snacks', '象棋、茶与小菜', 'Шахматы, чай и закуски', '将棋盤とお茶とおつまみ', '장기판과 차, 안주')),
+  ("/img/kg/san-buoi-toi", ('Sân ngoài trời buổi tối', 'Outdoor patio in the evening', '傍晚的户外座位', 'Летняя веранда вечером', '夕暮れのテラス席', '저녁의 야외 테라스')),
+ ]),
+ (('Góc trẻ em', "Kids' corner", '儿童角', 'Детский уголок', 'キッズコーナー', '키즈 코너'), [
+  ("/img/kg/goc-tre-em", ('Góc vui chơi cho trẻ em', "Kids' play corner", '儿童游乐角', 'Детский игровой уголок', 'キッズコーナー', '어린이 놀이 코너')),
+  ("/img/kg/tre-em-ban", ('Bàn ghế gỗ nhỏ cho bé', 'Small wooden tables and chairs for kids', '儿童专用小木桌椅', 'Детские деревянные столики и стулья', '子ども用の木のテーブルと椅子', '아이용 작은 나무 테이블과 의자')),
+  ("/img/kg/tre-em-co-vua", ('Cờ vua, tháp gỗ và quả địa cầu', 'Chess, stacking blocks and a globe', '国际象棋、叠叠乐和地球仪', 'Шахматы, башня из брусков и глобус', 'チェス、積み木タワー、地球儀', '체스, 젠가, 지구본')),
+  ("/img/kg/do-choi-go", ('Đồ chơi gỗ và quả địa cầu', 'Wooden toys and a globe', '木制玩具和地球仪', 'Деревянные игрушки и глобус', '木のおもちゃと地球儀', '나무 장난감과 지구본')),
+  ("/img/kg/tre-em-thap-go", ('Tháp gỗ và sách cho bé', 'Wooden block tower and books for kids', '叠叠乐和儿童读物', 'Башня из брусков и детские книги', '積み木と子ども向けの本', '젠가와 어린이 책')),
+  ("/img/kg/be-long-den", ('Các bé chơi lồng đèn', 'Children playing with lanterns', '孩子们在玩灯笼', 'Дети играют с фонариками', 'ちょうちんで遊ぶ子どもたち', '등불을 가지고 노는 아이들')),
+  ("/img/kg/be-gai-long-den", ('Bé gái với lồng đèn ngôi sao', 'A little girl with a star lantern', '手拿星星灯笼的小女孩', 'Девочка со звёздным фонариком', '星のちょうちんを持つ女の子', '별 등불을 든 여자아이')),
+  ("/img/kg/be-ve-mat", ('Bé vẽ mặt vui vẻ', 'Face painting fun', '开心的面部彩绘', 'Аквагрим для детей', 'フェイスペイントを楽しむ子ども', '페이스 페인팅을 즐기는 아이')),
+ ]),
+ (('Tiệc & sinh nhật', 'Parties & birthdays', '派对与生日', 'Праздники', 'パーティー・誕生日', '파티 & 생일'), [
+  ("/img/kg/tiec-ban-hoa", ('Bàn tiệc trang trí hoa', 'Party table decorated with flowers', '鲜花装饰的宴会桌', 'Праздничный стол с цветами', '花で飾ったパーティーテーブル', '꽃으로 장식한 파티 테이블')),
+  ("/img/kg/tiec-ban-dai", ('Bàn tiệc dài bày sẵn chén sứ', 'Long party table set with porcelain', '摆好瓷器的长宴会桌', 'Длинный банкетный стол', '器が並ぶ長いパーティーテーブル', '도자기가 놓인 긴 파티 테이블')),
+  ("/img/kg/tiec-sinh-nhat", ('Trang trí tiệc sinh nhật', 'Birthday party decorations', '生日派对布置', 'Оформление дня рождения', '誕生日パーティーの飾り付け', '생일 파티 장식')),
+  ("/img/kg/tiec-hoa-giay", ('Hoa giấy và bóng bay trang trí tiệc', 'Paper flowers and balloons for parties', '派对用纸花和气球', 'Бумажные цветы и шары для праздника', 'パーティー用のペーパーフラワーと風船', '파티용 종이꽃과 풍선')),
+ ]),
+ (('Góc check-in', 'Photo spots', '打卡角', 'Фотозоны', 'フォトスポット', '포토존'), [
+  ("/img/kg/checkin-ban-do", ('Tường bản đồ Việt Nam bằng hoa đỏ', 'Vietnam map wall of red flowers', '红花拼成的越南地图墙', 'Карта Вьетнама из красных цветов', '赤い花のベトナム地図の壁', '붉은 꽃으로 만든 베트남 지도 벽')),
+  ("/img/kg/checkin-xe-hoa", ('Xe đạp chở hoa trước quán', 'Flower bicycle at the entrance', '门前载满鲜花的自行车', 'Велосипед с цветами у входа', '店先の花の自転車', '입구의 꽃 자전거')),
+  ("/img/kg/checkin-bi-ngo", ('Góc trang trí bí ngô', 'Pumpkin decoration corner', '南瓜装饰角', 'Уголок с тыквами', 'かぼちゃの飾りコーナー', '호박 장식 코너')),
+  ("/img/kg/checkin-doc-sach", ('Đọc sách bên bàn hoa hướng dương', 'Reading by the sunflower table', '向日葵桌旁读书', 'Чтение у столика с подсолнухами', 'ひまわりのテーブルで読書', '해바라기 테이블에서 독서')),
+  ("/img/kg/checkin-tuong-non", ('Chụp ảnh bên tường nón lá', 'Photo by the conical-hat wall', '斗笠墙前留影', 'Фото у стены из шляп нон-ла', 'ノンラーの壁の前で記念写真', '논라 벽 앞에서 사진')),
+  ("/img/kg/checkin-non-la", ('Góc nón lá và hoa', 'Conical hats and flowers', '斗笠与花', 'Шляпы нон-ла и цветы', 'ノンラーと花', '논라와 꽃')),
+  ("/img/kg/bien-ve-an-com", ('Biển gỗ “Về ăn cơm!”', '“Come home for dinner!” wooden sign', '“回家吃饭！”木牌', 'Табличка «Домой обедать!»', '「ごはんに帰ろう！」の木の看板', '‘밥 먹으러 와요!’ 나무 팻말')),
+ ]),
+ (('Chi tiết nhỏ', 'Little details', '细节', 'Детали', 'こだわり', '디테일'), [
+  ("/img/kg/am-tra-mon-kem", ('Ấm trà và các món ăn kèm', 'Teapots and side dishes', '茶壶和小菜', 'Чайники и закуски', '急須と小鉢', '찻주전자와 곁들임 반찬')),
+  ("/img/kg/chen-su", ('Chén sứ và tách trà trên khay tre', 'Porcelain bowl and tea cup on a bamboo tray', '竹托盘上的瓷碗和茶杯', 'Фарфоровая пиала и чашка на бамбуковом подносе', '竹のトレーに磁器の器と湯のみ', '대나무 쟁반 위 도자기 그릇과 찻잔')),
+  ("/img/kg/tra-hoa-ly", ('Ấm trà và hoa ly trên bàn', 'Teapot and lilies on the table', '桌上的茶壶和百合', 'Чайник и лилии на столе', 'テーブルのティーポットとユリ', '테이블 위 찻주전자와 백합')),
+  ("/img/kg/mam-com", ('Mâm cơm gia đình', 'A family-style spread', '家常菜一桌', 'Семейный стол', '家庭料理の食卓', '가정식 한 상')),
+  ("/img/kg/phuc-vu", ('Nhân viên mang nước ra bàn', 'Staff serving a drink', '服务员送上饮品', 'Официант приносит напиток', 'ドリンクを運ぶスタッフ', '음료를 서빙하는 직원')),
+  ("/img/kg/trai-cay", ('Góc trái cây tươi: dừa, dưa hấu, thơm', 'Fresh fruit corner: coconuts, watermelon, pineapple', '新鲜水果角：椰子、西瓜、菠萝', 'Свежие фрукты: кокосы, арбуз, ананас', '新鮮なフルーツ：ココナッツ、スイカ、パイナップル', '신선한 과일: 코코넛, 수박, 파인애플')),
+  ("/img/kg/bang-anh", ('Bảng ảnh kỷ niệm của khách', "Wall of guests' photo memories", '顾客的照片留念墙', 'Стена с фотографиями гостей', 'お客さまの思い出写真ボード', '손님들의 추억 사진 보드')),
+ ]),
 ]
 
 FEAT_W = {"lau-tha": (630, False), "goi-ca-mai": (900, True), "ca-chim": (900, True), "suon-ram": (850, True)}
@@ -335,15 +384,21 @@ def srcset_feat(img):
 
 
 
+
 def kg_gallery(lang):
-    """Lưới ảnh không gian: bấm để xem lớn (dùng chung lightbox với ảnh món)."""
+    """Mục không gian: tab theo nhóm + lưới ảnh; bấm ảnh = slide trong nhóm (lightbox không chú thích)."""
     t = UI[lang]; i = LANGS.index(lang)
-    items = [(f"/img/kg/{slug}", cap[i]) for slug, cap in KG_PHOTOS]
-    items += [("/img/khong-gian-2", t["cap_in"]), ("/img/mat-tien", t["cap_out"])]
-    return "\n".join(
-        f'      <button type="button" class="zoom" data-full="{src}.webp" aria-label="{e(cap)}">'
-        f'<img src="{src}-sm.webp" alt="{e(cap)}" width="600" height="400" loading="lazy"></button>'
-        for src, cap in items)
+    tabs = "".join(f'<button type="button" class="kgtab{" on" if k == 0 else ""}" data-k="{k}">{e(name[i])}</button>'
+                   for k, (name, _) in enumerate(KG_GROUPS))
+    sets = []
+    for k, (_, items) in enumerate(KG_GROUPS):
+        cells = "".join(
+            f'<button type="button" class="zoom" data-full="{src}.webp" aria-label="{e(t[cap] if isinstance(cap, str) else cap[i])}">'
+            f'<img src="{src}-sm.webp" alt="{e(t[cap] if isinstance(cap, str) else cap[i])}" width="600" height="400" loading="lazy"></button>'
+            for src, cap in items)
+        sets.append(f'<div class="sgrid kgset" data-k="{k}"{"" if k == 0 else " hidden"}>{cells}</div>')
+    return f'<div class="kgtabs">{tabs}</div>' + "".join(sets)
+
 
 def dish_slug(vi_name):
     """'Gỏi cá mai Phan Thiết' -> 'goi-ca-mai-phan-thiet' (tên file ảnh trong img/mon/)."""
@@ -757,9 +812,7 @@ def render(lang):
   <section class="space">
     <h2>{e(t["space_h"])}</h2>
     <p class="sub">{e(t["space_sub"])}</p>
-    <div class="sgrid">
-{kg_gallery(lang)}
-    </div>
+    {kg_gallery(lang)}
   </section>
 
   <section class="mapsec">
