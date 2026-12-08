@@ -39,7 +39,7 @@
       var img = lb.querySelector('img');
       img.src = b.dataset.full;
       img.alt = b.getAttribute('aria-label');
-      lb.querySelector('p').textContent = b.getAttribute('aria-label');
+      lb.querySelector('p').textContent = b.hasAttribute('data-nocap') ? '' : b.getAttribute('aria-label');
       if (lb.showModal) lb.showModal(); else window.open(b.dataset.full, '_blank');
     });
   });

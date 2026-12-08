@@ -391,3 +391,4 @@ footer{border-top:3px double var(--teal)}
 @media(max-width:760px){.promo{grid-template-columns:1fr;gap:18px;margin:22px -6px 4px;padding:20px 14px;outline-width:3px}
   .promo .pposter{max-width:340px;margin:0 auto}}
 .post .hzoom{display:block;width:100%;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:zoom-in}.post .hzoom img{height:auto}.post .hzoom:hover img{transform:none}
+dialog.lb p:empty{display:none}

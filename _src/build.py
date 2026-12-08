@@ -647,7 +647,7 @@ SITE_CSS = open(os.path.join(ROOT, "assets", "site.css"), encoding="utf-8").read
 # ---------- Khung khuyến mãi trên trang chủ (tự ẩn sau ngày "end", cả lúc build lẫn trên trình duyệt) ----------
 import datetime as _dt
 PROMO = dict(
-    start="2026-12-10", end="2026-12-25", post="combo-giang-sinh", more={'vi': 'Xem chi tiết & chia sẻ', 'en': 'Details & share', 'zh': '查看详情并分享', 'ru': 'Подробнее и поделиться', 'ja': '詳細・シェア', 'ko': '자세히 보기 · 공유'}, img="/img/combo-giang-sinh", price=359,
+    start="2026-12-10", end="2026-12-25", post="giang-sinh", more={'vi': 'Xem chi tiết', 'en': 'View details', 'zh': '查看详情', 'ru': 'Подробнее', 'ja': '詳細を見る', 'ko': '자세히 보기'}, img="/img/combo-giang-sinh", price=359,
     T={
      "vi": dict(tag="Ưu đãi Giáng sinh", h="Combo Giáng sinh cho cặp đôi",
                 lead="Bữa tối ấm cúng cho hai người trong không gian yên tĩnh của Cơm Nhà.",
@@ -688,14 +688,14 @@ def promo(lang):
     t = PROMO["T"][lang]; src = PROMO["img"]
     li = "".join(f"<li>{e(x)}</li>" for x in t["items"])
     return (f'<aside class="promo" data-until="{PROMO["end"]}">'
-            f'<button type="button" class="th pposter" data-full="{src}.webp" aria-label="{e(t["zoom"])}">'
+            f'<button type="button" class="th pposter" data-nocap data-full="{src}.webp" aria-label="{e(t["zoom"])}">'
             f'<img src="{src}-sm.webp" alt="{e(t["h"])}" width="493" height="520" loading="lazy"></button>'
             f'<div class="ptx"><span class="ptag">🎄 {e(t["tag"])}</span><h2>{e(t["h"])}</h2><p>{e(t["lead"])}</p>'
             f'<ul>{li}</ul><p class="pprice"><b>{price(PROMO["price"], lang)}</b> {e(t["per"])}</p>'
             f'<p class="pwhen">{e(t["when"])}</p>'
             f'<div class="pacts"><a class="btn primary" href="tel:{TEL}">{ICON["phone"]}<span>{e(t["call"])}<small>{TEL_TXT}</small></span></a>'
             f'<a class="btn ghost" href="{ZALO}">{ICON["chat"]}<span>Zalo</span></a>'
-            f'<a class="btn link" href="{("/" if lang == "vi" else f"/{lang}/") + "blog/" + PROMO["post"] + "/"}">{e(PROMO["more"][lang])} →</a></div></div></aside>')
+            f'<a class="btn link" href="{("/" if lang == "vi" else f"/{lang}/") + "combo/" + PROMO["post"] + "/"}">{e(PROMO["more"][lang])} →</a></div></div></aside>')
 
 TOTOP = {"vi": "Lên đầu trang", "en": "Back to top", "zh": "返回顶部", "ru": "Наверх", "ja": "トップへ戻る", "ko": "맨 위로"}
 

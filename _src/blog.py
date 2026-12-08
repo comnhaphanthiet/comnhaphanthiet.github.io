@@ -51,110 +51,6 @@ BUI = {
 
 # ---------------------------------------------------------------- bài viết
 POSTS = [
-dict(slug="combo-giang-sinh", date="2026-12-08", img="combo-giang-sinh-cover", full="combo-giang-sinh", T={
-"vi": dict(
-    title='Combo Giáng sinh cho cặp đôi tại Cơm Nhà Phan Thiết',
-    h1='Giáng sinh này, hẹn người thương một bữa tối ở Cơm Nhà',
-    desc='Combo Giáng sinh cho 2 người: gỏi bắp bò rau càng cua, set nướng sốt gia truyền, mẹt chả cuốn cá trích và 2 phần nước. 359.000đ/combo, áp dụng 10–25/12/2026.',
-    alt='Poster Combo Giáng sinh Cơm Nhà Phan Thiết: set 3 món và 2 phần nước, 359.000đ cho 2 khách',
-    body="""
-<p>Giáng sinh năm nay, bạn đã có kế hoạch gì cùng người thương chưa?</p>
-<p>Hãy thử cùng người ấy đến dùng bữa tối tại Cơm Nhà Phan Thiết, trong không gian lãng mạn và yên tĩnh, nơi có vẻ như thời gian đang thật sự dừng lại và chỉ có mỗi hai người.</p>
-<h2>Combo đặc biệt dành riêng cho cặp đôi</h2>
-<ul><li>Gỏi bắp bò rau càng cua thanh mát</li><li>Set nướng với sốt gia truyền gồm sườn non và hải sản</li><li>Mẹt chả cuốn cá trích</li><li>Và 2 phần nước tự chọn (có thể chọn bia)</li></ul>
-<p><strong>Giá chỉ 359.000đ/combo cho 2 khách</strong></p>
-<p>Thời gian áp dụng: 10–25/12/2026 · Thời gian phục vụ: 16h–21h</p>
-<h2>Đặt combo</h2>
-<p>Gọi <a href="tel:0866461221">0866 461 221</a> hoặc nhắn Zalo để giữ bàn cho hai người.</p>
-<p>Không cần đi xa, cũng không cần quá tốn kém mới có một Giáng sinh trọn vẹn. Vì sự trọn vẹn ấy, vốn dĩ đã được vun đắp từ tình cảm mà bạn dành riêng cho người ấy 🥰</p>
-""",
-),
-"en": dict(
-    title='Christmas combo for couples at Cơm Nhà Phan Thiết',
-    h1='This Christmas, take your loved one to dinner at Cơm Nhà',
-    desc='Christmas combo for two: beef shank & paddy herb salad, grill set with house-recipe sauce, herring fish-cake rolls and 2 drinks. 359,000 VND per combo, 10–25 Dec 2026.',
-    alt='Cơm Nhà Phan Thiết Christmas combo poster: 3-dish set and 2 drinks, 359,000 VND for 2 guests',
-    body="""
-<p>Do you have plans with your loved one this Christmas?</p>
-<p>Why not come for dinner together at Cơm Nhà Phan Thiết – a romantic, quiet space where time seems to stand still and it is just the two of you.</p>
-<h2>A special combo just for couples</h2>
-<ul><li>Refreshing beef shank & paddy herb salad</li><li>Grill set with our house-recipe sauce: pork ribs and seafood</li><li>Herring fish-cake rolls platter</li><li>Plus 2 drinks of your choice (beer included)</li></ul>
-<p><strong>Only 359,000 VND per combo for 2 guests</strong></p>
-<p>Available 10–25 Dec 2026 · served 4–9 pm</p>
-<h2>Book your combo</h2>
-<p>Call <a href="tel:0866461221">0866 461 221</a> or message us on Zalo to reserve a table for two.</p>
-<p>You don’t need to go far or spend a lot to have a perfect Christmas. That warmth comes from the love you share with each other 🥰</p>
-""",
-),
-"zh": dict(
-    title='Cơm Nhà Phan Thiết 圣诞情侣套餐',
-    h1='这个圣诞，约心爱的人来 Cơm Nhà 共进晚餐',
-    desc='圣诞双人套餐：牛腱凉拌草菜沙拉、家传酱烧烤拼盘、鲱鱼鱼饼卷拼盘及 2 份饮品。每套 359,000 越南盾，2026 年 12 月 10–25 日供应。',
-    alt='Cơm Nhà Phan Thiết 圣诞套餐海报：三道菜和两份饮品，两人 359,000 越南盾',
-    body="""
-<p>今年圣诞，你和心爱的人有什么计划了吗？</p>
-<p>不妨一起来 Cơm Nhà Phan Thiết 吃一顿晚餐吧。在浪漫又安静的空间里，时间仿佛真的停了下来，只剩下你们两个人。</p>
-<h2>专为情侣准备的特别套餐</h2>
-<ul><li>清爽的牛腱凉拌草菜沙拉</li><li>家传酱烧烤拼盘：猪仔排与海鲜</li><li>鲱鱼鱼饼卷拼盘</li><li>以及任选饮品 2 份（可选啤酒）</li></ul>
-<p><strong>每套仅 359,000 越南盾（2 人）</strong></p>
-<p>供应日期：2026 年 12 月 10–25 日 · 供应时间：16:00–21:00</p>
-<h2>预订套餐</h2>
-<p>请致电 <a href="tel:0866461221">0866 461 221</a> 或通过 Zalo 联系我们，为两位预留座位。</p>
-<p>不必远行，也不必花费太多，就能拥有一个圆满的圣诞。因为这份圆满，本就来自你对那个人的心意 🥰</p>
-""",
-),
-"ru": dict(
-    title='Рождественский сет для пар в Cơm Nhà Phan Thiết',
-    h1='Это Рождество – ужин с любимым человеком в Cơm Nhà',
-    desc='Рождественский сет на двоих: салат из говяжьей голяшки, гриль-сет с фирменным соусом, рулетики из рыбной котлеты и 2 напитка. 359 000 VND за сет, 10–25.12.2026.',
-    alt='Постер рождественского сета Cơm Nhà Phan Thiết: 3 блюда и 2 напитка, 359 000 VND на двоих',
-    body="""
-<p>Уже решили, как проведёте Рождество с любимым человеком?</p>
-<p>Приходите вдвоём на ужин в Cơm Nhà Phan Thiết – в романтичную и тихую атмосферу, где время словно останавливается и есть только вы двое.</p>
-<h2>Специальный сет для пар</h2>
-<ul><li>Освежающий салат из говяжьей голяшки с травами</li><li>Гриль-сет с фирменным соусом: свиные рёбрышки и морепродукты</li><li>Ассорти рулетиков из рыбной котлеты (сельдь)</li><li>И 2 напитка на выбор (можно пиво)</li></ul>
-<p><strong>Всего 359 000 VND за сет на двоих</strong></p>
-<p>Период: 10–25.12.2026 · время подачи: 16:00–21:00</p>
-<h2>Заказать сет</h2>
-<p>Позвоните по номеру <a href="tel:0866461221">0866 461 221</a> или напишите в Zalo, чтобы забронировать столик на двоих.</p>
-<p>Чтобы Рождество было по-настоящему тёплым, не нужно ехать далеко или много тратить. Это тепло рождается из чувств, которые вы дарите друг другу 🥰</p>
-""",
-),
-"ja": dict(
-    title='Cơm Nhà Phan Thiết カップル向けクリスマスコンボ',
-    h1='今年のクリスマスは、大切な人とCơm Nhàでディナーを',
-    desc='ふたり向けクリスマスコンボ：牛すね肉とハーブのサラダ、秘伝ソースのグリルセット、ニシンのさつま揚げ巻き、ドリンク2杯。1セット359,000ドン、2026年12月10日〜25日。',
-    alt='Cơm Nhà Phan Thiết クリスマスコンボのポスター：3品とドリンク2杯で2名様359,000ドン',
-    body="""
-<p>今年のクリスマス、大切な人との予定はもう決まりましたか？</p>
-<p>ふたりでCơm Nhà Phan Thiếtのディナーはいかがでしょう。ロマンチックで静かな空間で、まるで時間が止まり、ふたりだけになったように感じられます。</p>
-<h2>カップルのための特別コンボ</h2>
-<ul><li>さっぱりとした牛すね肉とハーブのサラダ</li><li>秘伝ソースのグリルセット：スペアリブとシーフード</li><li>ニシンのさつま揚げ巻き盛り合わせ</li><li>お好きなドリンク2杯（ビールも可）</li></ul>
-<p><strong>2名様で1セット 359,000ドン</strong></p>
-<p>期間：2026年12月10日〜25日・提供時間：16:00〜21:00</p>
-<h2>コンボのご予約</h2>
-<p><a href="tel:0866461221">0866 461 221</a> へお電話、またはZaloでご連絡いただければ、おふたりのお席をご用意します。</p>
-<p>遠くへ出かけなくても、お金をかけなくても、満ち足りたクリスマスは過ごせます。その温かさは、あなたが相手に注ぐ想いから生まれるのですから 🥰</p>
-""",
-),
-"ko": dict(
-    title='Cơm Nhà Phan Thiết 커플 크리스마스 콤보',
-    h1='이번 크리스마스, 사랑하는 사람과 Cơm Nhà에서 저녁을',
-    desc='2인 크리스마스 콤보: 소 정강이살 허브 샐러드, 비법 소스 그릴 세트, 청어 어묵 롤 모둠, 음료 2잔. 콤보당 359,000동, 2026년 12월 10–25일.',
-    alt='Cơm Nhà Phan Thiết 크리스마스 콤보 포스터: 요리 3가지와 음료 2잔, 2인 359,000동',
-    body="""
-<p>올해 크리스마스, 사랑하는 사람과 계획은 세우셨나요?</p>
-<p>함께 Cơm Nhà Phan Thiết에서 저녁을 즐겨 보세요. 로맨틱하고 조용한 공간에서 마치 시간이 멈추고 두 사람만 남은 듯한 기분이 듭니다.</p>
-<h2>커플을 위한 특별 콤보</h2>
-<ul><li>산뜻한 소 정강이살 허브 샐러드</li><li>비법 소스 그릴 세트: 돼지갈비와 해산물</li><li>청어 어묵 롤 모둠</li><li>그리고 음료 2잔 선택 (맥주 가능)</li></ul>
-<p><strong>2인 콤보 단 359,000동</strong></p>
-<p>기간: 2026년 12월 10–25일 · 제공 시간: 16:00–21:00</p>
-<h2>콤보 예약</h2>
-<p><a href="tel:0866461221">0866 461 221</a>로 전화하거나 Zalo로 메시지를 보내 2인 자리를 예약하세요.</p>
-<p>멀리 가지 않아도, 많이 쓰지 않아도 충분히 따뜻한 크리스마스를 보낼 수 있어요. 그 따뜻함은 서로에게 건네는 마음에서 시작되니까요 🥰</p>
-""",
-),
-}),
 dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
 "vi": dict(
     title='Trà chiều áo dài ở Phan Thiết: một buổi trà chạm hồn Việt',
@@ -992,6 +888,135 @@ def share_bar(e, lang, url, title):
             f'<button type="button" class="sh-copy" data-done="{e(done)}">{SHARE_ICON["link"]}<span>{e(cp)}</span></button></div>')
 
 
+
+# ---------------------------------------------------------------- combo / ưu đãi (mục riêng /combo/, không nằm trong blog)
+CUI = {
+    "vi": dict(crumb="Combo & ưu đãi", h="Combo & ưu đãi", lead="Các combo và chương trình ưu đãi đang có tại Cơm Nhà Phan Thiết.",
+               title="Combo & ưu đãi", desc="Combo và ưu đãi tại Cơm Nhà Phan Thiết, F45 Tôn Thất Tùng, Phú Thủy, Phan Thiết."),
+    "en": dict(crumb="Combos & offers", h="Combos & offers", lead="Current combos and special offers at Cơm Nhà Phan Thiết.",
+               title="Combos & offers", desc="Combos and special offers at Cơm Nhà Phan Thiết, Phu Thuy, Phan Thiet."),
+    "zh": dict(crumb="套餐与优惠", h="套餐与优惠", lead="Cơm Nhà Phan Thiết 当前的套餐与优惠活动。",
+               title="套餐与优惠", desc="藩切 Cơm Nhà Phan Thiết 的套餐与优惠活动。"),
+    "ru": dict(crumb="Сеты и предложения", h="Сеты и предложения", lead="Актуальные сеты и спецпредложения Cơm Nhà Phan Thiết.",
+               title="Сеты и предложения", desc="Сеты и спецпредложения ресторана Cơm Nhà Phan Thiết в Фантьете."),
+    "ja": dict(crumb="コンボ・特典", h="コンボ・特典", lead="Cơm Nhà Phan Thiếtの現在のコンボと特典。",
+               title="コンボ・特典", desc="ファンティエットのCơm Nhà Phan Thiếtのコンボと特典。"),
+    "ko": dict(crumb="콤보 & 특가", h="콤보 & 특가", lead="Cơm Nhà Phan Thiết의 현재 콤보와 특가 행사.",
+               title="콤보 & 특가", desc="판티엣 Cơm Nhà Phan Thiết의 콤보와 특가 행사."),
+}
+
+COMBOS = [
+dict(slug="giang-sinh", date="2026-12-08", img="combo-giang-sinh-cover", full="combo-giang-sinh", T={
+"vi": dict(
+    title='Combo Giáng sinh cho cặp đôi tại Cơm Nhà Phan Thiết',
+    h1='Giáng sinh này, hẹn người thương một bữa tối ở Cơm Nhà',
+    desc='Combo Giáng sinh cho 2 người: gỏi bắp bò rau càng cua, set nướng sốt gia truyền, mẹt chả cuốn cá trích và 2 phần nước. 359.000đ/combo, áp dụng 10–25/12/2026.',
+    alt='Poster Combo Giáng sinh Cơm Nhà Phan Thiết: set 3 món và 2 phần nước, 359.000đ cho 2 khách',
+    body="""
+<p>Giáng sinh năm nay, bạn đã có kế hoạch gì cùng người thương chưa?</p>
+<p>Hãy thử cùng người ấy đến dùng bữa tối tại Cơm Nhà Phan Thiết, trong không gian lãng mạn và yên tĩnh, nơi có vẻ như thời gian đang thật sự dừng lại và chỉ có mỗi hai người.</p>
+<h2>Combo đặc biệt dành riêng cho cặp đôi</h2>
+<ul><li>Gỏi bắp bò rau càng cua thanh mát</li><li>Set nướng với sốt gia truyền gồm sườn non và hải sản</li><li>Mẹt chả cuốn cá trích</li><li>Và 2 phần nước tự chọn (có thể chọn bia)</li></ul>
+<p><strong>Giá chỉ 359.000đ/combo cho 2 khách</strong></p>
+<p>Thời gian áp dụng: 10–25/12/2026 · Thời gian phục vụ: 16h–21h</p>
+<h2>Đặt combo</h2>
+<p>Gọi <a href="tel:0866461221">0866 461 221</a> hoặc nhắn Zalo để giữ bàn cho hai người.</p>
+<p>Không cần đi xa, cũng không cần quá tốn kém mới có một Giáng sinh trọn vẹn. Vì sự trọn vẹn ấy, vốn dĩ đã được vun đắp từ tình cảm mà bạn dành riêng cho người ấy 🥰</p>
+""",
+),
+"en": dict(
+    title='Christmas combo for couples at Cơm Nhà Phan Thiết',
+    h1='This Christmas, take your loved one to dinner at Cơm Nhà',
+    desc='Christmas combo for two: beef shank & paddy herb salad, grill set with house-recipe sauce, herring fish-cake rolls and 2 drinks. 359,000 VND per combo, 10–25 Dec 2026.',
+    alt='Cơm Nhà Phan Thiết Christmas combo poster: 3-dish set and 2 drinks, 359,000 VND for 2 guests',
+    body="""
+<p>Do you have plans with your loved one this Christmas?</p>
+<p>Why not come for dinner together at Cơm Nhà Phan Thiết – a romantic, quiet space where time seems to stand still and it is just the two of you.</p>
+<h2>A special combo just for couples</h2>
+<ul><li>Refreshing beef shank & paddy herb salad</li><li>Grill set with our house-recipe sauce: pork ribs and seafood</li><li>Herring fish-cake rolls platter</li><li>Plus 2 drinks of your choice (beer included)</li></ul>
+<p><strong>Only 359,000 VND per combo for 2 guests</strong></p>
+<p>Available 10–25 Dec 2026 · served 4–9 pm</p>
+<h2>Book your combo</h2>
+<p>Call <a href="tel:0866461221">0866 461 221</a> or message us on Zalo to reserve a table for two.</p>
+<p>You don’t need to go far or spend a lot to have a perfect Christmas. That warmth comes from the love you share with each other 🥰</p>
+""",
+),
+"zh": dict(
+    title='Cơm Nhà Phan Thiết 圣诞情侣套餐',
+    h1='这个圣诞，约心爱的人来 Cơm Nhà 共进晚餐',
+    desc='圣诞双人套餐：牛腱凉拌草菜沙拉、家传酱烧烤拼盘、鲱鱼鱼饼卷拼盘及 2 份饮品。每套 359,000 越南盾，2026 年 12 月 10–25 日供应。',
+    alt='Cơm Nhà Phan Thiết 圣诞套餐海报：三道菜和两份饮品，两人 359,000 越南盾',
+    body="""
+<p>今年圣诞，你和心爱的人有什么计划了吗？</p>
+<p>不妨一起来 Cơm Nhà Phan Thiết 吃一顿晚餐吧。在浪漫又安静的空间里，时间仿佛真的停了下来，只剩下你们两个人。</p>
+<h2>专为情侣准备的特别套餐</h2>
+<ul><li>清爽的牛腱凉拌草菜沙拉</li><li>家传酱烧烤拼盘：猪仔排与海鲜</li><li>鲱鱼鱼饼卷拼盘</li><li>以及任选饮品 2 份（可选啤酒）</li></ul>
+<p><strong>每套仅 359,000 越南盾（2 人）</strong></p>
+<p>供应日期：2026 年 12 月 10–25 日 · 供应时间：16:00–21:00</p>
+<h2>预订套餐</h2>
+<p>请致电 <a href="tel:0866461221">0866 461 221</a> 或通过 Zalo 联系我们，为两位预留座位。</p>
+<p>不必远行，也不必花费太多，就能拥有一个圆满的圣诞。因为这份圆满，本就来自你对那个人的心意 🥰</p>
+""",
+),
+"ru": dict(
+    title='Рождественский сет для пар в Cơm Nhà Phan Thiết',
+    h1='Это Рождество – ужин с любимым человеком в Cơm Nhà',
+    desc='Рождественский сет на двоих: салат из говяжьей голяшки, гриль-сет с фирменным соусом, рулетики из рыбной котлеты и 2 напитка. 359 000 VND за сет, 10–25.12.2026.',
+    alt='Постер рождественского сета Cơm Nhà Phan Thiết: 3 блюда и 2 напитка, 359 000 VND на двоих',
+    body="""
+<p>Уже решили, как проведёте Рождество с любимым человеком?</p>
+<p>Приходите вдвоём на ужин в Cơm Nhà Phan Thiết – в романтичную и тихую атмосферу, где время словно останавливается и есть только вы двое.</p>
+<h2>Специальный сет для пар</h2>
+<ul><li>Освежающий салат из говяжьей голяшки с травами</li><li>Гриль-сет с фирменным соусом: свиные рёбрышки и морепродукты</li><li>Ассорти рулетиков из рыбной котлеты (сельдь)</li><li>И 2 напитка на выбор (можно пиво)</li></ul>
+<p><strong>Всего 359 000 VND за сет на двоих</strong></p>
+<p>Период: 10–25.12.2026 · время подачи: 16:00–21:00</p>
+<h2>Заказать сет</h2>
+<p>Позвоните по номеру <a href="tel:0866461221">0866 461 221</a> или напишите в Zalo, чтобы забронировать столик на двоих.</p>
+<p>Чтобы Рождество было по-настоящему тёплым, не нужно ехать далеко или много тратить. Это тепло рождается из чувств, которые вы дарите друг другу 🥰</p>
+""",
+),
+"ja": dict(
+    title='Cơm Nhà Phan Thiết カップル向けクリスマスコンボ',
+    h1='今年のクリスマスは、大切な人とCơm Nhàでディナーを',
+    desc='ふたり向けクリスマスコンボ：牛すね肉とハーブのサラダ、秘伝ソースのグリルセット、ニシンのさつま揚げ巻き、ドリンク2杯。1セット359,000ドン、2026年12月10日〜25日。',
+    alt='Cơm Nhà Phan Thiết クリスマスコンボのポスター：3品とドリンク2杯で2名様359,000ドン',
+    body="""
+<p>今年のクリスマス、大切な人との予定はもう決まりましたか？</p>
+<p>ふたりでCơm Nhà Phan Thiếtのディナーはいかがでしょう。ロマンチックで静かな空間で、まるで時間が止まり、ふたりだけになったように感じられます。</p>
+<h2>カップルのための特別コンボ</h2>
+<ul><li>さっぱりとした牛すね肉とハーブのサラダ</li><li>秘伝ソースのグリルセット：スペアリブとシーフード</li><li>ニシンのさつま揚げ巻き盛り合わせ</li><li>お好きなドリンク2杯（ビールも可）</li></ul>
+<p><strong>2名様で1セット 359,000ドン</strong></p>
+<p>期間：2026年12月10日〜25日・提供時間：16:00〜21:00</p>
+<h2>コンボのご予約</h2>
+<p><a href="tel:0866461221">0866 461 221</a> へお電話、またはZaloでご連絡いただければ、おふたりのお席をご用意します。</p>
+<p>遠くへ出かけなくても、お金をかけなくても、満ち足りたクリスマスは過ごせます。その温かさは、あなたが相手に注ぐ想いから生まれるのですから 🥰</p>
+""",
+),
+"ko": dict(
+    title='Cơm Nhà Phan Thiết 커플 크리스마스 콤보',
+    h1='이번 크리스마스, 사랑하는 사람과 Cơm Nhà에서 저녁을',
+    desc='2인 크리스마스 콤보: 소 정강이살 허브 샐러드, 비법 소스 그릴 세트, 청어 어묵 롤 모둠, 음료 2잔. 콤보당 359,000동, 2026년 12월 10–25일.',
+    alt='Cơm Nhà Phan Thiết 크리스마스 콤보 포스터: 요리 3가지와 음료 2잔, 2인 359,000동',
+    body="""
+<p>올해 크리스마스, 사랑하는 사람과 계획은 세우셨나요?</p>
+<p>함께 Cơm Nhà Phan Thiết에서 저녁을 즐겨 보세요. 로맨틱하고 조용한 공간에서 마치 시간이 멈추고 두 사람만 남은 듯한 기분이 듭니다.</p>
+<h2>커플을 위한 특별 콤보</h2>
+<ul><li>산뜻한 소 정강이살 허브 샐러드</li><li>비법 소스 그릴 세트: 돼지갈비와 해산물</li><li>청어 어묵 롤 모둠</li><li>그리고 음료 2잔 선택 (맥주 가능)</li></ul>
+<p><strong>2인 콤보 단 359,000동</strong></p>
+<p>기간: 2026년 12월 10–25일 · 제공 시간: 16:00–21:00</p>
+<h2>콤보 예약</h2>
+<p><a href="tel:0866461221">0866 461 221</a>로 전화하거나 Zalo로 메시지를 보내 2인 자리를 예약하세요.</p>
+<p>멀리 가지 않아도, 많이 쓰지 않아도 충분히 따뜻한 크리스마스를 보낼 수 있어요. 그 따뜻함은 서로에게 건네는 마음에서 시작되니까요 🥰</p>
+""",
+),
+}),
+]
+
+
+def combo_path(lang, slug=""):
+    return ("/combo/" if lang == "vi" else f"/{lang}/combo/") + (f"{slug}/" if slug else "")
+
+
 def blog_path(lang, slug=""):
     return ("/blog/" if lang == "vi" else f"/{lang}/blog/") + (f"{slug}/" if slug else "")
 
@@ -1141,7 +1166,7 @@ def build_blog(g):
                       {"@type": "ListItem", "position": 1, "name": u["home"], "item": SITE + home},
                       {"@type": "ListItem", "position": 2, "name": u["blog"], "item": SITE + blog_path(lang)},
                       {"@type": "ListItem", "position": 3, "name": T["title"], "item": url}]}]
-            hero = (f'<figure class="hero"><button type="button" class="th hzoom" data-full="/img/{p["full"]}.webp" aria-label="{e(T["alt"])}"><img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></button></figure>' if p.get("full") else f'<figure class="hero"><img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></figure>')
+            hero = (f'<figure class="hero"><button type="button" class="th hzoom" data-nocap data-full="/img/{p["full"]}.webp" aria-label="{e(T["alt"])}"><img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></button></figure>' if p.get("full") else f'<figure class="hero"><img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></figure>')
             main = (f'<main class="wrap policy post"><nav class="crumbs"><a href="{home}">{e(u["home"])}</a> › '
                     f'<a href="{blog_path(lang)}">{e(u["blog"])}</a></nav>'
                     f'<article><h1>{e(T["h1"])}</h1><p class="upd">Cơm Nhà Phan Thiết · {_date(lang, p["date"])}</p>'
@@ -1171,7 +1196,48 @@ def build_blog(g):
             canonical=SITE + blog_path(lang), path_fn=lambda l: blog_path(l), og_type="website",
             img=SITE + "/img/og.jpg", ld=ld, main=main))
 
+        # ---- combo pages
+        cu = CUI[lang]
+        for p in COMBOS:
+            T = p["T"][lang]; url = SITE + combo_path(lang, p["slug"]); img = f"{SITE}/img/{p['img']}.webp"
+            ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": T["title"], "description": T["desc"],
+                   "image": [img], "url": url, "inLanguage": HLl, "publisher": org},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": u["home"], "item": SITE + home},
+                      {"@type": "ListItem", "position": 2, "name": cu["crumb"], "item": SITE + combo_path(lang)},
+                      {"@type": "ListItem", "position": 3, "name": T["title"], "item": url}]}]
+            hero = (f'<figure class="hero"><button type="button" class="th hzoom" data-nocap data-full="/img/{p["full"]}.webp" aria-label="{e(T["alt"])}">'
+                    f'<img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></button></figure>')
+            main = (f'<main class="wrap policy post"><nav class="crumbs"><a href="{home}">{e(u["home"])}</a> › '
+                    f'<a href="{combo_path(lang)}">{e(cu["crumb"])}</a></nav>'
+                    f'<article><h1>{e(T["h1"])}</h1>{hero}'
+                    f'{_fill(g, lang, T["body"])}{share_bar(e, lang, url, T["title"])}</article>{cta}</main>')
+            _write(ROOT, combo_path(lang, p["slug"]), _page(
+                g, lang, title=T["title"] + (" | Cơm Nhà Phan Thiết" if len(T["title"]) <= 45 else ""), desc=T["desc"], canonical=url,
+                path_fn=lambda l, s=p["slug"]: combo_path(l, s), og_type="website", img=img, ld=ld, main=main))
+        cards = "".join(
+            f'<a class="feat" href="{combo_path(lang, p["slug"])}"><div class="ph"><img src="/img/{p["img"]}.webp"'
+            f' alt="{e(p["T"][lang]["alt"])}" loading="lazy" width="900" height="680"></div><div class="fb">'
+            f'<strong>{e(p["T"][lang]["title"])}</strong> <span class="sec">{e(p["T"][lang]["desc"])}</span></div></a>'
+            for p in COMBOS)
+        main = (f'<main class="wrap bloglist"><nav class="crumbs"><a href="{home}">{e(u["home"])}</a> › {e(cu["crumb"])}</nav>'
+                f'<h1>{e(cu["h"])}</h1><p class="lead">{e(cu["lead"])}</p><div class="fgrid blogs">{cards}</div></main>')
+        _write(ROOT, combo_path(lang), _page(
+            g, lang, title=cu["title"] + " | Cơm Nhà Phan Thiết", desc=cu["desc"], canonical=SITE + combo_path(lang),
+            path_fn=lambda l: combo_path(l), og_type="website", img=SITE + "/img/og.jpg",
+            ld={"@context": "https://schema.org", "@type": "CollectionPage", "name": cu["title"], "url": SITE + combo_path(lang)},
+            main=main))
+        # trang cũ /blog/combo-giang-sinh/ (đã lỡ chia sẻ) -> chuyển sang trang mới
+        new = combo_path(lang, "giang-sinh")
+        _write(ROOT, blog_path(lang, "combo-giang-sinh"),
+               f'<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="robots" content="noindex">'
+               f'<link rel="canonical" href="{SITE}{new}"><meta http-equiv="refresh" content="0; url={new}">'
+               f'<title>Cơm Nhà Phan Thiết</title></head><body><a href="{new}">{SITE}{new}</a></body></html>')
+
     for p in POSTS:
         groups.append(lambda l, s=p["slug"]: blog_path(l, s))
+    groups.append(lambda l: combo_path(l))
+    for p in COMBOS:
+        groups.append(lambda l, s=p["slug"]: combo_path(l, s))
     print("ok blog", len(POSTS), "x", len(g["LANGS"]), "(PREVIEW - noindex)" if PREVIEW else "")
     return [] if PREVIEW else groups
