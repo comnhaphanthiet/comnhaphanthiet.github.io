@@ -643,6 +643,60 @@ def render_404():
 SITE_CSS = open(os.path.join(ROOT, "assets", "site.css"), encoding="utf-8").read().strip()
 
 
+
+# ---------- Khung khuyến mãi trên trang chủ (tự ẩn sau ngày "end", cả lúc build lẫn trên trình duyệt) ----------
+import datetime as _dt
+PROMO = dict(
+    start="2026-12-10", end="2026-12-25", post="combo-giang-sinh", more={'vi': 'Xem chi tiết & chia sẻ', 'en': 'Details & share', 'zh': '查看详情并分享', 'ru': 'Подробнее и поделиться', 'ja': '詳細・シェア', 'ko': '자세히 보기 · 공유'}, img="/img/combo-giang-sinh", price=359,
+    T={
+     "vi": dict(tag="Ưu đãi Giáng sinh", h="Combo Giáng sinh cho cặp đôi",
+                lead="Bữa tối ấm cúng cho hai người trong không gian yên tĩnh của Cơm Nhà.",
+                items=["Gỏi bắp bò rau càng cua", "Set nướng sốt gia truyền: sườn non & hải sản", "Mẹt chả cuốn cá trích", "2 phần nước tự chọn (có thể chọn bia)"],
+                per="/combo 2 khách", when="Áp dụng 10–25/12/2026 · phục vụ 16:00–21:00",
+                call="Gọi đặt combo", zoom="Xem poster Combo Giáng sinh"),
+     "en": dict(tag="Christmas offer", h="Christmas combo for couples",
+                lead="A cosy dinner for two in the quiet, homely space of Cơm Nhà.",
+                items=["Beef shank & paddy herb salad", "Grill set with house-recipe sauce: pork ribs & seafood", "Herring fish-cake rolls platter", "2 drinks of your choice (beer included)"],
+                per="/combo for 2", when="10–25 Dec 2026 · served 4–9 pm",
+                call="Call to book", zoom="View the Christmas combo poster"),
+     "zh": dict(tag="圣诞优惠", h="圣诞情侣套餐",
+                lead="在 Cơm Nhà 安静温馨的空间里，享受两个人的晚餐。",
+                items=["牛腱凉拌草菜沙拉", "家传酱烧烤拼盘：猪仔排与海鲜", "鲱鱼鱼饼卷拼盘", "任选饮品 2 份（可选啤酒）"],
+                per="/套（2 人）", when="2026 年 12 月 10–25 日 · 供应时间 16:00–21:00",
+                call="致电预订", zoom="查看圣诞套餐海报"),
+     "ru": dict(tag="Рождественское предложение", h="Рождественский сет для двоих",
+                lead="Уютный ужин на двоих в тихой домашней атмосфере Cơm Nhà.",
+                items=["Салат из говяжьей голяшки с травами", "Гриль-сет с фирменным соусом: свиные рёбрышки и морепродукты", "Ассорти рулетиков из рыбной котлеты (сельдь)", "2 напитка на выбор (можно пиво)"],
+                per="/сет на 2 персоны", when="10–25.12.2026 · с 16:00 до 21:00",
+                call="Позвонить и заказать", zoom="Открыть постер рождественского сета"),
+     "ja": dict(tag="クリスマス特典", h="カップル向けクリスマスコンボ",
+                lead="Cơm Nhàの静かで温かな空間で、ふたりだけのディナーを。",
+                items=["牛すね肉とハーブのサラダ", "秘伝ソースのグリルセット：スペアリブ＆シーフード", "ニシンのさつま揚げ巻き盛り合わせ", "お好きなドリンク2杯（ビールも可）"],
+                per="/2名様コンボ", when="2026年12月10日〜25日・16:00〜21:00",
+                call="電話で予約", zoom="クリスマスコンボのポスターを見る"),
+     "ko": dict(tag="크리스마스 특가", h="커플 크리스마스 콤보",
+                lead="Cơm Nhà의 조용하고 아늑한 공간에서 즐기는 둘만의 저녁.",
+                items=["소 정강이살 허브 샐러드", "비법 소스 그릴 세트: 돼지갈비 & 해산물", "청어 어묵 롤 모둠", "음료 2잔 선택 (맥주 가능)"],
+                per="/2인 콤보", when="2026년 12월 10–25일 · 16:00–21:00",
+                call="전화 예약", zoom="크리스마스 콤보 포스터 보기"),
+    })
+
+
+def promo(lang):
+    if _dt.date.today() > _dt.date.fromisoformat(PROMO["end"]):
+        return ""
+    t = PROMO["T"][lang]; src = PROMO["img"]
+    li = "".join(f"<li>{e(x)}</li>" for x in t["items"])
+    return (f'<aside class="promo" data-until="{PROMO["end"]}">'
+            f'<button type="button" class="th pposter" data-full="{src}.webp" aria-label="{e(t["zoom"])}">'
+            f'<img src="{src}-sm.webp" alt="{e(t["h"])}" width="493" height="520" loading="lazy"></button>'
+            f'<div class="ptx"><span class="ptag">🎄 {e(t["tag"])}</span><h2>{e(t["h"])}</h2><p>{e(t["lead"])}</p>'
+            f'<ul>{li}</ul><p class="pprice"><b>{price(PROMO["price"], lang)}</b> {e(t["per"])}</p>'
+            f'<p class="pwhen">{e(t["when"])}</p>'
+            f'<div class="pacts"><a class="btn primary" href="tel:{TEL}">{ICON["phone"]}<span>{e(t["call"])}<small>{TEL_TXT}</small></span></a>'
+            f'<a class="btn ghost" href="{ZALO}">{ICON["chat"]}<span>Zalo</span></a>'
+            f'<a class="btn link" href="{("/" if lang == "vi" else f"/{lang}/") + "blog/" + PROMO["post"] + "/"}">{e(PROMO["more"][lang])} →</a></div></div></aside>')
+
 TOTOP = {"vi": "Lên đầu trang", "en": "Back to top", "zh": "返回顶部", "ru": "Наверх", "ja": "トップへ戻る", "ko": "맨 위로"}
 
 
@@ -789,6 +843,7 @@ def render(lang):
 </div></header>
 
 <main class="wrap">
+  {promo(lang)}
   <div class="info">
     <div class="card">{ICON["pin"]}<div><p class="cl">{e(t["addr_l"])}</p><p>{e(ADDRESS)}{old_addr(lang)}</p></div></div>
     <div class="card">{ICON["clock"]}<div><p class="cl">{e(t["hours_l"])}</p><p>{e(t["hours"])}<br><a href="{MAPS}" target="_blank" rel="noopener">{e(t["hours_link"])} →</a></p></div></div>

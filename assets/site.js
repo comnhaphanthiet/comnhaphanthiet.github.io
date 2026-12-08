@@ -20,6 +20,11 @@
     document.querySelectorAll('.cat').forEach(function (s) { io.observe(s); });
   }
 
+  // khung khuyến mãi: ẩn sau hết ngày data-until (giờ Việt Nam)
+  document.querySelectorAll('[data-until]').forEach(function (el) {
+    if (Date.now() > new Date(el.dataset.until + 'T23:59:59+07:00').getTime()) el.remove();
+  });
+
   // dish photo: tap the small image to see it large
   var lb = null;
   document.querySelectorAll('.th').forEach(function (b) {

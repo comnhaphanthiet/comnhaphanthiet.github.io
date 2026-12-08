@@ -373,3 +373,21 @@ footer{border-top:3px double var(--teal)}
   .chips{margin:0 -10px 4px;padding-left:10px;padding-right:10px}
   .item{padding:10px 0}
 }
+
+/* khung khuyến mãi (combo Giáng sinh…) */
+.promo{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:30px;align-items:center;margin:30px 7px 6px;padding:26px;
+  background:var(--card);border:3px double var(--red);outline:7px solid var(--card);box-shadow:0 18px 40px -22px rgba(178,58,43,.55)}
+.promo .pposter{width:100%;height:auto;border:7px solid #fff;border-radius:0;transform:rotate(-1.5deg);box-shadow:0 14px 26px -14px rgba(0,0,0,.5);background:#fff}
+.promo .pposter img{width:100%;height:auto;object-fit:contain}
+.promo .pposter:hover img{transform:none}
+.ptag{display:inline-block;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;letter-spacing:.02em}
+.promo h2{color:var(--red);margin:10px 0 6px}
+.promo ul{list-style:none;margin:12px 0}
+.promo li{padding:6px 0 6px 26px;border-bottom:1px dashed var(--line);position:relative}
+.promo li::before{content:"✦";position:absolute;left:4px;color:var(--teal)}
+.pprice{margin-top:10px;color:var(--muted)}.pprice b{font-family:var(--fh);font-size:30px;color:var(--red)}
+.pwhen{color:var(--teal);font-weight:600;font-size:14.5px;margin-bottom:16px}
+.pacts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.promo{grid-template-columns:1fr;gap:18px;margin:22px -6px 4px;padding:20px 14px;outline-width:3px}
+  .promo .pposter{max-width:340px;margin:0 auto}}
+.post .hzoom{display:block;width:100%;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:zoom-in}.post .hzoom img{height:auto}.post .hzoom:hover img{transform:none}

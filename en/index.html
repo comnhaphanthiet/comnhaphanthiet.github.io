@@ -412,7 +412,25 @@ footer{border-top:3px double var(--teal)}
   main>section{margin:30px -6px;padding:20px 10px;outline-width:3px;border-width:3px}
   .chips{margin:0 -10px 4px;padding-left:10px;padding-right:10px}
   .item{padding:10px 0}
-}</style>
+}
+
+/* khung khuyến mãi (combo Giáng sinh…) */
+.promo{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:30px;align-items:center;margin:30px 7px 6px;padding:26px;
+  background:var(--card);border:3px double var(--red);outline:7px solid var(--card);box-shadow:0 18px 40px -22px rgba(178,58,43,.55)}
+.promo .pposter{width:100%;height:auto;border:7px solid #fff;border-radius:0;transform:rotate(-1.5deg);box-shadow:0 14px 26px -14px rgba(0,0,0,.5);background:#fff}
+.promo .pposter img{width:100%;height:auto;object-fit:contain}
+.promo .pposter:hover img{transform:none}
+.ptag{display:inline-block;background:var(--red);color:#fff;font-size:12.5px;font-weight:700;padding:4px 10px;letter-spacing:.02em}
+.promo h2{color:var(--red);margin:10px 0 6px}
+.promo ul{list-style:none;margin:12px 0}
+.promo li{padding:6px 0 6px 26px;border-bottom:1px dashed var(--line);position:relative}
+.promo li::before{content:"✦";position:absolute;left:4px;color:var(--teal)}
+.pprice{margin-top:10px;color:var(--muted)}.pprice b{font-family:var(--fh);font-size:30px;color:var(--red)}
+.pwhen{color:var(--teal);font-weight:600;font-size:14.5px;margin-bottom:16px}
+.pacts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.promo{grid-template-columns:1fr;gap:18px;margin:22px -6px 4px;padding:20px 14px;outline-width:3px}
+  .promo .pposter{max-width:340px;margin:0 auto}}
+.post .hzoom{display:block;width:100%;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:zoom-in}.post .hzoom img{height:auto}.post .hzoom:hover img{transform:none}</style>
 <style>:root{--fh:'Playfair Display',Georgia,serif;--fb:'Be Vietnam Pro',system-ui,sans-serif}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Cơm Nhà Phan Thiết", "url": "https://www.comnhaphanthiet.vn/en/", "menu": "https://www.comnhaphanthiet.vn/en/#menu", "telephone": "+84866461221", "servesCuisine": ["Vietnamese"], "priceRange": "100.000–200.000 VNĐ", "image": ["https://www.comnhaphanthiet.vn/img/khong-gian-1.webp", "https://www.comnhaphanthiet.vn/img/mat-tien.webp", "https://www.comnhaphanthiet.vn/img/lau-tha.webp"], "inLanguage": "en", "address": {"@type": "PostalAddress", "streetAddress": "F45 Tôn Thất Tùng", "addressLocality": "Phường Phú Thủy", "addressRegion": "Lâm Đồng", "postalCode": "77120", "addressCountry": "VN"}, "geo": {"@type": "GeoCoordinates", "latitude": 10.93805, "longitude": 108.12387}, "hasMap": "https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng", "logo": "https://www.comnhaphanthiet.vn/img/icon-512.png", "sameAs": ["https://www.facebook.com/profile.php?id=61578522723072", "https://www.instagram.com/comnhaphanthiet/", "https://www.tiktok.com/@comnhaphanthiet"], "acceptsReservations": "True", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "10:00", "closes": "21:00"}]}</script>
 </head>
@@ -440,6 +458,7 @@ footer{border-top:3px double var(--teal)}
 </div></header>
 
 <main class="wrap">
+  <aside class="promo" data-until="2026-12-25"><button type="button" class="th pposter" data-full="/img/combo-giang-sinh.webp" aria-label="View the Christmas combo poster"><img src="/img/combo-giang-sinh-sm.webp" alt="Christmas combo for couples" width="493" height="520" loading="lazy"></button><div class="ptx"><span class="ptag">🎄 Christmas offer</span><h2>Christmas combo for couples</h2><p>A cosy dinner for two in the quiet, homely space of Cơm Nhà.</p><ul><li>Beef shank &amp; paddy herb salad</li><li>Grill set with house-recipe sauce: pork ribs &amp; seafood</li><li>Herring fish-cake rolls platter</li><li>2 drinks of your choice (beer included)</li></ul><p class="pprice"><b>359,000 VND</b> /combo for 2</p><p class="pwhen">10–25 Dec 2026 · served 4–9 pm</p><div class="pacts"><a class="btn primary" href="tel:+84866461221"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call to book<small>0866 461 221</small></span></a><a class="btn ghost" href="https://zalo.me/0866461221"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg><span>Zalo</span></a><a class="btn link" href="/en/blog/combo-giang-sinh/">Details &amp; share →</a></div></div></aside>
   <div class="info">
     <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><div><p class="cl">Address</p><p>F45 Tôn Thất Tùng, P. Phú Thủy, tỉnh Lâm Đồng</p></div></div>
     <div class="card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 10.4 3.2 1.9-.8 1.3L11 13V7h2z"/></svg><div><p class="cl">Opening hours</p><p>Open daily 10:00–21:00<br><a href="https://www.google.com/maps/search/?api=1&query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng" target="_blank" rel="noopener">View on Google Maps →</a></p></div></div>
