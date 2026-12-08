@@ -60,11 +60,32 @@ dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
     body="""
 <p>Những chiều mát trời, chẳng cần đi đâu xa, chỉ cần ngồi lại bên tách trà nóng, để lòng lắng xuống giữa hương thơm của cỏ cây.</p>
 <p>Một chút ngọt ngào từ những chiếc bánh dân gian, một tà áo dài thướt tha, và ánh hoàng hôn dịu dàng rớt bên hiên... Tất cả như đang phác thảo bức họa về nét đẹp Việt Nam với sự mộc mạc, thanh tao và yên bình.</p>
+<p>Người Việt mình vẫn quen câu “mời nhau chén trà”. Chén trà không cầu kỳ, nhưng là cái cớ để ngồi lại gần nhau hơn: hỏi han vài câu, kể chuyện nhà, chuyện xóm, rồi im lặng một chút mà vẫn thấy ấm lòng. Một buổi trà chiều, vì thế, chưa bao giờ chỉ là chuyện uống trà.</p>
 <div class="pair"><img src="/img/tra-chieu-2.webp" alt="Rót trà nóng từ ấm sứ hoa sen xanh bên bàn trà chiều" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="Cô gái mặc áo dài cầm quạt nan ngồi bên bàn trà" width="600" height="902" loading="lazy"></div>
 <h2>Góc trà giữa không gian nón lá</h2>
 <p>Bộ ảnh được chụp ngay trong không gian của Cơm Nhà Phan Thiết: bức tường nón lá, nền xanh trầm, cành hoa hồng phấn, ấm trà sứ vẽ hoa sen xanh và những đĩa bánh nhỏ trên chiếc bàn gỗ tròn.</p>
+<p>Mỗi chi tiết trong khung hình đều mang một chút ký ức:</p>
+<ul>
+<li><strong>Bức tường nón lá</strong> – chiếc nón quen thuộc của người phụ nữ Việt, che nắng che mưa, nay xếp thành từng vòng tròn như những mặt trăng nhỏ.</li>
+<li><strong>Ấm trà sứ hoa sen xanh</strong> – sắc lam trên nền men trắng gợi nhớ những bộ ấm chén trong tủ kính nhà bà, chỉ mang ra khi có khách quý.</li>
+<li><strong>Tà áo dài đỏ và chiếc quạt nan</strong> – dịu dàng mà nổi bật trên nền tường xanh trầm, như một nét chấm phá trong bức tranh xưa.</li>
+<li><strong>Chiếc bàn gỗ tròn</strong> – nhỏ thôi, vừa đủ cho vài người ngồi sát lại, đặt chén trà, đĩa bánh và câu chuyện ở giữa.</li>
+</ul>
+<p>Không cần bày biện nhiều. Chỉ vài món đồ mộc mạc đặt cạnh nhau là đủ để thấy một góc Việt Nam rất riêng, rất gần.</p>
 <h2>Chậm lại một chút</h2>
 <p>Đó không chỉ là một buổi trà chiều, mà còn là khoảng thời gian để ta chậm lại, lắng nghe chính mình và yêu thêm những điều rất đỗi thân quen.</p>
+<p>Giữa những ngày bận rộn, ta thường ăn vội, uống vội, nói chuyện qua màn hình nhiều hơn nhìn vào mắt nhau. Một buổi chiều ngồi lại, rót chậm một chén trà, nghe tiếng nước chảy vào chén sứ, nhìn nắng đổi màu ngoài hiên… đôi khi chính là điều ta cần để thấy lòng nhẹ đi.</p>
+<h2>Gợi ý cho một bộ ảnh áo dài thật đẹp</h2>
+<p>Nếu bạn đang muốn chụp một bộ ảnh áo dài mang nét hoài cổ, vài gợi ý nhỏ từ chính bộ ảnh này:</p>
+<ul>
+<li><strong>Chọn màu áo nổi trên nền:</strong> nền tường xanh trầm rất hợp với áo dài đỏ, trắng hoặc vàng nhạt.</li>
+<li><strong>Thêm vài đạo cụ quen thuộc:</strong> quạt nan, ấm chén sứ, cành hoa – đơn giản mà có câu chuyện.</li>
+<li><strong>Tận dụng ánh sáng buổi chiều:</strong> nắng xiên nhẹ giúp màu da và màu áo lên mềm mại hơn.</li>
+<li><strong>Bắt khoảnh khắc tự nhiên:</strong> lúc rót trà, lúc cầm chén, lúc nghiêng đầu nhìn hoa thường đẹp hơn tư thế tạo dáng.</li>
+</ul>
+<p>Ngoài góc nón lá, quán còn nhiều góc check-in khác như bạn có thể xem trong phần <a href="/#space">không gian quán</a>. Nếu đi theo nhóm để chụp ảnh, bạn nên gọi trước <a href="tel:0866461221">0866 461 221</a> để hỏi giờ phù hợp.</p>
+<h2>Hẹn nhau một buổi trà chiều ở Cơm Nhà</h2>
+<p>Góc trà trong bộ ảnh này nằm ngay trong quán. Nếu bạn muốn hẹn bạn bè, mẹ, chị em hay người thương cùng ngồi lại cho một buổi trà chiều như thế, hãy gọi <a href="tel:0866461221">0866 461 221</a> hoặc nhắn Zalo để quán tư vấn và giữ chỗ. Một buổi chiều chậm rãi, vài chén trà, vài câu chuyện – vậy là đủ.</p>
 <p>Bạn sẽ chọn ai để cùng thưởng một buổi trà chiều bình yên như thế?</p>
 <p><em>Cơm Nhà Phan Thiết – ăn là nhớ, nhớ là thương.</em></p>
 """),
@@ -76,11 +97,32 @@ dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
     body="""
 <p>On cool afternoons there is no need to go far – just sit down with a cup of hot tea and let your mind settle among the scent of leaves and flowers.</p>
 <p>A little sweetness from traditional Vietnamese cakes, a flowing áo dài, and soft sunset light falling across the porch… Together they sketch a picture of Vietnamese beauty: simple, graceful and peaceful.</p>
+<p>In Vietnam, people often say “come and have a cup of tea”. The tea itself is nothing fancy – it is simply a reason to sit closer together: to ask after each other, share family news, and enjoy a comfortable silence. So an afternoon tea has never really been just about the tea.</p>
 <div class="pair"><img src="/img/tra-chieu-2.webp" alt="Hot tea poured from a blue-lotus porcelain teapot at the tea table" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="Woman in áo dài holding a woven fan beside the tea table" width="600" height="902" loading="lazy"></div>
 <h2>A tea corner among conical hats</h2>
 <p>These photos were taken right inside Cơm Nhà Phan Thiết: a wall of conical hats (nón lá), deep green walls, pink blossom branches, a porcelain teapot painted with blue lotus, and small plates of cakes on a round wooden table.</p>
+<p>Every detail in the frame carries a small memory:</p>
+<ul>
+<li><strong>The wall of conical hats</strong> – the familiar hat of Vietnamese women, shading them from sun and rain, here arranged in circles like little moons.</li>
+<li><strong>The blue-lotus porcelain teapot</strong> – blue on white glaze, like the tea sets in grandma’s glass cabinet, brought out only for special guests.</li>
+<li><strong>The red áo dài and the woven fan</strong> – soft yet striking against the deep green wall, like a brushstroke in an old painting.</li>
+<li><strong>The round wooden table</strong> – just big enough for a few people to sit close, with tea, cakes and conversation in the middle.</li>
+</ul>
+<p>Nothing elaborate is needed. A few simple things placed side by side are enough to create a corner of Vietnam that feels personal and close.</p>
 <h2>Slow down for a moment</h2>
 <p>It is not just an afternoon tea, but a moment to slow down, listen to yourself and love the familiar things a little more.</p>
+<p>On busy days we eat in a hurry, drink in a hurry and talk through screens more than face to face. An afternoon spent pouring a slow cup of tea, hearing it trickle into the porcelain and watching the light change outside… is sometimes exactly what we need to feel lighter.</p>
+<h2>Tips for a beautiful áo dài photo shoot</h2>
+<p>If you are planning a vintage-style áo dài photo shoot, here are a few ideas taken from this set:</p>
+<ul>
+<li><strong>Pick a colour that stands out:</strong> a deep green wall goes beautifully with a red, white or pale yellow áo dài.</li>
+<li><strong>Add a few familiar props:</strong> a woven fan, porcelain cups, a flower branch – simple, but they tell a story.</li>
+<li><strong>Use the afternoon light:</strong> soft, slanting sunlight makes skin tones and fabric look gentler.</li>
+<li><strong>Catch natural moments:</strong> pouring tea, holding a cup or turning to look at the flowers often looks better than a posed shot.</li>
+</ul>
+<p>Besides the conical-hat corner, there are other photo spots you can see in the <a href="/en/#space">restaurant space</a> section. If you are coming as a group for photos, please call <a href="tel:0866461221">0866 461 221</a> first to ask about a good time.</p>
+<h2>Meet for an afternoon tea at Cơm Nhà</h2>
+<p>The tea corner in these photos is right inside the restaurant. If you would like to gather friends, your mother, sisters or someone special for an afternoon tea like this, call <a href="tel:0866461221">0866 461 221</a> or message us on Zalo and we will help you with the details and save you a spot. A slow afternoon, a few cups of tea, a few stories – that is enough.</p>
 <p>Who would you choose to share a peaceful afternoon tea like this with?</p>
 <p><em>Cơm Nhà Phan Thiết – a taste to remember, a memory to cherish.</em></p>
 """),
@@ -92,11 +134,32 @@ dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
     body="""
 <p>在凉爽的午后，不必远行，只要坐下来捧一杯热茶，让心在草木的清香中慢慢沉静。</p>
 <p>一点来自越南传统糕点的甜，一袭飘逸的奥黛，还有洒落在廊前的温柔夕阳……这一切仿佛在描绘一幅越南之美的画卷：质朴、清雅、宁静。</p>
+<p>越南人常说“来喝杯茶吧”。茶本身并不讲究，却是让人坐得更近的理由：互相问候几句，聊聊家常，偶尔安静片刻，心里依然温暖。所以，一场下午茶从来不只是喝茶而已。</p>
 <div class="pair"><img src="/img/tra-chieu-2.webp" alt="从青花莲纹瓷壶中倒出热茶" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="身穿奥黛、手持编织扇的女子坐在茶桌旁" width="600" height="902" loading="lazy"></div>
 <h2>斗笠墙下的茶角</h2>
 <p>这组照片就拍摄于 Cơm Nhà Phan Thiết 店内：满墙的越南斗笠（nón lá）、深绿色的墙面、粉色花枝、绘有青色莲花的瓷茶壶，以及圆木桌上的几碟小点心。</p>
+<p>画面里的每一个细节，都藏着一点回忆：</p>
+<ul>
+<li><strong>斗笠墙</strong>——越南女性熟悉的斗笠，遮阳挡雨，如今排成一圈圈，像一个个小月亮。</li>
+<li><strong>青花莲纹瓷茶壶</strong>——白釉上的青色，让人想起外婆玻璃柜里的茶具，只有贵客来时才拿出来。</li>
+<li><strong>红色奥黛与编织扇</strong>——在深绿墙面前温柔而醒目，像老画里的一抹点睛之笔。</li>
+<li><strong>圆木桌</strong>——不大，刚好让几个人靠近坐下，中间放着茶、点心和说不完的话。</li>
+</ul>
+<p>不需要太多布置，几件朴素的小物摆在一起，就足以成为一个亲切而独特的越南角落。</p>
 <h2>让自己慢下来</h2>
 <p>这不只是一场下午茶，更是让我们慢下来、倾听自己、更加珍惜那些熟悉事物的时光。</p>
+<p>忙碌的日子里，我们常常匆匆吃饭、匆匆喝水，隔着屏幕说话多过面对面。一个午后坐下来，慢慢倒一杯茶，听茶水落入瓷杯的声音，看廊外的光线渐渐变色……有时这正是让心变轻的那一刻。</p>
+<h2>拍出美美奥黛照的小建议</h2>
+<p>如果你想拍一组复古风的奥黛照片，可以参考这组照片的几个小心得：</p>
+<ul>
+<li><strong>选与背景有对比的颜色：</strong>深绿色墙面很适合红色、白色或淡黄色的奥黛。</li>
+<li><strong>加几件熟悉的道具：</strong>编织扇、瓷杯、花枝——简单却有故事感。</li>
+<li><strong>利用午后光线：</strong>斜斜的柔光让肤色和衣料更显柔和。</li>
+<li><strong>捕捉自然瞬间：</strong>倒茶、端杯、侧头看花的瞬间，往往比摆姿势更好看。</li>
+</ul>
+<p>除了斗笠墙，店里还有其他拍照角落，可在<a href="/zh/#space">店内环境</a>中查看。如果多人结伴来拍照，建议先致电 <a href="tel:0866461221">0866 461 221</a> 询问合适的时间。</p>
+<h2>约在 Cơm Nhà 喝一场下午茶</h2>
+<p>照片中的茶角就在店里。如果你想约上朋友、妈妈、姐妹或心上人，一起享受这样的下午茶，欢迎致电 <a href="tel:0866461221">0866 461 221</a> 或通过 Zalo 联系我们，我们会为你介绍详情并预留座位。一个慢悠悠的午后，几杯茶，几段故事——这就足够了。</p>
 <p>你会选择和谁一起，享受这样一个宁静的下午茶呢？</p>
 <p><em>Cơm Nhà Phan Thiết——吃过难忘，忆起是情。</em></p>
 """),
@@ -108,11 +171,32 @@ dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
     body="""
 <p>В прохладный вечер не нужно никуда ехать – достаточно присесть с чашкой горячего чая и позволить мыслям успокоиться среди аромата трав и цветов.</p>
 <p>Немного сладости от традиционных вьетнамских десертов, струящееся аозай и мягкий закатный свет на веранде… Всё это словно рисует картину вьетнамской красоты – простой, изящной и умиротворённой.</p>
+<p>Во Вьетнаме часто говорят: «Заходи, выпьем чаю». Сам чай не важен – это просто повод сесть поближе: расспросить друг друга, поделиться семейными новостями и помолчать вместе так, что всё равно тепло. Поэтому чаепитие никогда не было только про чай.</p>
 <div class="pair"><img src="/img/tra-chieu-2.webp" alt="Горячий чай из фарфорового чайника с синим лотосом" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="Девушка в аозай с плетёным веером у чайного столика" width="600" height="902" loading="lazy"></div>
 <h2>Чайный уголок среди конических шляп</h2>
 <p>Эти фотографии сделаны прямо в Cơm Nhà Phan Thiết: стена из вьетнамских конических шляп (нон-ла), глубокие зелёные стены, ветви розовых цветов, фарфоровый чайник с синим лотосом и маленькие тарелочки со сладостями на круглом деревянном столике.</p>
+<p>Каждая деталь в кадре хранит маленькое воспоминание:</p>
+<ul>
+<li><strong>Стена из конических шляп</strong> – привычная шляпа вьетнамских женщин, защищающая от солнца и дождя, здесь выложена кругами, как маленькие луны.</li>
+<li><strong>Фарфоровый чайник с синим лотосом</strong> – синий узор на белой глазури, как чайный сервиз в бабушкином серванте, который доставали только для дорогих гостей.</li>
+<li><strong>Красное аозай и плетёный веер</strong> – нежно и ярко на фоне тёмно-зелёной стены, словно мазок кисти на старинной картине.</li>
+<li><strong>Круглый деревянный столик</strong> – небольшой, ровно для нескольких человек, с чаем, сладостями и разговором посередине.</li>
+</ul>
+<p>Не нужно ничего сложного. Несколько простых вещей рядом – и вот уже уголок Вьетнама, очень личный и близкий.</p>
 <h2>Остановиться на мгновение</h2>
 <p>Это не просто чаепитие, а время, чтобы замедлиться, прислушаться к себе и чуть сильнее полюбить то, что давно знакомо.</p>
+<p>В суете мы едим и пьём на бегу и чаще говорим через экран, чем глядя друг другу в глаза. Вечер, когда можно неспешно налить чашку чая, услышать, как он льётся в фарфор, и смотреть, как меняется свет за окном… иногда именно это помогает почувствовать лёгкость.</p>
+<h2>Советы для красивой фотосессии в аозай</h2>
+<p>Если вы планируете фотосессию в аозай в винтажном стиле, вот несколько идей из этой серии:</p>
+<ul>
+<li><strong>Выберите цвет, контрастный фону:</strong> тёмно-зелёная стена прекрасно сочетается с красным, белым или светло-жёлтым аозай.</li>
+<li><strong>Добавьте знакомые детали:</strong> плетёный веер, фарфоровые чашки, ветку цветов – просто, но с историей.</li>
+<li><strong>Используйте вечерний свет:</strong> мягкий косой свет делает цвет кожи и ткани нежнее.</li>
+<li><strong>Ловите естественные моменты:</strong> когда наливают чай, держат чашку или смотрят на цветы – это часто лучше постановочной позы.</li>
+</ul>
+<p>Кроме стены из шляп, есть и другие фотозоны – их можно посмотреть в разделе <a href="/ru/#space">интерьер ресторана</a>. Если вы придёте группой на фотосессию, лучше заранее позвонить по номеру <a href="tel:0866461221">0866 461 221</a> и уточнить удобное время.</p>
+<h2>Встретимся за чаепитием в Cơm Nhà</h2>
+<p>Чайный уголок с этих фотографий находится прямо в ресторане. Если хотите собраться с друзьями, мамой, сёстрами или любимым человеком на такое чаепитие, позвоните по номеру <a href="tel:0866461221">0866 461 221</a> или напишите в Zalo – мы расскажем подробности и забронируем место. Неспешный вечер, несколько чашек чая, несколько историй – этого достаточно.</p>
 <p>С кем бы вы разделили такое спокойное чаепитие?</p>
 <p><em>Cơm Nhà Phan Thiết – попробуешь – запомнишь, запомнишь – полюбишь.</em></p>
 """),
@@ -124,11 +208,32 @@ dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
     body="""
 <p>涼しい午後は、遠くへ出かけなくても大丈夫。温かいお茶を前に腰を下ろし、草花の香りの中で心を静かに落ち着かせてみてください。</p>
 <p>ベトナムの素朴なお菓子のやさしい甘さ、なびくアオザイ、軒先にこぼれる夕陽……そのすべてが、素朴で上品で穏やかなベトナムの美しさを描き出しているようです。</p>
+<p>ベトナムでは「お茶でもどうぞ」とよく言います。お茶そのものは特別なものではなく、近くに座るためのきっかけです。近況をたずね合い、家族の話をし、ときには黙っていても心は温かい。だからこそ、午後のお茶は単にお茶を飲むだけの時間ではないのです。</p>
 <div class="pair"><img src="/img/tra-chieu-2.webp" alt="青い蓮の絵柄の磁器ポットから温かいお茶を注ぐ" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="アオザイ姿で編み団扇を持ち、お茶の席に座る女性" width="600" height="902" loading="lazy"></div>
 <h2>ノンラーに囲まれたお茶の席</h2>
 <p>写真はすべてCơm Nhà Phan Thiếtの店内で撮影しました。ノンラー（すげ笠）を飾った壁、深い緑の壁、ピンクの花枝、青い蓮が描かれた磁器のティーポット、そして丸い木のテーブルに並ぶ小皿のお菓子。</p>
+<p>写真の中の一つひとつに、小さな思い出が宿っています。</p>
+<ul>
+<li><strong>ノンラーの壁</strong> ― 日差しや雨からベトナムの女性を守ってきたおなじみの笠が、小さな月のように丸く並んでいます。</li>
+<li><strong>青い蓮の磁器ティーポット</strong> ― 白い釉薬に映える藍色は、大切なお客様のときだけ出す祖母の茶器を思い出させます。</li>
+<li><strong>赤いアオザイと編み団扇</strong> ― 深い緑の壁にやさしく、そして鮮やかに映え、古い絵画のひと筆のよう。</li>
+<li><strong>丸い木のテーブル</strong> ― 数人が寄り添って座れるほどの小さな卓に、お茶とお菓子と会話が並びます。</li>
+</ul>
+<p>凝った飾りは要りません。素朴なものをいくつか並べるだけで、身近で特別なベトナムの一角が生まれます。</p>
 <h2>少しだけ、ゆっくりと</h2>
 <p>それは単なるアフタヌーンティーではなく、ゆっくりと立ち止まり、自分の心に耳を傾け、身近なものをもっと好きになるための時間です。</p>
+<p>忙しい毎日、私たちは急いで食べ、急いで飲み、顔を合わせるより画面越しに話すことが多くなりました。午後にゆっくりお茶を注ぎ、磁器に落ちる音を聞き、軒先の光が移ろうのを眺める……それこそが、心を軽くしてくれる時間なのかもしれません。</p>
+<h2>素敵なアオザイ写真を撮るヒント</h2>
+<p>レトロな雰囲気のアオザイ撮影を考えているなら、今回の写真からいくつかヒントを：</p>
+<ul>
+<li><strong>背景に映える色を選ぶ：</strong>深い緑の壁には赤・白・淡い黄色のアオザイがよく合います。</li>
+<li><strong>身近な小物を添える：</strong>編み団扇、磁器の茶器、花の枝 ― シンプルでも物語が生まれます。</li>
+<li><strong>午後の光を活かす：</strong>斜めから差すやわらかな光で、肌も布もやさしい色に。</li>
+<li><strong>自然な瞬間をとらえる：</strong>お茶を注ぐ、茶碗を持つ、花に目を向ける瞬間は、ポーズより美しいことが多いです。</li>
+</ul>
+<p>ノンラーの壁のほかにも撮影スポットがあり、<a href="/ja/#space">店内の様子</a>でご覧いただけます。グループで撮影に来られる場合は、事前に <a href="tel:0866461221">0866 461 221</a> へお電話で都合のよい時間をご確認ください。</p>
+<h2>Cơm Nhàでアフタヌーンティーを</h2>
+<p>写真のお茶の席は店内にあります。友人やお母さん、姉妹、大切な人とこんなアフタヌーンティーを楽しみたい方は、<a href="tel:0866461221">0866 461 221</a> へお電話いただくかZaloでご連絡ください。詳細のご案内とお席のご用意をいたします。ゆったりとした午後、数杯のお茶、いくつかのおしゃべり ― それで十分です。</p>
 <p>こんな穏やかなお茶の時間を、あなたは誰と過ごしたいですか？</p>
 <p><em>Cơm Nhà Phan Thiết ― 食べれば忘れられない、思い出せば愛しくなる。</em></p>
 """),
@@ -140,11 +245,32 @@ dict(slug="tra-chieu-ao-dai", date="2026-12-03", img="tra-chieu", T={
     body="""
 <p>선선한 오후에는 멀리 갈 필요가 없습니다. 따뜻한 차 한 잔 앞에 앉아 풀과 꽃의 향기 속에서 마음을 가라앉혀 보세요.</p>
 <p>베트남 전통 과자의 은은한 단맛, 하늘거리는 아오자이, 처마 끝에 내려앉는 부드러운 노을… 이 모든 것이 소박하고 우아하며 평화로운 베트남의 아름다움을 그려 내는 듯합니다.</p>
+<p>베트남 사람들은 “차 한잔하고 가요”라는 말을 자주 합니다. 차 자체는 특별하지 않지만, 더 가까이 앉게 만드는 핑계가 됩니다. 안부를 묻고, 집안 이야기를 나누고, 잠시 말이 없어도 마음은 따뜻하지요. 그래서 오후의 차 한 잔은 결코 차만 마시는 시간이 아닙니다.</p>
 <div class="pair"><img src="/img/tra-chieu-2.webp" alt="푸른 연꽃 무늬 도자기 주전자로 따뜻한 차를 따르는 모습" width="600" height="902" loading="lazy"><img src="/img/tra-chieu-3.webp" alt="아오자이를 입고 엮은 부채를 든 채 찻상 옆에 앉은 여성" width="600" height="902" loading="lazy"></div>
 <h2>논라 벽 아래의 찻자리</h2>
 <p>이 사진들은 Cơm Nhà Phan Thiết 안에서 촬영했습니다. 베트남 삿갓 논라(nón lá)로 꾸민 벽, 짙은 초록빛 벽, 분홍 꽃가지, 푸른 연꽃이 그려진 도자기 찻주전자, 그리고 둥근 나무 테이블 위의 작은 과자 접시들.</p>
+<p>사진 속 작은 것 하나하나에 추억이 담겨 있습니다.</p>
+<ul>
+<li><strong>논라 벽</strong> – 햇볕과 비를 가려 주던 베트남 여성들의 익숙한 삿갓이 작은 달처럼 동그랗게 늘어서 있습니다.</li>
+<li><strong>푸른 연꽃 도자기 찻주전자</strong> – 하얀 유약 위의 쪽빛은 귀한 손님이 올 때만 꺼내던 할머니의 찻잔 세트를 떠올리게 합니다.</li>
+<li><strong>빨간 아오자이와 엮은 부채</strong> – 짙은 초록 벽 앞에서 부드럽고도 선명하게, 옛 그림 속 한 획처럼.</li>
+<li><strong>둥근 나무 테이블</strong> – 몇 사람이 가까이 앉기에 딱 좋은 크기, 가운데에는 차와 과자, 그리고 이야기.</li>
+</ul>
+<p>화려한 장식은 필요 없습니다. 소박한 물건 몇 가지만 나란히 두어도 가깝고 특별한 베트남의 한 귀퉁이가 됩니다.</p>
 <h2>잠시 천천히</h2>
 <p>그것은 단순한 애프터눈 티가 아니라, 잠시 속도를 늦추고 내 마음에 귀 기울이며 익숙한 것들을 조금 더 사랑하게 되는 시간입니다.</p>
+<p>바쁜 날들 속에서 우리는 급히 먹고 급히 마시며, 눈을 마주하기보다 화면 너머로 더 많이 이야기합니다. 오후에 천천히 차를 따르고, 도자기 잔에 떨어지는 소리를 듣고, 처마 밖 빛이 바뀌는 것을 바라보는 시간… 때로는 그것이 마음을 가볍게 해 주는 전부입니다.</p>
+<h2>예쁜 아오자이 사진을 위한 팁</h2>
+<p>레트로 감성의 아오자이 촬영을 계획하고 있다면, 이번 사진에서 얻은 몇 가지 팁을 참고하세요.</p>
+<ul>
+<li><strong>배경과 대비되는 색 고르기:</strong> 짙은 초록 벽에는 빨강, 하양, 연노랑 아오자이가 잘 어울립니다.</li>
+<li><strong>익숙한 소품 더하기:</strong> 엮은 부채, 도자기 찻잔, 꽃가지 – 단순하지만 이야기가 생깁니다.</li>
+<li><strong>오후의 빛 활용하기:</strong> 비스듬히 들어오는 부드러운 빛이 피부와 옷감을 더 은은하게 보여 줍니다.</li>
+<li><strong>자연스러운 순간 담기:</strong> 차를 따르거나 잔을 들거나 꽃을 바라보는 순간이 정해진 포즈보다 예쁠 때가 많습니다.</li>
+</ul>
+<p>논라 벽 외에도 다른 포토존이 있으니 <a href="/ko/#space">매장 분위기</a>에서 확인해 보세요. 여러 명이 함께 촬영하러 오신다면 미리 <a href="tel:0866461221">0866 461 221</a>로 전화해 적당한 시간을 문의해 주세요.</p>
+<h2>Cơm Nhà에서 오후의 차 한잔 약속을</h2>
+<p>사진 속 찻자리는 매장 안에 있습니다. 친구, 어머니, 자매, 소중한 사람과 이런 애프터눈 티를 즐기고 싶다면 <a href="tel:0866461221">0866 461 221</a>로 전화하거나 Zalo로 메시지를 보내 주세요. 자세한 안내와 자리 예약을 도와드립니다. 느긋한 오후, 차 몇 잔, 이야기 몇 개 – 그것으로 충분합니다.</p>
 <p>이렇게 평온한 오후의 차를 누구와 함께하고 싶으신가요?</p>
 <p><em>Cơm Nhà Phan Thiết – 한 번 맛보면 잊지 못하고, 떠올리면 그리워집니다.</em></p>
 """),

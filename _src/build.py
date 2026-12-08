@@ -808,7 +808,7 @@ def render(lang):
     {"".join(blocks)}
   </section>
 
-  <section class="space">
+  <section class="space" id="space">
     <h2>{e(t["space_h"])}</h2>
     <p class="sub">{e(t["space_sub"])}</p>
     {kg_gallery(lang)}
