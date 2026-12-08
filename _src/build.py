@@ -12,7 +12,7 @@ SITE = "https://www.comnhaphanthiet.vn"
 
 # Hiệu ứng Giáng sinh trên logo: True = bật, False = tắt (nhớ tắt sau Tết Dương lịch)
 XMAS = True
-from blog import PREVIEW as BLOG_PREVIEW, BUI, blog_path  # bật/tắt trong _src/blog.py
+from blog import PREVIEW as BLOG_PREVIEW, BUI, blog_path, combo_path, CUI  # bật/tắt trong _src/blog.py
 XMAS_CLS = " xmas" if XMAS else ""
 XMAS_LIGHTS = '<div class="xlights" aria-hidden="true"><i></i><i></i></div>' if XMAS else ""
 LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.webp" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
@@ -880,7 +880,7 @@ def render(lang):
   <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
   <p class="ftag">{e(t["tagline"])}</p>
   <p>{e(ADDRESS)} · <a href="tel:{TEL}">{TEL_TXT}</a></p>
-  <p>{'' if BLOG_PREVIEW else f'<a href="{blog_path(lang)}">{e(BUI[lang]["footer_link"])}</a> · '}<a href="{privacy_path(lang)}">{e(t["privacy"])}</a></p>
+  <p>{'' if BLOG_PREVIEW else f'<a href="{blog_path(lang)}">{e(BUI[lang]["footer_link"])}</a> · '}<a href="{combo_path(lang)}">{e(CUI[lang]["crumb"])}</a> · <a href="{privacy_path(lang)}">{e(t["privacy"])}</a></p>
 </div></footer>
 
 <button type="button" class="totop" aria-label="{TOTOP[lang]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l-7 7 1.4 1.4L11 8.8V20h2V8.8l4.6 4.6L19 12z"/></svg></button>

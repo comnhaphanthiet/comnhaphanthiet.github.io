@@ -1117,7 +1117,7 @@ def _page(g, lang, *, title, desc, canonical, path_fn, og_type, img, ld, main, e
   <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
   <p class="ftag">{e(t["tagline"])}</p>
   <p>{e(g["ADDRESS"])} · <a href="tel:{g["TEL"]}">{g["TEL_TXT"]}</a></p>
-  <p><a href="{home}">{e(u["home"])}</a> · <a href="{home}#menu">{e(u["menu"])}</a> · <a href="{blog_path(lang)}">{e(u["blog"])}</a></p>
+  <p><a href="{home}">{e(u["home"])}</a> · <a href="{home}#menu">{e(u["menu"])}</a> · <a href="{blog_path(lang)}">{e(u["blog"])}</a> · <a href="{combo_path(lang)}">{e(CUI[lang]["crumb"])}</a></p>
 </div></footer>
 <nav class="bar">
   <a class="b-call" href="tel:{g["TEL"]}">{g["ICON"]["phone"]}<span>{e(t["bar"][0])}</span></a>
@@ -1210,7 +1210,7 @@ def build_blog(g):
                     f'<img src="/img/{p["img"]}.webp" alt="{e(T["alt"])}" width="900" height="680"></button></figure>')
             main = (f'<main class="wrap policy post"><nav class="crumbs"><a href="{home}">{e(u["home"])}</a> › '
                     f'<a href="{combo_path(lang)}">{e(cu["crumb"])}</a></nav>'
-                    f'<article><h1>{e(T["h1"])}</h1>{hero}'
+                    f'<article><h1>{e(T["h1"])}</h1><p class="upd">Cơm Nhà Phan Thiết · {_date(lang, p["date"])}</p>{hero}'
                     f'{_fill(g, lang, T["body"])}{share_bar(e, lang, url, T["title"])}</article>{cta}</main>')
             _write(ROOT, combo_path(lang, p["slug"]), _page(
                 g, lang, title=T["title"] + (" | Cơm Nhà Phan Thiết" if len(T["title"]) <= 45 else ""), desc=T["desc"], canonical=url,
