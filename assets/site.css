@@ -392,3 +392,4 @@ footer{border-top:3px double var(--teal)}
   .promo .pposter{max-width:340px;margin:0 auto}}
 .post .hzoom{display:block;width:100%;height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;cursor:zoom-in}.post .hzoom img{height:auto}.post .hzoom:hover img{transform:none}
 dialog.lb p:empty{display:none}
+.post .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}.post .trio .hzoom img{aspect-ratio:1;object-fit:cover;border:5px solid #fff;box-shadow:var(--shadow)}

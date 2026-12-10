@@ -906,6 +906,110 @@ CUI = {
 }
 
 COMBOS = [
+dict(slug="tat-nien-than-tinh", date="2026-12-10", img="tat-nien-cover", full="tat-nien", T={
+"vi": dict(
+    title='Tất niên thân tình – tiệc công ty tại Cơm Nhà Phan Thiết',
+    h1='Tất niên thân tình – tiệc công ty, vị tình thân',
+    desc='Tiệc tất niên công ty tại Cơm Nhà Phan Thiết: không gian ấm cúng, thực đơn tiệc 5 món từ 200.000đ/khách, áp dụng từ 10 khách, tặng set up bàn tiệc.',
+    alt='Poster Tất niên thân tình Cơm Nhà Phan Thiết: thực đơn tiệc 5 món từ 200.000đ/khách, áp dụng từ 10 khách',
+    body="""
+<p>Sau một năm cùng nhau nỗ lực, điều đáng quý không chỉ là những thành quả đạt được, mà còn là những người đồng nghiệp đã luôn sát cánh bên nhau.</p>
+<p>Khác với những buổi tiệc tất niên tại các sảnh tiệc náo nhiệt, Cơm Nhà Phan Thiết mang đến một không gian ấm cúng, mộc mạc với sắc xanh dịu mắt, ánh đèn vàng và những món ăn đậm đà hương vị “nhà”.</p>
+<p>Ở đây, khoảng cách giữa sếp và nhân viên, giữa các phòng ban dường như được thu hẹp. Mọi người cùng quây quần bên bàn tiệc, sẻ chia câu chuyện, trao nhau tiếng cười và vun đắp tinh thần đồng đội.</p>
+<div class="trio"><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-2.webp" aria-label="Bàn tiệc tất niên được set up trang trí"><img src="/img/tat-nien-2-sm.webp" alt="Bàn tiệc tất niên được set up trang trí" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-3.webp" aria-label="Bàn tiệc dài trong không gian xanh, ánh đèn vàng"><img src="/img/tat-nien-3-sm.webp" alt="Bàn tiệc dài trong không gian xanh, ánh đèn vàng" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-4.webp" aria-label="Bàn tiệc với lẩu và các món ăn"><img src="/img/tat-nien-4-sm.webp" alt="Bàn tiệc với lẩu và các món ăn" width="480" height="480" loading="lazy"></button></div>
+<p>Hãy để bữa tiệc cuối năm không chỉ là dịp tổng kết, mà còn là khoảnh khắc để đồng nghiệp thêm hiểu nhau, tập thể thêm gắn kết.</p>
+<h2>Ưu đãi tiệc tất niên</h2>
+<ul><li>✨ Thực đơn tiệc 5 món từ <strong>200.000đ/khách</strong>, áp dụng từ 10 khách</li><li>🎁 Tặng set up bàn tiệc</li></ul>
+<h2>Đặt tiệc</h2>
+<p>Gọi hotline <a href="tel:0866461221">0866 461 221</a> hoặc nhắn Zalo để được tư vấn thực đơn và giữ bàn cho công ty bạn.</p>
+""",
+),
+"en": dict(
+    title='Year-end company party at Cơm Nhà Phan Thiết',
+    h1='A warm year-end party – company dinner, family flavours',
+    desc='Year-end company parties at Cơm Nhà Phan Thiết: a cosy space, 5-course party menu from 200,000 VND per guest for groups of 10+, free table set-up.',
+    alt='Cơm Nhà Phan Thiết year-end party poster: 5-course menu from 200,000 VND per guest, groups of 10 or more',
+    body="""
+<p>After a year of working hard together, what matters is not only what you achieved, but the colleagues who stood by each other all the way.</p>
+<p>Unlike year-end parties in noisy banquet halls, Cơm Nhà Phan Thiết offers a cosy, rustic space with soft green walls, warm yellow lights and dishes full of home-cooked flavour.</p>
+<p>Here the distance between bosses and staff, and between departments, seems to shrink. Everyone gathers around the table, sharing stories and laughter and building team spirit.</p>
+<div class="trio"><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-2.webp" aria-label="Decorated year-end party table set-up"><img src="/img/tat-nien-2-sm.webp" alt="Decorated year-end party table set-up" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-3.webp" aria-label="Long party table in the green room under warm lights"><img src="/img/tat-nien-3-sm.webp" alt="Long party table in the green room under warm lights" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-4.webp" aria-label="Party table with hotpot and dishes"><img src="/img/tat-nien-4-sm.webp" alt="Party table with hotpot and dishes" width="480" height="480" loading="lazy"></button></div>
+<p>Let your year-end dinner be more than a wrap-up – make it a moment for colleagues to understand each other better and for the team to grow closer.</p>
+<h2>Year-end party offer</h2>
+<ul><li>✨ 5-course party menu from <strong>200,000 VND per guest</strong>, for groups of 10 or more</li><li>🎁 Free party table set-up</li></ul>
+<h2>Book your party</h2>
+<p>Call our hotline <a href="tel:0866461221">0866 461 221</a> or message us on Zalo for menu advice and to reserve tables for your company.</p>
+""",
+),
+"zh": dict(
+    title='Cơm Nhà Phan Thiết 公司年终聚餐',
+    h1='温情年终宴——公司聚餐，家的味道',
+    desc='在 Cơm Nhà Phan Thiết 办公司年终聚餐：温馨的空间，5 道菜宴席菜单每位 200,000 越南盾起，10 人起订，免费布置宴席餐桌。',
+    alt='Cơm Nhà Phan Thiết 年终宴海报：5 道菜宴席菜单每位 200,000 越南盾起，10 人起订',
+    body="""
+<p>一起努力了一整年，值得珍惜的不只是取得的成果，还有一路并肩同行的同事们。</p>
+<p>不同于热闹喧嚣的宴会厅，Cơm Nhà Phan Thiết 提供一个温馨、质朴的空间：柔和的绿色墙面、暖黄的灯光，以及充满“家”的味道的菜肴。</p>
+<p>在这里，上司与员工之间、各部门之间的距离仿佛被拉近了。大家围坐在宴席旁，分享故事、交换笑声，凝聚团队精神。</p>
+<div class="trio"><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-2.webp" aria-label="布置好的年终宴餐桌"><img src="/img/tat-nien-2-sm.webp" alt="布置好的年终宴餐桌" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-3.webp" aria-label="绿色空间与暖黄灯光下的长桌宴席"><img src="/img/tat-nien-3-sm.webp" alt="绿色空间与暖黄灯光下的长桌宴席" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-4.webp" aria-label="摆满火锅和菜肴的宴席餐桌"><img src="/img/tat-nien-4-sm.webp" alt="摆满火锅和菜肴的宴席餐桌" width="480" height="480" loading="lazy"></button></div>
+<p>让年终聚餐不只是一次总结，更是让同事们彼此更了解、团队更团结的时刻。</p>
+<h2>年终宴优惠</h2>
+<ul><li>✨ 5 道菜宴席菜单，每位 <strong>200,000 越南盾</strong>起，10 人起订</li><li>🎁 免费布置宴席餐桌</li></ul>
+<h2>预订宴席</h2>
+<p>请致电热线 <a href="tel:0866461221">0866 461 221</a> 或通过 Zalo 联系我们，我们会为您推荐菜单并为贵公司预留座位。</p>
+""",
+),
+"ru": dict(
+    title='Новогодний корпоратив в Cơm Nhà Phan Thiết',
+    h1='Тёплый корпоратив в конце года – по-домашнему',
+    desc='Корпоратив в конце года в Cơm Nhà Phan Thiết: уютный зал, банкетное меню из 5 блюд от 200 000 VND с гостя для групп от 10 человек, сервировка стола в подарок.',
+    alt='Постер корпоратива Cơm Nhà Phan Thiết: меню из 5 блюд от 200 000 VND с гостя, от 10 гостей',
+    body="""
+<p>После года совместной работы ценны не только достигнутые результаты, но и коллеги, которые всё это время были рядом.</p>
+<p>В отличие от шумных банкетных залов, Cơm Nhà Phan Thiết предлагает уютное, простое пространство: спокойные зелёные стены, тёплый жёлтый свет и блюда с настоящим домашним вкусом.</p>
+<p>Здесь расстояние между руководителями и сотрудниками, между отделами словно сокращается. Все собираются за одним столом, делятся историями и смехом и укрепляют командный дух.</p>
+<div class="trio"><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-2.webp" aria-label="Оформленный стол для корпоратива"><img src="/img/tat-nien-2-sm.webp" alt="Оформленный стол для корпоратива" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-3.webp" aria-label="Длинный банкетный стол в зелёном зале при тёплом свете"><img src="/img/tat-nien-3-sm.webp" alt="Длинный банкетный стол в зелёном зале при тёплом свете" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-4.webp" aria-label="Стол с хого и блюдами"><img src="/img/tat-nien-4-sm.webp" alt="Стол с хого и блюдами" width="480" height="480" loading="lazy"></button></div>
+<p>Пусть ужин в конце года будет не просто подведением итогов, а моментом, когда коллеги лучше узнают друг друга, а команда становится сплочённее.</p>
+<h2>Предложение на корпоратив</h2>
+<ul><li>✨ Банкетное меню из 5 блюд от <strong>200 000 VND с гостя</strong>, для групп от 10 человек</li><li>🎁 Сервировка и оформление стола в подарок</li></ul>
+<h2>Забронировать</h2>
+<p>Позвоните по номеру <a href="tel:0866461221">0866 461 221</a> или напишите в Zalo – мы поможем с меню и забронируем столы для вашей компании.</p>
+""",
+),
+"ja": dict(
+    title='Cơm Nhà Phan Thiếtで会社の忘年会',
+    h1='心温まる忘年会 ― 会社の宴、家庭の味',
+    desc='Cơm Nhà Phan Thiếtで会社の忘年会：温かな空間、5品の宴会メニューはお一人様200,000ドンから、10名様以上、テーブルセッティング無料。',
+    alt='Cơm Nhà Phan Thiết 忘年会ポスター：5品の宴会メニューはお一人様200,000ドンから、10名様以上',
+    body="""
+<p>一年間ともに頑張ってきた中で、大切なのは成果だけでなく、いつもそばで支え合ってきた仲間たちです。</p>
+<p>にぎやかな宴会場での忘年会とは違い、Cơm Nhà Phan Thiếtでは、やさしい緑の壁、温かな黄色の灯り、そして「家」の味がしっかり感じられる料理とともに、温かく素朴なひとときをお届けします。</p>
+<p>ここでは、上司と部下、部署と部署の距離がぐっと縮まります。みんなでテーブルを囲み、話をして笑い合い、チームの絆を深めましょう。</p>
+<div class="trio"><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-2.webp" aria-label="飾り付けをした忘年会のテーブル"><img src="/img/tat-nien-2-sm.webp" alt="飾り付けをした忘年会のテーブル" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-3.webp" aria-label="緑の空間と温かな灯りの長テーブル"><img src="/img/tat-nien-3-sm.webp" alt="緑の空間と温かな灯りの長テーブル" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-4.webp" aria-label="鍋料理と料理が並ぶ宴会テーブル"><img src="/img/tat-nien-4-sm.webp" alt="鍋料理と料理が並ぶ宴会テーブル" width="480" height="480" loading="lazy"></button></div>
+<p>年末の宴を単なる締めくくりではなく、仲間をもっと知り、チームがもっとまとまる時間にしませんか。</p>
+<h2>忘年会プラン</h2>
+<ul><li>✨ 5品の宴会メニュー、お一人様 <strong>200,000ドン</strong>から（10名様以上）</li><li>🎁 宴会テーブルのセッティング無料</li></ul>
+<h2>ご予約</h2>
+<p>ホットライン <a href="tel:0866461221">0866 461 221</a> へお電話、またはZaloでご連絡ください。メニューのご相談とお席のご用意をいたします。</p>
+""",
+),
+"ko": dict(
+    title='Cơm Nhà Phan Thiết 회사 송년회',
+    h1='따뜻한 송년회 – 회사 모임, 집밥의 정',
+    desc='Cơm Nhà Phan Thiết에서 회사 송년회: 아늑한 공간, 5코스 연회 메뉴 1인 200,000동부터, 10인 이상, 연회 테이블 세팅 무료.',
+    alt='Cơm Nhà Phan Thiết 송년회 포스터: 5코스 연회 메뉴 1인 200,000동부터, 10인 이상',
+    body="""
+<p>한 해 동안 함께 노력해 온 지금, 소중한 것은 이룬 성과만이 아니라 늘 곁에서 함께해 준 동료들입니다.</p>
+<p>시끌벅적한 연회장의 송년회와 달리, Cơm Nhà Phan Thiết는 은은한 초록빛 벽, 따스한 노란 조명, 그리고 ‘집’의 맛이 가득한 요리로 아늑하고 소박한 공간을 선사합니다.</p>
+<p>이곳에서는 상사와 직원, 부서와 부서 사이의 거리가 한결 가까워집니다. 모두 한 상에 둘러앉아 이야기와 웃음을 나누며 팀워크를 다져 보세요.</p>
+<div class="trio"><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-2.webp" aria-label="장식으로 꾸민 송년회 테이블"><img src="/img/tat-nien-2-sm.webp" alt="장식으로 꾸민 송년회 테이블" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-3.webp" aria-label="초록 공간과 따뜻한 조명 아래의 긴 연회 테이블"><img src="/img/tat-nien-3-sm.webp" alt="초록 공간과 따뜻한 조명 아래의 긴 연회 테이블" width="480" height="480" loading="lazy"></button><button type="button" class="th hzoom" data-nocap data-full="/img/tat-nien-4.webp" aria-label="전골과 요리가 차려진 연회 테이블"><img src="/img/tat-nien-4-sm.webp" alt="전골과 요리가 차려진 연회 테이블" width="480" height="480" loading="lazy"></button></div>
+<p>한 해의 마지막 식사가 단순한 결산이 아니라, 동료를 더 이해하고 팀이 더 단단해지는 순간이 되기를.</p>
+<h2>송년회 특가</h2>
+<ul><li>✨ 5코스 연회 메뉴 1인 <strong>200,000동</strong>부터, 10인 이상</li><li>🎁 연회 테이블 세팅 무료</li></ul>
+<h2>연회 예약</h2>
+<p>핫라인 <a href="tel:0866461221">0866 461 221</a>로 전화하거나 Zalo로 메시지를 보내 주시면 메뉴 상담과 자리 예약을 도와드립니다.</p>
+""",
+),
+}),
 dict(slug="giang-sinh", date="2026-12-08", img="combo-giang-sinh-cover", full="combo-giang-sinh", T={
 "vi": dict(
     title='Combo Giáng sinh cho cặp đôi tại Cơm Nhà Phan Thiết',
