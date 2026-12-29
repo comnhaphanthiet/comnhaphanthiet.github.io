@@ -288,6 +288,15 @@ footer{border-top:1px solid var(--line);padding:30px 0 20px;color:var(--muted);f
 @media (max-width:400px){.brand.xmas .logo-full{height:38px}}
 @media (prefers-reduced-motion:reduce){.brand.xmas .snow{display:none}.xlights i{animation:none}}
 
+/* ---------- Tết Tây: pháo hoa + lời chúc năm mới (theo ngôn ngữ) thay chỗ logo (bật/tắt bằng NEWYEAR trong _src/build.py) ---------- */
+.brand.ny{position:relative;display:block;line-height:0}
+.brand.ny .logo-full{position:relative}
+.brand.ny .ny-fw{position:absolute;left:-16px;top:50%;width:calc(100% + 32px);height:58px;margin-top:-30px;pointer-events:none}
+.brand.ny .ny-txt{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font:600 13px/1 var(--fb);letter-spacing:.03em;color:#45291c;white-space:nowrap;pointer-events:none}
+.brand.ny .ny-txt b{font-size:24px;line-height:1;font-weight:700;letter-spacing:.12em;margin-right:-.12em;color:var(--red)}
+@media (max-width:760px){.brand.ny .ny-txt{font-size:12px}.brand.ny .ny-txt b{font-size:21px}}
+
 /* ---------- blog ---------- */
 .blog-page .tb{justify-content:space-between}
 .blogcall{padding:9px 16px;font-size:15px}
@@ -438,8 +447,8 @@ dialog.lb p:empty{display:none}
 </head>
 <body data-lang="en">
 
-<div class="topbar"><div class="xlights" aria-hidden="true"><i></i><i></i></div><div class="wrap tb">
-  <a class="brand xmas" href="/en/" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo-xmas.webp" alt="Cơm Nhà Phan Thiết" width="179" height="55"><span class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+<div class="topbar"><div class="wrap tb">
+  <a class="brand ny" href="/en/" aria-label="Cơm Nhà Phan Thiết"><canvas class="ny-fw" aria-hidden="true"></canvas><img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48"><span class="ny-txt" aria-hidden="true">Happy New Year<b>2027</b></span></a>
   <details class="langsel"><summary aria-label="Language / Ngôn ngữ"><svg class="globe" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.6 3.9 5.6 3.9 9.2s-1.3 6.6-3.9 9.2M12 2.8C9.4 5.4 8.1 8.4 8.1 12s1.3 6.6 3.9 9.2"/></svg><span class="ll">English</span><span class="ls">EN</span><svg class="caret" viewBox="0 0 12 12" width="10" height="10"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></summary><nav class="langs" aria-label="Language"><a href="/" hreflang="vi" lang="vi" class="lang" data-lang="vi" title="Tiếng Việt">Tiếng Việt</a><a href="/en/" hreflang="en" lang="en" class="lang on" data-lang="en" title="English">English</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" class="lang" data-lang="zh" title="中文">中文</a><a href="/ru/" hreflang="ru" lang="ru" class="lang" data-lang="ru" title="Русский">Русский</a><a href="/ja/" hreflang="ja" lang="ja" class="lang" data-lang="ja" title="日本語">日本語</a><a href="/ko/" hreflang="ko" lang="ko" class="lang" data-lang="ko" title="한국어">한국어</a></nav></details>
 </div></div>
 

@@ -1213,7 +1213,7 @@ def _page(g, lang, *, title, desc, canonical, path_fn, og_type, img, ld, main, e
 </head>
 <body data-lang="{lang}" class="policy-page blog-page">
 <div class="topbar">{g["XMAS_LIGHTS"]}<div class="wrap tb">
-  <a class="brand{g["XMAS_CLS"]}" href="{home}" aria-label="Cơm Nhà Phan Thiết">{g["LOGO_IMG"]}</a>
+  <a class="brand{g["XMAS_CLS"]}" href="{home}" aria-label="Cơm Nhà Phan Thiết">{g["logo_img"](lang)}</a>
   <div class="tbr">{g["lang_menu"](lang, items)}</div>
 </div></div>
 {main}

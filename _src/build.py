@@ -11,12 +11,27 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.comnhaphanthiet.vn"
 
 # Hiệu ứng Giáng sinh trên logo: True = bật, False = tắt (nhớ tắt sau Tết Dương lịch)
-XMAS = True
+XMAS = False
+# Tết Tây 2027: pháo hoa nổ trong vùng logo, logo ẩn đi, hiện "Happy New Year 2027" rồi logo trở lại.
+# True = bật, False = tắt (khi XMAS = True thì bản Giáng sinh được ưu tiên)
+NEWYEAR = True
 from blog import PREVIEW as BLOG_PREVIEW, BUI, blog_path, combo_path, CUI  # bật/tắt trong _src/blog.py
-XMAS_CLS = " xmas" if XMAS else ""
+XMAS_CLS = " xmas" if XMAS else " ny" if NEWYEAR else ""
 XMAS_LIGHTS = '<div class="xlights" aria-hidden="true"><i></i><i></i></div>' if XMAS else ""
 LOGO_IMG = ('<img class="logo-full" src="/img/logo-xmas.webp" alt="Cơm Nhà Phan Thiết" width="179" height="55">'
             + '<span class="snow" aria-hidden="true">' + "<i></i>" * 8 + "</span>") if XMAS else            '<img class="logo-full" src="/img/logo.png" alt="Cơm Nhà Phan Thiết" width="179" height="48">'
+NY_TXT = {"vi": "Chúc Mừng Năm Mới", "en": "Happy New Year", "zh": "新年快乐",
+          "ru": "С Новым годом!", "ja": "謹賀新年", "ko": "새해 복 많이 받으세요"}
+
+
+def logo_img(lang):
+    """Logo trên thanh đầu trang; khi bật NEWYEAR thì kèm pháo hoa + lời chúc theo ngôn ngữ."""
+    if XMAS or not NEWYEAR:
+        return LOGO_IMG
+    return ('<canvas class="ny-fw" aria-hidden="true"></canvas>' + LOGO_IMG
+            + f'<span class="ny-txt" aria-hidden="true">{NY_TXT[lang]}<b>2027</b></span>')
+
+
 PHOTO_MENU = SITE + "/menu-comnhaphanthiet/"
 GEO = (10.93805, 108.12387)
 SAME_AS = ["https://www.facebook.com/profile.php?id=61578522723072",
@@ -578,7 +593,7 @@ def render_privacy(lang):
 </head>
 <body data-lang="{lang}" class="policy-page">
 <div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
-  <a class="brand{XMAS_CLS}" href="{home_path(lang)}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
+  <a class="brand{XMAS_CLS}" href="{home_path(lang)}" aria-label="Cơm Nhà Phan Thiết">{logo_img(lang)}</a>
   {lang_menu(lang, langs)}
 </div></div>
 <main class="wrap policy">
@@ -619,7 +634,7 @@ def render_404():
 </head>
 <body class="policy-page">
 <div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
-  <a class="brand{XMAS_CLS}" href="/" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
+  <a class="brand{XMAS_CLS}" href="/" aria-label="Cơm Nhà Phan Thiết">{logo_img("vi")}</a>
 </div></div>
 <main class="wrap policy nf">
   <p class="big">404</p>
@@ -822,7 +837,7 @@ def render(lang):
 <body data-lang="{lang}">
 
 <div class="topbar">{XMAS_LIGHTS}<div class="wrap tb">
-  <a class="brand{XMAS_CLS}" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết">{LOGO_IMG}</a>
+  <a class="brand{XMAS_CLS}" href="{"/" if lang == "vi" else f"/{lang}/"}" aria-label="Cơm Nhà Phan Thiết">{logo_img(lang)}</a>
   {lang_menu(lang, langs)}
 </div></div>
 

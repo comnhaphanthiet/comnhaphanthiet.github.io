@@ -140,3 +140,33 @@
   });
 
 })();
+
+/* Tết Tây 2027 – pháo hoa trong vùng logo; chỉ chạy khi trang có .brand.ny (NEWYEAR trong _src/build.py) */
+(function(){
+// Vòng 9 giây: logo -> pháo nổ -> lời chúc năm mới -> pháo nổ -> logo
+var C=['#e09a12','#c8342b','#1d7f88','#f0b429'],P=9,IN=2.2,OUT=6;
+// [giây nổ, x, y, bán kính, màu]
+var B=[[1.9,.5,.46,34,0],[2.2,.2,.42,24,1],[2.45,.8,.42,25,2],[3.7,.1,.34,15,3],[4.4,.91,.36,16,1],[5.7,.5,.46,34,1],[6,.22,.42,24,2],[6.25,.79,.42,25,0]];
+function r(s){s=Math.sin(s*127.1)*43758.5453;return s-Math.floor(s)}
+function clamp(v){return v<0?0:v>1?1:v}
+function draw(c,t){
+  var w=c.clientWidth,h=c.clientHeight,d=Math.min(3,window.devicePixelRatio||1);if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+  var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.lineCap='round';
+  B.forEach(function(b){
+    var a=t-b[0],cx=b[1]*w,cy=b[2]*h,R=b[3],k=2.4,col=C[b[4]],c2=C[(b[4]+3)%4];
+    if(a>-.45&&a<0){var u=1+a/.45,y=h-(h-cy)*(1-Math.pow(1-u,2));x.globalAlpha=.9;x.strokeStyle=col;x.lineWidth=1.5;x.beginPath();x.moveTo(cx,Math.min(h,y+9));x.lineTo(cx,y);x.stroke()}
+    if(a<0||a>1.6)return;
+    var f=a<.7?1:Math.max(0,1-(a-.7)/.9),n=R>30?44:R>20?30:20;
+    function pt(i,s){s=Math.max(0,s);var an=i/n*6.2832+r(i+R)*.12,v=R*k*[1,.62,.84,.4][i%4],e=(1-Math.exp(-k*s))/k;return[cx+Math.cos(an)*v*1.25*e,cy+Math.sin(an)*v*e+3.4*s*s]}
+    for(var i=0;i<n;i++){var p=pt(i,a),m=pt(i,a-.26),g=a>.7?.4+.6*Math.abs(Math.sin(a*16+i*2.3)):1;x.globalAlpha=f*g;x.strokeStyle=x.fillStyle=i%2?c2:col;
+      x.lineWidth=1.5;x.beginPath();x.moveTo(m[0],m[1]);x.lineTo(p[0],p[1]);x.stroke();x.beginPath();x.arc(p[0],p[1],1.3,0,6.3);x.fill()}
+    if(a<.25){x.globalAlpha=1-a/.25;x.fillStyle='#ffe9a8';x.beginPath();x.arc(cx,cy,4+a*60,0,6.3);x.fill()}
+  });x.globalAlpha=1}
+function show(e,v,s){e.style.opacity=v;e.style.transform='scale('+s+')'}
+function frame(b,t){t%=P;draw(b.querySelector('.ny-fw'),t);
+  var hide=clamp((t-IN+.2)/.25),back=clamp((t-OUT)/.4),txt=clamp((t-IN)/.45)*(1-clamp((t-OUT+.2)/.25)),q=1-Math.pow(1-clamp((t-IN)/.45),3);
+  var lg=t<OUT-.2?1-hide:back;
+  show(b.querySelector('.logo-full'),lg,t<OUT-.2?1+.06*hide:.9+.1*(1-Math.pow(1-back,3)));show(b.querySelector('.ny-txt'),txt,.7+.3*q)}
+var b=document.querySelector('.brand.ny');if(!b||window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var s=null;(function loop(n){if(n!==undefined&&!document.hidden){if(s===null)s=n;frame(b,(n-s)/1000)}requestAnimationFrame(loop)})();
+})();
